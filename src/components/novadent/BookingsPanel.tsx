@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Calendar, CalendarCheck, Clock, Phone, User } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Booking } from "@/hooks/useNovaCall";
 
@@ -15,7 +15,7 @@ const BookingsPanel = ({ bookings }: Props) => {
     <Card className="rounded-[1.5rem] border-border bg-surface-1 shadow-none">
       <CardHeader className="flex flex-row items-center gap-2 space-y-0 pb-3">
         <CalendarCheck className="h-5 w-5 text-muted-foreground" aria-hidden />
-        <CardTitle className="font-sans text-lg font-medium text-heading">{t("demo.novaDent.bookingsPanel.title")}</CardTitle>
+        <h2 className="font-sans text-lg font-medium leading-none text-heading">{t("demo.novaDent.bookingsPanel.title")}</h2>
         {bookings.length > 0 && (
           <Badge variant="secondary" className="ms-auto">
             {bookings.length}

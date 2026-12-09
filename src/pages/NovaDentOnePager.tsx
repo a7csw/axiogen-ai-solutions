@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { RevealHeading } from "@/motion/Reveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { DEMO_PATH } from "@/lib/links";
+import HeroVoice from "@/components/home/HeroVoice";
 
 const NovaDentOnePager = () => {
   const { t } = useTranslation();
@@ -17,19 +18,24 @@ const NovaDentOnePager = () => {
   return (
     <>
       <section className="pb-16 pt-[calc(var(--nav-h)+clamp(3rem,10vh,7rem))] md:pb-24">
-        <div className="container-site">
-          <h1 className="text-step-1 max-w-[16ch]">{t("novadentOnePager.headline")}</h1>
-          <p className="text-lead mt-8 max-w-[50ch] text-muted-foreground">{t("novadentOnePager.subheadline")}</p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="w-full sm:w-auto">
-              <Link to={DEMO_PATH}>
-                <Mic aria-hidden />
-                {t("novadentOnePager.primaryCta")}
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-              <Link to="/contact">{t("novadentOnePager.secondaryCta")}</Link>
-            </Button>
+        <div className="container-site grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-6">
+            <h1 className="text-step-1 max-w-[16ch]">{t("novadentOnePager.headline")}</h1>
+            <p className="text-lead mt-8 max-w-[50ch] text-muted-foreground">{t("novadentOnePager.subheadline")}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" className="w-full sm:w-auto">
+                <Link to={DEMO_PATH}>
+                  <Mic aria-hidden />
+                  {t("novadentOnePager.primaryCta")}
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                <Link to="/contact">{t("novadentOnePager.secondaryCta")}</Link>
+              </Button>
+            </div>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <HeroVoice />
           </div>
         </div>
       </section>

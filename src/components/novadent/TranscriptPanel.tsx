@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { MessageSquare } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import type { TranscriptEntry } from "@/hooks/useNovaCall";
@@ -13,7 +13,9 @@ type Props = {
 };
 
 const TranscriptPanel = ({ transcript, language }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // The bubble tail sits on the side the bubble is pushed to, which flips with the page direction.
+  const pageRTL = i18n.dir() === "rtl";
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +28,7 @@ const TranscriptPanel = ({ transcript, language }: Props) => {
     <Card className="flex h-[420px] flex-col rounded-[1.5rem] border-border bg-surface-1 shadow-none">
       <CardHeader className="flex flex-row items-center gap-2 space-y-0 pb-3">
         <MessageSquare className="h-5 w-5 text-muted-foreground" aria-hidden />
-        <CardTitle className="font-sans text-lg font-medium text-heading">{t("demo.novaDent.transcriptPanel.title")}</CardTitle>
+        <h2 className="font-sans text-lg font-medium leading-none text-heading">{t("demo.novaDent.transcriptPanel.title")}</h2>
       </CardHeader>
       <CardContent className="min-h-0 flex-1 p-0">
         {transcript.length === 0 ? (
@@ -54,7 +56,7 @@ const TranscriptPanel = ({ transcript, language }: Props) => {
                         isUser
                           ? "bg-primary text-primary-foreground"
                           : "bg-surface-2 text-heading",
-                        alignEnd ? "rounded-br-sm" : "rounded-bl-sm",
+                        alignEnd !== pageRTL ? "rounded-br-sm" : "rounded-bl-sm",
                         isArabic && "text-right",
                       )}
                     >

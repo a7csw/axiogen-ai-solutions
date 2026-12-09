@@ -26,8 +26,66 @@ Newest entries at the bottom. Each entry: what was decided, why.
 ## Phase 3: design system
 - Palette exactly as briefed (#0A0A0A / #111111 / #171717 / #262626 / #A3A3A3 / #E5E5E5 / #FAFAFA), stored as HSL triplets so shadcn components keep working. Inverted blocks via a `.theme-invert` class that redefines the same variables.
 - **Accent: none.** The "Nova is speaking" indicator uses the heading white with an opacity pulse, so the optional colour exception was not used.
-- **Fonts:** Clash Display (display) + General Sans (body) from Fontshare, self-hosted. Chose General Sans over Satoshi: its larger x-height and more open forms read better at body sizes next to Clash Display's condensed caps, and it has the same Turkish coverage. Turkish glyph coverage verified in the font files (fontTools cmap check): all present, so no fallback grotesk needed. Arabic: IBM Plex Sans Arabic via `@fontsource` (OFL), loaded only through `unicode-range`.
+- **Fonts:** Clash Display (display) + General Sans (body) from Fontshare, self-hosted. Chose General Sans over Satoshi: its larger x-height and more open forms read better at body sizes next to Clash Display's condensed caps, and it has the same Turkish coverage. Turkish glyph coverage verified in the font files (fontTools cmap check): all present, so no fallback grotesk needed. Arabic: IBM Plex Sans Arabic (OFL), self-hosted in `public/fonts/` (licence file alongside), loaded only through an Arabic `unicode-range` (see Phase 4 note on why `@fontsource` was dropped).
 - Fallback faces with `size-adjust`/`ascent-override`/`descent-override` computed from the real font files against Arial (Clash 600: 109.6 / 81.2 / 22.81 %; General Sans 400: 100.05 / 100.95 / 23.99 %) to prevent font-swap layout shift.
-- Theme toggle removed (brief defines one dark system with inverted blocks). `next-themes` forced to dark so Sonner toasts still theme correctly.
+- Theme toggle removed (brief defines one dark system with inverted blocks). The ThemeProvider was later removed entirely (Phase 7).
 - Language switcher shows language names, not flag emoji.
 - Logo: the brand PNG is teal/blue; rendered monochrome white via CSS `filter` from a resized copy instead of redrawing the brand mark. Favicon redrawn monochrome from the same A + infinity geometry as the old favicon.
+
+## Phase 4: pages and copy
+- **Arabic font fix:** the first build rendered Arabic in Arial. The metric fallback faces (`local("Arial")`) contain Arabic glyphs and `@fontsource` ships no `unicode-range`, so the browser never reached Plex. Plex is now self-hosted with an Arabic-only `unicode-range` and listed before the fallbacks in every stack. Verified it loads.
+- **Display spacing:** Clash at -0.035em tracking set words too tight. Tracking is now -0.025em plus `word-spacing: 0.06em`; Arabic gets 0 tracking and 1.2 leading.
+- **WhatsApp:** kept in the final CTA, on Contact and in the footer. The hero has the two briefed CTAs only.
+- **Demo labelling:** the demo page h1 is "Live demo: Nova for a dental clinic" in all three languages. The one-pager (`/novadent`) keeps its clinic headline (it is the clinic-specific page) and its meta title names it as a demo. False claims in the one-pager copy were fixed (no calendar integration, no language detection).
+- **Translations:** every new string has AR and TR. Where a line is a creative adaptation rather than a literal translation, it is listed under `"_TODO-REVIEW"` at the top of `src/locales/ar/translation.json` and `src/locales/tr/translation.json` for a native speaker to check. Arabic uses feminine forms for Nova.
+
+## Phase 5: motion
+- GSAP 3.15 (SplitText is free since 3.13) + ScrollTrigger + Lenis, all loaded by dynamic import in `src/motion/runtime.ts`, so they never block first paint. `@gsap/react` was installed then removed: it imports gsap statically, which would pull it into the main bundle. A small `useGsap` hook does the same `gsap.context` + revert.
+- The "How Nova works" pin only runs at 1024px+ wide **and** 760px+ tall; shorter screens get the stacked layout, so the pinned column can't overflow.
+- `prefers-reduced-motion`: no Lenis, no pin, no SplitText, no magnetic or tilt; the hero shows all three greetings statically.
+
+## Phase 7: QA and performance
+- **Bundle:** main JS went from 151.7 KB gzip to 92.4 KB.
+  - Removed unused global providers: TanStack Query, ThemeProvider, Sonner and Tooltip; the shadcn Toaster now mounts only on the demo page.
+  - AR and TR translations load on demand (EN is bundled); `main.tsx` waits for the saved language before the first render, so there is no flash of English.
+  - The Radix language dropdown was replaced with a small dependency-free disclosure (`LanguageMenu.tsx`).
+  - The mobile menu (Radix Dialog) loads on first hover, focus or tap of the menu button.
+  - Everything on Home below the hero loads as a separate chunk behind a full-screen placeholder, so nothing shifts.
+- **Logo:** a 32 KB PNG was replaced by a 5.7 KB 2x WebP made from `src/assets/axiogen.png`.
+- `.npmrc` has `legacy-peer-deps=true`: the repo already had an eslint/jiti peer conflict that made plain `npm install` fail. Vercel runs `npm install` and needs this. `bun.lockb` is pre-existing; Vercel prefers `package-lock.json` when both exist, but deleting `bun.lockb` is your call.
+- Still in `package.json` but unused: `@tanstack/react-query`, `next-themes`, `sonner`. They are tree-shaken out, so nothing ships; left in place to keep the dependency diff small.
+- **Lighthouse mobile, Home** (production build, `vite preview`, Lighthouse 12, three runs): Performance 95 to 96, Accessibility 100, Best Practices 100, SEO 100. LCP 2.4 to 2.6 s, TBT 0 to 10 ms, CLS 0. The JSON is in `docs/lighthouse-home-mobile.json`. Before this pass it was 82/96/100/100.
+- **Hallmark audit, fixed:**
+  - On the demo page the call button was below the fold at 1280×800; the header was tightened and the button now sits above the fold in all three languages at 375, 1280 and 1440.
+  - On `/novadent` the hero had a dead band; it now has the voice panel.
+  - `text-wrap: balance` on all headings fixes stubs like a lone "call.".
+  - About: the thin section was recomposed as a statement plus an offset paragraph.
+  - Services: "On every call." is now a real section head.
+  - Section heads now end consistently with a full stop.
+  - The footer no longer says "All rights reserved", and its hairline stays inside the column.
+  - Disabled styling now uses `disabled:` variants.
+  - The duplicate "English / English" label on the demo tiles is gone.
+  - The demo page's closing band no longer says "Try the demo".
+- **Hallmark audit, dismissed on the record:**
+  - 49a: FAQ questions wrap on 320px. They are full questions in accordion rows, and `nowrap` would clip them.
+  - 39b: accordion rows and the two-line language tiles are not CTA buttons.
+  - 54: `RevealHeading` renders an `<h2>`.
+  - 44c: Home's hero is full-height (the linter measured the h1 alone); the inner-page headers are short on purpose.
+  - 79: the centred 404 is a deliberate posture.
+  - 29: the nav blur appears only after scrolling.
+  - The two numbered 1 to 4 sequences on Home are kept because both are in the brief's section list.
+- **Accessibility audit (axe-core, WCAG 2.1 AA), fixed:**
+  - Inactive "How Nova works" steps used `opacity: 0.4` (2.2:1); they now dim only the title, from heading to muted colour (7:1).
+  - Hero language labels dropped their `/60` opacity.
+  - **WCAG 2.2.2:** the hero animation has a pause/play button; paused, it shows the full greeting and a still waveform.
+  - The demo call status has `role="status"`.
+  - The demo panel titles are h2s.
+  - Nav landmark labels are translated.
+  - The mobile menu focuses its first link on open.
+  - The language menu closes when you tab out of it.
+  - Transcript bubble tails flip correctly in RTL.
+  - The 404 numeral contrast was raised.
+- Afterwards, axe found 0 violations across 7 routes × EN/AR × 375/1440, with motion both on and reduced. Keyboard order, visible focus, the skip link, focus trap and return, no horizontal overflow and correct `dir` were all verified.
+- **Demo end-to-end:** I started a real call from the production build (Chromium with a fake microphone). It connected in about 6 s and Nova's greeting appeared in the live transcript; the call ended when the test browser closed, after about 20 s. The console shows a warning from the existing Vapi dependency: "daily-js version 0.85.0 is no longer supported". Not touched (call logic); worth upgrading `@vapi-ai/web` separately.
+- **OG image and touch icon:** `public/og.png` (1200×630) and `public/apple-touch-icon.png` (180×180), rendered from HTML in the site fonts and palette.
+- **Screenshots:** `docs/screenshots/`, 7 routes × EN/AR × 375/768/1440, full page, captured with reduced motion so the pinned section shows as a list instead of an empty pin spacer.

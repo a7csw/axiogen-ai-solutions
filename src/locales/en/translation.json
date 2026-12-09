@@ -39,14 +39,18 @@
     "closeMenu": "Close menu",
     "language": "Language",
     "skipToContent": "Skip to content",
-    "logoLabel": "Axiogen, home"
+    "logoLabel": "Axiogen, home",
+    "mainLabel": "Main",
+    "mobileLabel": "Menu"
   },
   "common": {
     "talkToNova": "Talk to Nova",
     "bookACall": "Book a call",
     "whatsapp": "Message us on WhatsApp",
     "illustration": "Illustration",
-    "opensInNewTab": "opens in a new tab"
+    "opensInNewTab": "opens in a new tab",
+    "pauseAnimation": "Pause animation",
+    "playAnimation": "Play animation"
   },
   "home": {
     "hero": {
@@ -62,10 +66,22 @@
       "logLabel": "Calls nobody answered",
       "missed": "Missed",
       "items": [
-        { "label": "Lunch break", "time": "13:12" },
-        { "label": "After closing", "time": "21:40" },
-        { "label": "Saturday morning", "time": "10:05" },
-        { "label": "Both lines busy", "time": "09:01" }
+        {
+          "label": "Lunch break",
+          "time": "13:12"
+        },
+        {
+          "label": "After closing",
+          "time": "21:40"
+        },
+        {
+          "label": "Saturday morning",
+          "time": "10:05"
+        },
+        {
+          "label": "Both lines busy",
+          "time": "09:01"
+        }
       ]
     },
     "how": {
@@ -213,12 +229,13 @@
   },
   "cta": {
     "title": "Let Nova pick up.",
-    "body": "Try the demo, then tell us about your calls. We'll tell you honestly whether Nova is a fit."
+    "body": "Try the demo, then tell us about your calls. We'll tell you honestly whether Nova is a fit.",
+    "bodyDemo": "Liked what you heard? Tell us about your calls. We'll tell you honestly whether Nova is a fit."
   },
   "services": {
     "title": "What Nova does.",
     "lead": "Nova is an AI receptionist for your business phone. It answers in Arabic, English and Turkish, day and night.",
-    "capabilitiesTitle": "On every call",
+    "capabilitiesTitle": "On every call.",
     "capabilities": [
       {
         "title": "Answers every call",
@@ -241,7 +258,7 @@
         "body": "Instead of guessing, Nova takes a message so your team can call back."
       }
     ],
-    "setupTitle": "Can be set up with you",
+    "setupTitle": "Can be set up with you.",
     "setupBody": "These depend on your setup and the tools you already use. We confirm what fits on a call.",
     "setup": [
       "Booking details sent to your team on WhatsApp or by email",
@@ -249,7 +266,7 @@
       "Appointment reminders on WhatsApp",
       "Forwarding certain calls to a person"
     ],
-    "neverTitle": "What Nova won't do",
+    "neverTitle": "What Nova won't do.",
     "never": [
       "Make up prices, opening hours or anything else you haven't given it.",
       "Promise a time slot it can't see. It takes the request for your team to confirm.",
@@ -298,8 +315,7 @@
   "footer": {
     "description": "AI voice receptionists for businesses in Türkiye and the Gulf.",
     "pages": "Pages",
-    "contact": "Contact",
-    "allRightsReserved": "All rights reserved."
+    "contact": "Contact"
   },
   "notFound": {
     "title": "Page not found.",
@@ -407,7 +423,10 @@
     ],
     "audience": {
       "title": "Built for",
-      "items": ["Dental clinics", "Medical clinics"]
+      "items": [
+        "Dental clinics",
+        "Medical clinics"
+      ]
     },
     "primaryCta": "Try the live demo",
     "secondaryCta": "Contact us"

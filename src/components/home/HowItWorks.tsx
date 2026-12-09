@@ -45,7 +45,7 @@ const Scene = ({ index }: { index: number }) => {
             <span
               key={i}
               className="eq-bar h-full w-1 rounded-full bg-heading"
-              style={{ animationDelay: `${(i % 5) * 0.12 + (i % 3) * 0.07}s`, opacity: 0.35 + ((i * 7) % 10) / 15 }}
+              style={{ animationDelay: `${(i % 5) * 0.12 + (i % 3) * 0.07}s`, opacity: 0.45 + ((i * 7) % 10) / 15 }}
             />
           ))}
         </div>
@@ -98,7 +98,7 @@ const Scene = ({ index }: { index: number }) => {
     <div className="flex h-full flex-col justify-center">
       <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
         <p className="font-display text-step-3 text-heading">{t("home.how.scene.request")}</p>
-        <span className="rounded-full border border-border-strong px-3 py-1 text-sm text-muted-foreground">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-border-strong px-3 py-1 text-sm text-muted-foreground">
           {t("home.how.scene.toConfirm")}
         </span>
       </div>
@@ -118,7 +118,7 @@ const HowItWorks = () => {
   const { t } = useTranslation();
   const steps = t("home.how.steps", { returnObjects: true }) as Step[];
   const reduced = useReducedMotion();
-  const desktop = useMediaQuery("(min-width: 1024px)");
+  const desktop = useMediaQuery("(min-width: 1024px) and (min-height: 760px)");
   const [motionReady, setMotionReady] = useState(false);
   const pinned = desktop && !reduced && motionReady;
 
@@ -139,13 +139,18 @@ const HowItWorks = () => {
     ({ gsap, ScrollTrigger }) => {
       if (!pinned || !rootRef.current || !pinRef.current) return;
       const scenes = gsap.utils.toArray<HTMLElement>("[data-scene]");
-      const items = gsap.utils.toArray<HTMLElement>("[data-step]");
+      // Inactive steps dim their title from heading to muted colour (both pass
+      // WCAG AA); opacity would push the body text under 4.5:1.
+      const items = gsap.utils.toArray<HTMLElement>("[data-step] h3");
+      const css = getComputedStyle(rootRef.current);
+      const on = `hsl(${css.getPropertyValue("--heading").trim()})`;
+      const off = `hsl(${css.getPropertyValue("--muted-foreground").trim()})`;
       const fill = rootRef.current.querySelector<HTMLElement>("[data-progress]");
 
       gsap.set(scenes, { autoAlpha: 0, y: 16 });
       gsap.set(scenes[0], { autoAlpha: 1, y: 0 });
-      gsap.set(items, { opacity: 0.3 });
-      gsap.set(items[0], { opacity: 1 });
+      gsap.set(items, { color: off });
+      gsap.set(items[0], { color: on });
       if (fill) gsap.set(fill, { scaleY: 0.25 });
 
       const tl = gsap.timeline({
@@ -164,8 +169,8 @@ const HowItWorks = () => {
       for (let i = 1; i < scenes.length; i++) {
         tl.to(scenes[i - 1], { autoAlpha: 0, y: -16 })
           .to(scenes[i], { autoAlpha: 1, y: 0 }, "<")
-          .to(items[i - 1], { opacity: 0.3 }, "<")
-          .to(items[i], { opacity: 1 }, "<");
+          .to(items[i - 1], { color: off }, "<")
+          .to(items[i], { color: on }, "<");
         if (fill) tl.to(fill, { scaleY: (i + 1) / scenes.length }, "<");
         tl.addLabel(`s${i}`);
       }
@@ -234,14 +239,16 @@ const HowItWorks = () => {
                 </div>
                 <div
                   aria-hidden
-                  className="h-80 rounded-[1.5rem] border border-border bg-background p-6 md:col-span-6 md:col-start-7 md:p-8"
+                  className="min-h-80 rounded-[1.5rem] border border-border bg-background p-6 md:col-span-6 md:col-start-7 md:h-96 md:p-8"
                 >
                   <Scene index={i} />
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-6 text-sm text-muted-foreground">{t("common.illustration")}</p>
+          <div className="mt-4 md:grid md:grid-cols-12 md:gap-8">
+            <p className="text-sm text-muted-foreground md:col-span-6 md:col-start-7">{t("common.illustration")}</p>
+          </div>
         </div>
       )}
     </section>

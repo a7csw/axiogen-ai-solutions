@@ -30,10 +30,10 @@ const Services = () => {
 
       <section aria-labelledby="capabilities-title" className="section pt-0">
         <div className="container-site">
-          <h2 id="capabilities-title" className="border-b border-border pb-4 font-sans text-sm font-normal text-muted-foreground">
+          <RevealHeading id="capabilities-title" className="text-step-2">
             {t("services.capabilitiesTitle")}
-          </h2>
-          <ul>
+          </RevealHeading>
+          <ul className="mt-12 border-t border-border">
             {capabilities.map((c) => (
               <li key={c.title} className="grid gap-3 border-b border-border py-8 md:grid-cols-12 md:gap-8 md:py-10">
                 <h3 className="text-step-3 md:col-span-6">{c.title}</h3>

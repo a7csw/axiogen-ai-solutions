@@ -55,11 +55,10 @@ const CallPanel = ({ status, duration, onStart, onEnd }: Props) => {
           disabled={isConnecting}
           aria-label={buttonLabel}
           className={cn(
-            "pressable relative flex h-32 w-32 items-center justify-center rounded-full",
+            "pressable relative flex h-32 w-32 items-center justify-center rounded-full disabled:cursor-wait disabled:opacity-80",
             isActive
               ? "border-2 border-heading bg-transparent text-heading hover:bg-muted"
               : "bg-primary text-primary-foreground hover:bg-primary/85",
-            isConnecting && "opacity-80 cursor-wait",
           )}
         >
           {isConnecting ? (
@@ -74,7 +73,7 @@ const CallPanel = ({ status, duration, onStart, onEnd }: Props) => {
 
       <div className="flex flex-col items-center gap-2 text-center">
         <p className="font-display text-step-3 text-heading">{buttonLabel}</p>
-        <p className="text-sm text-muted-foreground">{statusText}</p>
+        <p role="status" className="text-sm text-muted-foreground">{statusText}</p>
       </div>
 
       {(isActive || isEnded) && (

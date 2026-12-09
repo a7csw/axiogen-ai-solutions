@@ -4,7 +4,7 @@ import { Magnetic, RevealHeading } from "@/motion/Reveal";
 import { CAL_URL, WHATSAPP_URL } from "@/lib/links";
 
 /** The closing call to action: an inverted (light) block, centred. */
-const CTABlock = () => {
+const CTABlock = ({ bodyKey = "cta.body" }: { bodyKey?: string }) => {
   const { t } = useTranslation();
   return (
     <section aria-labelledby="cta-title" className="theme-invert section">
@@ -12,7 +12,7 @@ const CTABlock = () => {
         <RevealHeading id="cta-title" className="text-hero max-w-[12ch]">
           {t("cta.title")}
         </RevealHeading>
-        <p className="text-lead mt-8 max-w-[44ch] text-muted-foreground">{t("cta.body")}</p>
+        <p className="text-lead mt-8 max-w-[44ch] text-muted-foreground">{t(bodyKey)}</p>
         <div className="mt-12 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
           <Magnetic className="w-full sm:w-auto">
             <Button asChild size="lg" className="w-full sm:w-auto">

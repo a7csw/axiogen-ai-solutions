@@ -49,14 +49,18 @@
     "closeMenu": "Menüyü kapat",
     "language": "Dil",
     "skipToContent": "İçeriğe geç",
-    "logoLabel": "Axiogen, ana sayfa"
+    "logoLabel": "Axiogen, ana sayfa",
+    "mainLabel": "Ana menü",
+    "mobileLabel": "Menü"
   },
   "common": {
     "talkToNova": "Nova ile konuşun",
     "bookACall": "Görüşme planla",
     "whatsapp": "WhatsApp'tan yazın",
     "illustration": "Örnek görsel",
-    "opensInNewTab": "yeni sekmede açılır"
+    "opensInNewTab": "yeni sekmede açılır",
+    "pauseAnimation": "Animasyonu duraklat",
+    "playAnimation": "Animasyonu oynat"
   },
   "home": {
     "hero": {
@@ -72,10 +76,22 @@
       "logLabel": "Kimsenin açmadığı aramalar",
       "missed": "Cevapsız",
       "items": [
-        { "label": "Öğle arası", "time": "13:12" },
-        { "label": "Mesai sonrası", "time": "21:40" },
-        { "label": "Cumartesi sabahı", "time": "10:05" },
-        { "label": "İki hat da meşgul", "time": "09:01" }
+        {
+          "label": "Öğle arası",
+          "time": "13:12"
+        },
+        {
+          "label": "Mesai sonrası",
+          "time": "21:40"
+        },
+        {
+          "label": "Cumartesi sabahı",
+          "time": "10:05"
+        },
+        {
+          "label": "İki hat da meşgul",
+          "time": "09:01"
+        }
       ]
     },
     "how": {
@@ -223,12 +239,13 @@
   },
   "cta": {
     "title": "Telefonu Nova açsın.",
-    "body": "Demoyu deneyin, sonra bize aramalarınızı anlatın. Nova'nın size uyup uymadığını dürüstçe söyleriz."
+    "body": "Demoyu deneyin, sonra bize aramalarınızı anlatın. Nova'nın size uyup uymadığını dürüstçe söyleriz.",
+    "bodyDemo": "Duyduklarınızı beğendiniz mi? Bize aramalarınızı anlatın. Nova'nın size uyup uymadığını dürüstçe söyleriz."
   },
   "services": {
     "title": "Nova ne yapar.",
     "lead": "Nova, işletmenizin telefonu için bir yapay zekâ resepsiyonisttir. Gece gündüz Arapça, İngilizce ve Türkçe yanıt verir.",
-    "capabilitiesTitle": "Her aramada",
+    "capabilitiesTitle": "Her aramada.",
     "capabilities": [
       {
         "title": "Her aramayı açar",
@@ -251,7 +268,7 @@
         "body": "Tahmin yürütmek yerine not alır, böylece ekibiniz geri dönebilir."
       }
     ],
-    "setupTitle": "Sizinle birlikte kurulabilir",
+    "setupTitle": "Sizinle birlikte kurulabilir.",
     "setupBody": "Bunlar kurulumunuza ve zaten kullandığınız araçlara bağlıdır. Size uyanı bir görüşmede netleştiririz.",
     "setup": [
       "Randevu bilgilerinin ekibinize WhatsApp veya e-posta ile gönderilmesi",
@@ -259,7 +276,7 @@
       "WhatsApp üzerinden randevu hatırlatmaları",
       "Bazı aramaların bir kişiye aktarılması"
     ],
-    "neverTitle": "Nova'nın yapmayacakları",
+    "neverTitle": "Nova'nın yapmayacakları.",
     "never": [
       "Fiyat, çalışma saati ya da size ait olmayan herhangi bir bilgi uydurmak.",
       "Göremediği bir saati kesinleştirmek. Talebi ekibinizin onayı için not alır.",
@@ -308,8 +325,7 @@
   "footer": {
     "description": "Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler.",
     "pages": "Sayfalar",
-    "contact": "İletişim",
-    "allRightsReserved": "Tüm hakları saklıdır."
+    "contact": "İletişim"
   },
   "notFound": {
     "title": "Sayfa bulunamadı.",
@@ -417,7 +433,10 @@
     ],
     "audience": {
       "title": "Kimler için",
-      "items": ["Diş klinikleri", "Sağlık klinikleri"]
+      "items": [
+        "Diş klinikleri",
+        "Sağlık klinikleri"
+      ]
     },
     "primaryCta": "Canlı demoyu deneyin",
     "secondaryCta": "Bize ulaşın"

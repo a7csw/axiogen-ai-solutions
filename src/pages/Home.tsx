@@ -1,14 +1,14 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import CTABlock from "@/components/CTABlock";
 import HeroVoice from "@/components/home/HeroVoice";
-import HowItWorks from "@/components/home/HowItWorks";
-import { DemoBlock, FAQ, HowWeWork, Languages, Problem, UseCases } from "@/components/home/Sections";
 import { Magnetic } from "@/motion/Reveal";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { CAL_URL, DEMO_PATH } from "@/lib/links";
+
+const BelowFold = lazy(() => import("@/components/home/BelowFold"));
 
 const Home = () => {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ const Home = () => {
       {/* 1. Hero */}
       <section
         aria-labelledby="hero-title"
-        className="pb-section pt-[calc(var(--nav-h)+clamp(2.5rem,7vh,5.5rem))]"
+        className="pb-[clamp(3rem,6vw,5rem)] pt-[calc(var(--nav-h)+clamp(2.5rem,7vh,5.5rem))]"
       >
         <div className="container-site">
           <h1 id="hero-title" className="text-hero max-w-[14ch]">
@@ -51,14 +51,11 @@ const Home = () => {
         </div>
       </section>
 
-      <Problem />
-      <HowItWorks />
-      <Languages />
-      <UseCases />
-      <DemoBlock />
-      <HowWeWork />
-      <FAQ />
-      <CTABlock />
+      {/* 2 to 9: Problem, How Nova works, Languages, Use cases, Demo, How we work, FAQ, Final CTA.
+          The placeholder holds a screen of height so the footer never flashes up under the hero. */}
+      <Suspense fallback={<div aria-hidden className="min-h-screen" />}>
+        <BelowFold />
+      </Suspense>
     </>
   );
 };

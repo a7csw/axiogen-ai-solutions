@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CTABlock from "@/components/CTABlock";
+import { Toaster } from "@/components/ui/toaster";
 import CallPanel from "@/components/novadent/CallPanel";
 import TranscriptPanel from "@/components/novadent/TranscriptPanel";
 import BookingsPanel from "@/components/novadent/BookingsPanel";
@@ -51,12 +52,15 @@ const NovaDentDemo = () => {
 
   return (
     <>
+      <Toaster />
       {/* Header */}
-      <section className="pb-12 pt-[calc(var(--nav-h)+clamp(3rem,8vh,6rem))] md:pb-16">
-        <div className="container-site">
-          <h1 className="text-step-1 max-w-[18ch]">{t("demo.novaDent.heroHeadline")}</h1>
-          <p className="text-lead mt-8 max-w-[52ch] text-muted-foreground">{t("demo.novaDent.heroSubheadline")}</p>
-          <p className="mt-4 text-sm text-muted-foreground">{t("demo.novaDent.microcopy.micHint")}</p>
+      <section className="pb-10 pt-[calc(var(--nav-h)+clamp(2rem,6vh,4rem))]">
+        <div className="container-site grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <h1 className="text-step-2 max-w-[18ch] lg:col-span-7">{t("demo.novaDent.heroHeadline")}</h1>
+          <div className="lg:col-span-5">
+            <p className="max-w-[52ch] text-muted-foreground">{t("demo.novaDent.heroSubheadline")}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{t("demo.novaDent.microcopy.micHint")}</p>
+          </div>
         </div>
       </section>
 
@@ -81,17 +85,16 @@ const NovaDentDemo = () => {
                         onClick={() => setLanguage(lang.code)}
                         aria-pressed={selected}
                         className={cn(
-                          "pressable flex flex-col items-center gap-1 rounded-xl border px-2 py-3",
+                          "pressable flex flex-col items-center justify-center gap-1 rounded-xl border px-2 py-3 disabled:cursor-not-allowed disabled:opacity-50",
                           selected
                             ? "border-heading bg-muted text-heading"
-                            : "border-border text-muted-foreground hover:border-border-strong hover:text-heading",
-                          !canChangeLanguage && "cursor-not-allowed opacity-50",
+                            : "border-border text-muted-foreground enabled:hover:border-border-strong enabled:hover:text-heading",
                         )}
                       >
                         <span lang={lang.code} className="text-base font-medium">
                           {lang.native}
                         </span>
-                        <span className="text-xs">{t(lang.labelKey)}</span>
+                        {t(lang.labelKey) !== lang.native && <span className="text-xs">{t(lang.labelKey)}</span>}
                       </button>
                     );
                   })}
@@ -115,7 +118,7 @@ const NovaDentDemo = () => {
         </div>
       </section>
 
-      <CTABlock />
+      <CTABlock bodyKey="cta.bodyDemo" />
     </>
   );
 };

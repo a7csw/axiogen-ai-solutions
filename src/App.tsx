@@ -1,9 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { ThemeProvider } from "next-themes";
 import { useTranslation } from "react-i18next";
 import "./i18n";
 import Navigation from "./components/Navigation";
@@ -64,15 +60,9 @@ const AppContent = () => {
 };
 
 const App = () => (
-  <ThemeProvider attribute="class" forcedTheme="dark" defaultTheme="dark" disableTransitionOnChange>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <AppContent />
-      </BrowserRouter>
-    </TooltipProvider>
-  </ThemeProvider>
+  <BrowserRouter>
+    <AppContent />
+  </BrowserRouter>
 );
 
 export default App;

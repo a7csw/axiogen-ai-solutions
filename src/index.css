@@ -9,8 +9,11 @@
    Self-hosted Fontshare faces (ITF Free Font License). Turkish glyphs
    (ş ğ ı İ ç ö ü) verified in the files. Fallback faces are metric-matched
    to the real fonts (computed with fontTools against Arial) so the swap
-   does not shift layout. Arabic (IBM Plex Sans Arabic) comes from
-   @fontsource, imported in main.tsx, and only downloads for Arabic text. */
+   does not shift layout. Arabic (IBM Plex Sans Arabic, OFL, from
+   @fontsource) is self-hosted with an Arabic-only unicode-range, so it
+   only downloads when Arabic text is on the page. It sits before the
+   Arial-based fallbacks in every stack: macOS Arial has Arabic glyphs and
+   would otherwise win. */
 @font-face {
   font-family: "Clash Display";
   src: url("/fonts/ClashDisplay-500.woff2") format("woff2");
@@ -45,6 +48,30 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/IBMPlexSansArabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/IBMPlexSansArabic-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("/fonts/IBMPlexSansArabic-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 @font-face {
   font-family: "Clash Display Fallback";
@@ -103,9 +130,10 @@
 
     --radius: 1rem;
 
-    --font-display: "Clash Display", "Clash Display Fallback", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-    --font-body: "General Sans", "General Sans Fallback", "IBM Plex Sans Arabic", ui-sans-serif, sans-serif;
-    --display-tracking: -0.035em;
+    --font-display: "Clash Display", "IBM Plex Sans Arabic", "Clash Display Fallback", ui-sans-serif, sans-serif;
+    --font-body: "General Sans", "IBM Plex Sans Arabic", "General Sans Fallback", ui-sans-serif, sans-serif;
+    --display-tracking: -0.025em;
+    --display-word-spacing: 0.06em;
     --display-leading: 0.94;
 
     /* Fluid type scale, 360 → 1440 */
@@ -174,6 +202,7 @@
     --font-display: "IBM Plex Sans Arabic", "General Sans", "General Sans Fallback", ui-sans-serif, sans-serif;
     --font-body: "IBM Plex Sans Arabic", "General Sans", "General Sans Fallback", ui-sans-serif, sans-serif;
     --display-tracking: 0;
+    --display-word-spacing: 0;
     --display-leading: 1.2;
   }
 }
@@ -210,6 +239,7 @@
     font-weight: 600;
     overflow-wrap: break-word;
     min-width: 0;
+    text-wrap: balance;
   }
 
   ::selection {
@@ -257,6 +287,7 @@
     font-size: var(--step-hero);
     line-height: var(--display-leading);
     letter-spacing: var(--display-tracking);
+    word-spacing: var(--display-word-spacing);
     font-weight: 600;
   }
   .text-step-1 {
@@ -264,6 +295,7 @@
     font-size: var(--step-1);
     line-height: var(--display-leading);
     letter-spacing: var(--display-tracking);
+    word-spacing: var(--display-word-spacing);
     font-weight: 600;
   }
   .text-step-2 {
@@ -271,6 +303,7 @@
     font-size: var(--step-2);
     line-height: calc(var(--display-leading) + 0.04);
     letter-spacing: var(--display-tracking);
+    word-spacing: var(--display-word-spacing);
     font-weight: 600;
   }
   .text-step-3 {

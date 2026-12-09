@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/motion/hooks";
 
@@ -26,12 +27,22 @@ const HeroVoice = () => {
   const [index, setIndex] = useState(0);
   const [chars, setChars] = useState(0);
   const [speaking, setSpeaking] = useState(false);
+  // WCAG 2.2.2: the loop runs on its own, so it can be paused.
+  const [paused, setPaused] = useState(false);
+  const indexRef = useRef(0);
+  const animate = !reduced && !paused;
 
-  // Typing loop: type → hold → short silence → next language.
+  // Typing loop: type, hold, short silence, next language.
   useEffect(() => {
-    if (reduced) return;
+    if (!animate) {
+      // Paused: show the current greeting in full, quietly.
+      speakingRef.current = false;
+      setSpeaking(false);
+      setChars(GREETINGS[indexRef.current].text.length);
+      return;
+    }
     let timer = 0;
-    let li = 0;
+    let li = indexRef.current;
     let n = 0;
     const tick = () => {
       const text = GREETINGS[li].text;
@@ -47,15 +58,17 @@ const HeroVoice = () => {
       setSpeaking(false);
       timer = window.setTimeout(() => {
         li = (li + 1) % GREETINGS.length;
+        indexRef.current = li;
         n = 0;
         setIndex(li);
         setChars(0);
         timer = window.setTimeout(tick, GAP_MS);
       }, HOLD_MS);
     };
+    setChars(0);
     timer = window.setTimeout(tick, 600);
     return () => window.clearTimeout(timer);
-  }, [reduced]);
+  }, [animate]);
 
   // Waveform: canvas bars, eased toward a speech-shaped envelope.
   useEffect(() => {
@@ -68,7 +81,7 @@ const HeroVoice = () => {
     const BAR = 3;
     const GAP = 4;
     let heights: number[] = [];
-    let env = reduced ? 0.75 : 0.1;
+    let env = animate ? 0.1 : 0.75;
     let raf = 0;
     let visible = true;
     let w = 0;
@@ -117,7 +130,7 @@ const HeroVoice = () => {
     };
 
     resize();
-    if (reduced) {
+    if (!animate) {
       frame(1200, true);
     } else {
       raf = requestAnimationFrame(loop);
@@ -125,14 +138,14 @@ const HeroVoice = () => {
 
     const ro = new ResizeObserver(() => {
       resize();
-      if (reduced) frame(1200, true);
+      if (!animate) frame(1200, true);
     });
     ro.observe(canvas);
 
     // Pause the loop when the hero is off screen.
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible && !raf && !reduced) raf = requestAnimationFrame(loop);
+      if (visible && !raf && animate) raf = requestAnimationFrame(loop);
     });
     io.observe(canvas);
 
@@ -141,32 +154,44 @@ const HeroVoice = () => {
       ro.disconnect();
       io.disconnect();
     };
-  }, [reduced]);
+  }, [animate]);
 
   const current = GREETINGS[index];
 
   return (
     <figure className="relative rounded-[1.5rem] border border-border bg-surface-1 p-5 sm:p-7">
       <figcaption className="sr-only">{t("home.hero.srSummary")}</figcaption>
-      <div aria-hidden className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
+      <div className="flex items-center justify-between gap-4">
+        <div aria-hidden className="flex items-center gap-2.5 text-sm text-muted-foreground">
           <span className={cn("live-dot", !speaking && !reduced && "[animation-play-state:paused] opacity-40")} />
           <span>{t("home.hero.speaking")}</span>
         </div>
-        <ol className="flex items-center gap-3 text-sm">
-          {GREETINGS.map((g, i) => (
-            <li
-              key={g.lang}
-              lang={g.lang}
-              className={cn(
-                "transition-colors duration-200",
-                reduced || i === index ? "text-heading" : "text-muted-foreground/60",
-              )}
+        <div className="flex items-center gap-3">
+          <ol aria-hidden className="flex items-center gap-3 text-sm">
+            {GREETINGS.map((g, i) => (
+              <li
+                key={g.lang}
+                lang={g.lang}
+                className={cn(
+                  "transition-colors duration-200",
+                  reduced || i === index ? "text-heading" : "text-muted-foreground",
+                )}
+              >
+                {g.label}
+              </li>
+            ))}
+          </ol>
+          {!reduced && (
+            <button
+              type="button"
+              onClick={() => setPaused((v) => !v)}
+              aria-label={paused ? t("common.playAnimation") : t("common.pauseAnimation")}
+              className="pressable -me-2 inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-heading"
             >
-              {g.label}
-            </li>
-          ))}
-        </ol>
+              {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+            </button>
+          )}
+        </div>
       </div>
 
       <canvas ref={canvasRef} aria-hidden className="mt-6 block h-24 w-full sm:h-28" />
@@ -188,7 +213,7 @@ const HeroVoice = () => {
             className="min-h-[5.25rem] text-lg leading-snug text-heading sm:min-h-[3.5rem] sm:text-xl"
           >
             {current.text.slice(0, chars)}
-            <span className="caret" />
+            {animate && <span className="caret" />}
           </p>
         )}
       </div>

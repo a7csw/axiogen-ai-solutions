@@ -46,8 +46,8 @@ const Footer = () => {
           </ul>
         </div>
       </div>
-      <div className="container-site border-t border-border py-6 text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Axiogen. {t("footer.allRightsReserved")}
+      <div className="container-site">
+        <p className="border-t border-border py-6 text-sm text-muted-foreground">© {new Date().getFullYear()} Axiogen</p>
       </div>
     </footer>
   );
