@@ -1,0 +1,428 @@
+{
+  "name": "Nova — Appointment Reminder Sequence (TEMPLATE)",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "_nova_template": true,
+    "_nova_note": "TEMPLATE. Every {{ SCREAMING_SNAKE }} token is a placeholder resolved from templates/client-config.example.json at onboarding. Credentials are referenced by name only and must be created in the n8n UI before activating.",
+    "_nova_config_keys": [
+      "clinic.name",
+      "clinic.timezone",
+      "whatsapp.business_number_id",
+      "whatsapp.credential_name",
+      "reminders.enabled",
+      "reminders.first_offset_hours",
+      "reminders.final_offset_hours",
+      "reminders.reschedule_base_url",
+      "reminders.templates"
+    ]
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "{{ CLINIC_TIMEZONE }}",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "{{ ERROR_WORKFLOW_ID }}"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "{{ REMINDER_WEBHOOK_PATH }}",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "n01-trigger-new-booking",
+      "name": "Trigger — New Booking",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-1080, 300],
+      "webhookId": "{{ REMINDER_WEBHOOK_ID }}",
+      "notes": "Called by the Vapi booking webhook after book_with_provider / book_next_available succeeds. Expected body: { booking_id, patient_name, phone_number, appointment_type, appointment_start_iso, provider_id, provider_display_name, language }"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ accepted: true, booking_id: $json.body.booking_id }) }}",
+        "options": {}
+      },
+      "id": "n02-ack",
+      "name": "Ack Caller",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [-860, 300],
+      "notes": "Respond immediately. The rest of this workflow runs for hours or days; Vapi's webhook must not wait on it."
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "booking_id",
+              "value": "={{ $('Trigger — New Booking').item.json.body.booking_id }}",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "patient_name",
+              "value": "={{ $('Trigger — New Booking').item.json.body.patient_name }}",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "phone_number",
+              "value": "={{ $('Trigger — New Booking').item.json.body.phone_number }}",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "language",
+              "value": "={{ $('Trigger — New Booking').item.json.body.language || 'en' }}",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "appointment_start",
+              "value": "={{ $('Trigger — New Booking').item.json.body.appointment_start_iso }}",
+              "type": "string"
+            },
+            {
+              "id": "a6",
+              "name": "provider_display_name",
+              "value": "={{ $('Trigger — New Booking').item.json.body.provider_display_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "a7",
+              "name": "first_reminder_at",
+              "value": "={{ DateTime.fromISO($('Trigger — New Booking').item.json.body.appointment_start_iso).minus({ hours: {{ REMINDER_FIRST_OFFSET_HOURS }} }).toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "a8",
+              "name": "final_reminder_at",
+              "value": "={{ DateTime.fromISO($('Trigger — New Booking').item.json.body.appointment_start_iso).minus({ hours: {{ REMINDER_FINAL_OFFSET_HOURS }} }).toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "a9",
+              "name": "reschedule_link",
+              "value": "={{ '{{ RESCHEDULE_BASE_URL }}' + $('Trigger — New Booking').item.json.body.booking_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n03-compute-schedule",
+      "name": "Compute Reminder Times",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-640, 300],
+      "notes": "REMINDER_FIRST_OFFSET_HOURS defaults to 24, REMINDER_FINAL_OFFSET_HOURS to 2. Both come from the client config — some practices want 48h instead of 24h."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "c1",
+              "operator": { "type": "dateTime", "operation": "after" },
+              "leftValue": "={{ $json.first_reminder_at }}",
+              "rightValue": "={{ $now.toISO() }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n04-if-time-remains",
+      "name": "IF — 24h Window Still Ahead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-420, 300],
+      "notes": "Same-day bookings are already inside the 24h window. False branch skips straight to the final reminder rather than firing a 'tomorrow' message about an appointment in three hours."
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $json.first_reminder_at }}"
+      },
+      "id": "n05-wait-24h",
+      "name": "Wait Until 24h Before",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [-200, 200],
+      "webhookId": "{{ WAIT_24H_WEBHOOK_ID }}",
+      "notes": "n8n offloads long waits to its scheduler — the execution is not held in memory. Requires a persistent DB (Postgres), not SQLite ephemeral, on self-hosted."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ '{{ BOOKING_STATUS_URL }}' + $json.booking_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "n06-check-status-1",
+      "name": "Re-check Booking Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [20, 200],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ BOOKING_API_CREDENTIAL_ID }}", "name": "{{ BOOKING_API_CREDENTIAL_NAME }}" }
+      },
+      "notes": "A day has passed. The appointment may have been cancelled or moved by phone. Never send a reminder without re-reading current state."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "c2",
+              "operator": { "type": "string", "operation": "equals" },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "confirmed"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n07-if-still-confirmed-1",
+      "name": "IF — Still Confirmed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [240, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{ WHATSAPP_BUSINESS_NUMBER_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('Compute Reminder Times').item.json.phone_number, type: 'template', template: { name: '{{ TEMPLATE_NAME_REMINDER_24H }}', language: { code: $('Compute Reminder Times').item.json.language }, components: [ { type: 'body', parameters: [ { type: 'text', text: $('Compute Reminder Times').item.json.patient_name }, { type: 'text', text: '{{ CLINIC_NAME }}' }, { type: 'text', text: DateTime.fromISO($('Compute Reminder Times').item.json.appointment_start).setZone('{{ CLINIC_TIMEZONE }}').toFormat('HH:mm') }, { type: 'text', text: $('Compute Reminder Times').item.json.provider_display_name } ] }, { type: 'button', sub_type: 'url', index: '0', parameters: [ { type: 'text', text: $('Compute Reminder Times').item.json.booking_id } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "n08-send-24h",
+      "name": "Send 24h Reminder (WhatsApp)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 200],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ WHATSAPP_CREDENTIAL_ID }}", "name": "{{ WHATSAPP_CREDENTIAL_NAME }}" }
+      },
+      "notes": "WhatsApp business-initiated messages OUTSIDE the 24h customer service window must use a PRE-APPROVED template. TEMPLATE_NAME_REMINDER_24H is the approved template's name in Meta Business Manager, and the body text lives THERE, not here. The variable order below must match the approved template's {{1}}..{{4}} exactly. The URL button carries the booking_id, producing the reschedule link."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "c3",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true },
+              "leftValue": "={{ $json.error === undefined }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n09-if-whatsapp-ok",
+      "name": "IF — WhatsApp Delivered",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [680, 200],
+      "notes": "False branch = the number is not on WhatsApp, or the send failed. Fall back to SMS."
+    },
+    {
+      "parameters": {
+        "resource": "sms",
+        "operation": "send",
+        "from": "{{ SMS_SENDER_ID }}",
+        "to": "={{ $('Compute Reminder Times').item.json.phone_number }}",
+        "message": "={{ $('Compute Reminder Times').item.json.language === 'tr' ? '{{ SMS_TEXT_REMINDER_24H_TR }}' : $('Compute Reminder Times').item.json.language === 'ar' ? '{{ SMS_TEXT_REMINDER_24H_AR }}' : '{{ SMS_TEXT_REMINDER_24H_EN }}' }}",
+        "options": {}
+      },
+      "id": "n10-sms-fallback-1",
+      "name": "SMS Fallback — 24h",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [900, 320],
+      "credentials": {
+        "twilioApi": { "id": "{{ SMS_CREDENTIAL_ID }}", "name": "{{ SMS_CREDENTIAL_NAME }}" }
+      },
+      "notes": "Swap the Twilio node for whatever SMS gateway the client uses (Netgsm and İletimerkezi are the usual choices in Turkey, Unifonic in the Gulf). SMS text is inline here because SMS has no template pre-approval — unlike WhatsApp."
+    },
+    {
+      "parameters": {
+        "resume": "specificTime",
+        "dateTime": "={{ $('Compute Reminder Times').item.json.final_reminder_at }}"
+      },
+      "id": "n11-wait-2h",
+      "name": "Wait Until 2h Before",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [900, 140],
+      "webhookId": "{{ WAIT_2H_WEBHOOK_ID }}"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ '{{ BOOKING_STATUS_URL }}' + $('Compute Reminder Times').item.json.booking_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "n12-check-status-2",
+      "name": "Re-check Before Final",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 140],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ BOOKING_API_CREDENTIAL_ID }}", "name": "{{ BOOKING_API_CREDENTIAL_NAME }}" }
+      },
+      "notes": "Patients most often cancel AFTER the 24h reminder lands. This check is the one that matters most."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "c4",
+              "operator": { "type": "string", "operation": "equals" },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "confirmed"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n13-if-still-confirmed-2",
+      "name": "IF — Still Confirmed (Final)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1340, 140]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{ WHATSAPP_BUSINESS_NUMBER_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('Compute Reminder Times').item.json.phone_number, type: 'template', template: { name: '{{ TEMPLATE_NAME_REMINDER_2H }}', language: { code: $('Compute Reminder Times').item.json.language }, components: [ { type: 'body', parameters: [ { type: 'text', text: $('Compute Reminder Times').item.json.patient_name }, { type: 'text', text: DateTime.fromISO($('Compute Reminder Times').item.json.appointment_start).setZone('{{ CLINIC_TIMEZONE }}').toFormat('HH:mm') }, { type: 'text', text: '{{ CLINIC_ADDRESS }}' } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "n14-send-2h",
+      "name": "Send Final Reminder (WhatsApp)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 140],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ WHATSAPP_CREDENTIAL_ID }}", "name": "{{ WHATSAPP_CREDENTIAL_NAME }}" }
+      },
+      "notes": "The 2h message carries the address instead of a reschedule link — two hours out, rescheduling is a phone call, not a form."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ BOOKING_EVENT_LOG_URL }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ booking_id: $('Compute Reminder Times').item.json.booking_id, event: 'reminder_sequence_complete', at: $now.toISO() }) }}",
+        "options": {}
+      },
+      "id": "n15-log",
+      "name": "Log Sequence Complete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1780, 140],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ BOOKING_API_CREDENTIAL_ID }}", "name": "{{ BOOKING_API_CREDENTIAL_NAME }}" }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 0
+      },
+      "id": "n16-noop-cancelled",
+      "name": "Stop — Booking Cancelled",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [460, 400],
+      "notes": "Terminal. Cancelled or rescheduled bookings exit here; the reschedule creates a fresh booking that re-triggers this workflow from the top."
+    }
+  ],
+  "connections": {
+    "Trigger — New Booking": {
+      "main": [[{ "node": "Ack Caller", "type": "main", "index": 0 }]]
+    },
+    "Ack Caller": {
+      "main": [[{ "node": "Compute Reminder Times", "type": "main", "index": 0 }]]
+    },
+    "Compute Reminder Times": {
+      "main": [[{ "node": "IF — 24h Window Still Ahead", "type": "main", "index": 0 }]]
+    },
+    "IF — 24h Window Still Ahead": {
+      "main": [
+        [{ "node": "Wait Until 24h Before", "type": "main", "index": 0 }],
+        [{ "node": "Wait Until 2h Before", "type": "main", "index": 0 }]
+      ]
+    },
+    "Wait Until 24h Before": {
+      "main": [[{ "node": "Re-check Booking Status", "type": "main", "index": 0 }]]
+    },
+    "Re-check Booking Status": {
+      "main": [[{ "node": "IF — Still Confirmed", "type": "main", "index": 0 }]]
+    },
+    "IF — Still Confirmed": {
+      "main": [
+        [{ "node": "Send 24h Reminder (WhatsApp)", "type": "main", "index": 0 }],
+        [{ "node": "Stop — Booking Cancelled", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send 24h Reminder (WhatsApp)": {
+      "main": [[{ "node": "IF — WhatsApp Delivered", "type": "main", "index": 0 }]]
+    },
+    "IF — WhatsApp Delivered": {
+      "main": [
+        [{ "node": "Wait Until 2h Before", "type": "main", "index": 0 }],
+        [{ "node": "SMS Fallback — 24h", "type": "main", "index": 0 }]
+      ]
+    },
+    "SMS Fallback — 24h": {
+      "main": [[{ "node": "Wait Until 2h Before", "type": "main", "index": 0 }]]
+    },
+    "Wait Until 2h Before": {
+      "main": [[{ "node": "Re-check Before Final", "type": "main", "index": 0 }]]
+    },
+    "Re-check Before Final": {
+      "main": [[{ "node": "IF — Still Confirmed (Final)", "type": "main", "index": 0 }]]
+    },
+    "IF — Still Confirmed (Final)": {
+      "main": [
+        [{ "node": "Send Final Reminder (WhatsApp)", "type": "main", "index": 0 }],
+        [{ "node": "Stop — Booking Cancelled", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send Final Reminder (WhatsApp)": {
+      "main": [[{ "node": "Log Sequence Complete", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "tags": [{ "name": "nova" }, { "name": "template" }]
+}

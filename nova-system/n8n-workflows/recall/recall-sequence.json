@@ -1,0 +1,371 @@
+{
+  "name": "Nova — Patient Recall Sequence (TEMPLATE)",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "_nova_template": true,
+    "_nova_note": "TEMPLATE. Every {{ SCREAMING_SNAKE }} token is a placeholder resolved from templates/client-config.example.json at onboarding. This workflow reads patient records — do not point it at a live database until the SELECT in 'Query Due Patients' has been reviewed against the client's real schema.",
+    "_nova_config_keys": [
+      "clinic.name",
+      "clinic.timezone",
+      "patient_db.type",
+      "patient_db.credential_name",
+      "patient_db.table",
+      "patient_db.columns",
+      "whatsapp.business_number_id",
+      "recall.enabled",
+      "recall.due_after_months",
+      "recall.followup_1_after_days",
+      "recall.followup_2_after_days",
+      "recall.daily_send_cap",
+      "recall.quiet_hours",
+      "recall.templates"
+    ]
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "{{ CLINIC_TIMEZONE }}",
+    "saveManualExecutions": true,
+    "errorWorkflow": "{{ ERROR_WORKFLOW_ID }}"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "{{ RECALL_CRON }}"
+            }
+          ]
+        }
+      },
+      "id": "r01-schedule",
+      "name": "Daily Recall Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-1120, 300],
+      "notes": "RECALL_CRON example: '0 10 * * 1-5' — 10:00 on weekdays, in CLINIC_TIMEZONE. Never schedule recall on a weekend or outside business hours; a recall message a patient cannot act on is a message they ignore."
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n  p.{{ COL_PATIENT_ID }}      AS patient_id,\n  p.{{ COL_PATIENT_NAME }}    AS patient_name,\n  p.{{ COL_PHONE }}           AS phone_number,\n  COALESCE(p.{{ COL_LANGUAGE }}, 'en') AS language,\n  p.{{ COL_LAST_VISIT }}      AS last_visit,\n  p.{{ COL_LAST_PROVIDER }}   AS last_provider\nFROM {{ PATIENT_TABLE }} p\nWHERE p.{{ COL_LAST_VISIT }} <= (CURRENT_DATE - INTERVAL '{{ RECALL_DUE_AFTER_MONTHS }} months')\n  AND p.{{ COL_LAST_VISIT }} >  (CURRENT_DATE - INTERVAL '{{ RECALL_DUE_AFTER_MONTHS }} months' - INTERVAL '1 day')\n  AND p.{{ COL_OPTED_OUT }} IS NOT TRUE\n  AND p.{{ COL_PHONE }} IS NOT NULL\n  AND NOT EXISTS (\n    SELECT 1 FROM {{ RECALL_LOG_TABLE }} r\n    WHERE r.patient_id = p.{{ COL_PATIENT_ID }}\n      AND r.created_at > (CURRENT_DATE - INTERVAL '{{ RECALL_COOLDOWN_MONTHS }} months')\n  )\n  AND NOT EXISTS (\n    SELECT 1 FROM {{ APPOINTMENT_TABLE }} a\n    WHERE a.patient_id = p.{{ COL_PATIENT_ID }}\n      AND a.starts_at > CURRENT_DATE\n      AND a.status = 'confirmed'\n  )\nORDER BY p.{{ COL_LAST_VISIT }} ASC\nLIMIT {{ RECALL_DAILY_CAP }};",
+        "options": {}
+      },
+      "id": "r02-query-due",
+      "name": "Query Due Patients",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-900, 300],
+      "credentials": {
+        "postgres": { "id": "{{ PATIENT_DB_CREDENTIAL_ID }}", "name": "{{ PATIENT_DB_CREDENTIAL_NAME }}" }
+      },
+      "notes": "REVIEW THIS QUERY AGAINST THE CLIENT'S REAL SCHEMA BEFORE RUNNING IT. Four guards are doing real work here and none are optional:\n1. The two-sided date window catches patients crossing the threshold TODAY. A one-sided '<= 6 months ago' would re-message the entire back catalogue on first run.\n2. opted_out — legally required, see README.\n3. Cooldown against the recall log — never start a second campaign for someone still inside a running one.\n4. No future confirmed appointment — never recall someone already booked.\nIf the client's PMS is Dentrix/OpenDental rather than Postgres, replace this node with their API and keep all four guards."
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": { "reset": false }
+      },
+      "id": "r03-split",
+      "name": "One Patient At A Time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [-680, 300],
+      "notes": "Each patient runs an independent multi-day sequence. Batch size 1 keeps one patient's failure from aborting the rest."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{ WHATSAPP_BUSINESS_NUMBER_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $json.phone_number, type: 'template', template: { name: '{{ TEMPLATE_NAME_RECALL_1 }}', language: { code: $json.language }, components: [ { type: 'body', parameters: [ { type: 'text', text: $json.patient_name }, { type: 'text', text: '{{ CLINIC_NAME }}' }, { type: 'text', text: String({{ RECALL_DUE_AFTER_MONTHS }}) } ] }, { type: 'button', sub_type: 'url', index: '0', parameters: [ { type: 'text', text: String($json.patient_id) } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "r04-send-first",
+      "name": "Recall Touch 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-460, 300],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ WHATSAPP_CREDENTIAL_ID }}", "name": "{{ WHATSAPP_CREDENTIAL_NAME }}" }
+      },
+      "notes": "Approved template body, 3 vars: name, clinic, months since last visit. URL button carries patient_id → booking link."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ RECALL_LOG_URL }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ patient_id: $('One Patient At A Time').item.json.patient_id, touch: 1, channel: 'whatsapp', at: $now.toISO() }) }}",
+        "options": {}
+      },
+      "id": "r05-log-1",
+      "name": "Log Touch 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-240, 300],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ RECALL_API_CREDENTIAL_ID }}", "name": "{{ RECALL_API_CREDENTIAL_NAME }}" }
+      },
+      "notes": "Writes to RECALL_LOG_TABLE. This is what the cooldown guard in the query reads — log BEFORE the wait, not after the sequence ends."
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ {{ RECALL_FOLLOWUP_1_AFTER_DAYS }} }}",
+        "unit": "days"
+      },
+      "id": "r06-wait-1",
+      "name": "Wait — Follow-up 1 Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [-20, 300],
+      "webhookId": "{{ WAIT_RECALL_1_WEBHOOK_ID }}",
+      "notes": "RECALL_FOLLOWUP_1_AFTER_DAYS — 5 to 7 is the usual setting. Shorter reads as nagging."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ '{{ RECALL_RESPONSE_URL }}' + $('One Patient At A Time').item.json.patient_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "r07-check-response-1",
+      "name": "Did They Respond?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [200, 300],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ RECALL_API_CREDENTIAL_ID }}", "name": "{{ RECALL_API_CREDENTIAL_NAME }}" }
+      },
+      "notes": "Must return { responded: bool, booked: bool, opted_out: bool }. 'Responded' should count ANY inbound signal: a WhatsApp reply, a booking, an inbound call matched to their number, or an opt-out. A patient who phoned the clinic and got an appointment must not receive follow-up 1."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "rc1",
+              "operator": { "type": "boolean", "operation": "false", "singleValue": true },
+              "leftValue": "={{ $json.responded || $json.booked || $json.opted_out }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "r08-if-silent-1",
+      "name": "IF — Still Silent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [420, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{ WHATSAPP_BUSINESS_NUMBER_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('One Patient At A Time').item.json.phone_number, type: 'template', template: { name: '{{ TEMPLATE_NAME_RECALL_2 }}', language: { code: $('One Patient At A Time').item.json.language }, components: [ { type: 'body', parameters: [ { type: 'text', text: $('One Patient At A Time').item.json.patient_name }, { type: 'text', text: '{{ CLINIC_NAME }}' } ] }, { type: 'button', sub_type: 'url', index: '0', parameters: [ { type: 'text', text: String($('One Patient At A Time').item.json.patient_id) } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "r09-send-second",
+      "name": "Recall Touch 2 — Follow-up",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [640, 240],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ WHATSAPP_CREDENTIAL_ID }}", "name": "{{ WHATSAPP_CREDENTIAL_NAME }}" }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ RECALL_LOG_URL }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ patient_id: $('One Patient At A Time').item.json.patient_id, touch: 2, channel: 'whatsapp', at: $now.toISO() }) }}",
+        "options": {}
+      },
+      "id": "r10-log-2",
+      "name": "Log Touch 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [860, 240],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ RECALL_API_CREDENTIAL_ID }}", "name": "{{ RECALL_API_CREDENTIAL_NAME }}" }
+      }
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ {{ RECALL_FOLLOWUP_2_AFTER_DAYS }} }}",
+        "unit": "days"
+      },
+      "id": "r11-wait-2",
+      "name": "Wait — Follow-up 2 Delay",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1080, 240],
+      "webhookId": "{{ WAIT_RECALL_2_WEBHOOK_ID }}",
+      "notes": "RECALL_FOLLOWUP_2_AFTER_DAYS — 10 to 14 is the usual setting. The final touch should feel like a last courtesy, not a third chase."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ '{{ RECALL_RESPONSE_URL }}' + $('One Patient At A Time').item.json.patient_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": { "response": { "response": { "neverError": true } } }
+      },
+      "id": "r12-check-response-2",
+      "name": "Did They Respond? (2)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1300, 240],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ RECALL_API_CREDENTIAL_ID }}", "name": "{{ RECALL_API_CREDENTIAL_NAME }}" }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "rc2",
+              "operator": { "type": "boolean", "operation": "false", "singleValue": true },
+              "leftValue": "={{ $json.responded || $json.booked || $json.opted_out }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "r13-if-silent-2",
+      "name": "IF — Still Silent (2)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1520, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{ WHATSAPP_BUSINESS_NUMBER_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: $('One Patient At A Time').item.json.phone_number, type: 'template', template: { name: '{{ TEMPLATE_NAME_RECALL_3 }}', language: { code: $('One Patient At A Time').item.json.language }, components: [ { type: 'body', parameters: [ { type: 'text', text: $('One Patient At A Time').item.json.patient_name }, { type: 'text', text: '{{ CLINIC_NAME }}' }, { type: 'text', text: '{{ CLINIC_PHONE_NUMBER }}' } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "r14-send-third",
+      "name": "Recall Touch 3 — Final",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1740, 180],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ WHATSAPP_CREDENTIAL_ID }}", "name": "{{ WHATSAPP_CREDENTIAL_NAME }}" }
+      },
+      "notes": "Final touch. Body should say plainly that this is the last message and give the clinic phone number — no button, no chase. This is the message that keeps recall from reading as spam."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "{{ RECALL_LOG_URL }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ patient_id: $('One Patient At A Time').item.json.patient_id, touch: 3, channel: 'whatsapp', at: $now.toISO(), sequence_complete: true }) }}",
+        "options": {}
+      },
+      "id": "r15-log-3",
+      "name": "Log Sequence Complete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1960, 180],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ RECALL_API_CREDENTIAL_ID }}", "name": "{{ RECALL_API_CREDENTIAL_NAME }}" }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "r16-stop-responded",
+      "name": "Stop — Patient Responded",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [640, 420],
+      "notes": "Terminal for both response checks. Booked, replied, or opted out — the sequence ends here either way."
+    }
+  ],
+  "connections": {
+    "Daily Recall Scan": {
+      "main": [[{ "node": "Query Due Patients", "type": "main", "index": 0 }]]
+    },
+    "Query Due Patients": {
+      "main": [[{ "node": "One Patient At A Time", "type": "main", "index": 0 }]]
+    },
+    "One Patient At A Time": {
+      "main": [[], [{ "node": "Recall Touch 1", "type": "main", "index": 0 }]]
+    },
+    "Recall Touch 1": {
+      "main": [[{ "node": "Log Touch 1", "type": "main", "index": 0 }]]
+    },
+    "Log Touch 1": {
+      "main": [[{ "node": "Wait — Follow-up 1 Delay", "type": "main", "index": 0 }]]
+    },
+    "Wait — Follow-up 1 Delay": {
+      "main": [[{ "node": "Did They Respond?", "type": "main", "index": 0 }]]
+    },
+    "Did They Respond?": {
+      "main": [[{ "node": "IF — Still Silent", "type": "main", "index": 0 }]]
+    },
+    "IF — Still Silent": {
+      "main": [
+        [{ "node": "Recall Touch 2 — Follow-up", "type": "main", "index": 0 }],
+        [{ "node": "Stop — Patient Responded", "type": "main", "index": 0 }]
+      ]
+    },
+    "Recall Touch 2 — Follow-up": {
+      "main": [[{ "node": "Log Touch 2", "type": "main", "index": 0 }]]
+    },
+    "Log Touch 2": {
+      "main": [[{ "node": "Wait — Follow-up 2 Delay", "type": "main", "index": 0 }]]
+    },
+    "Wait — Follow-up 2 Delay": {
+      "main": [[{ "node": "Did They Respond? (2)", "type": "main", "index": 0 }]]
+    },
+    "Did They Respond? (2)": {
+      "main": [[{ "node": "IF — Still Silent (2)", "type": "main", "index": 0 }]]
+    },
+    "IF — Still Silent (2)": {
+      "main": [
+        [{ "node": "Recall Touch 3 — Final", "type": "main", "index": 0 }],
+        [{ "node": "Stop — Patient Responded", "type": "main", "index": 0 }]
+      ]
+    },
+    "Recall Touch 3 — Final": {
+      "main": [[{ "node": "Log Sequence Complete", "type": "main", "index": 0 }]]
+    },
+    "Log Sequence Complete": {
+      "main": [[{ "node": "One Patient At A Time", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "tags": [{ "name": "nova" }, { "name": "template" }]
+}

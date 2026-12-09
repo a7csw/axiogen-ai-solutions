@@ -1,0 +1,224 @@
+{
+  "name": "Nova — Daily Provider Digest (TEMPLATE)",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "_nova_template": true,
+    "_nova_note": "TEMPLATE. Every {{ SCREAMING_SNAKE }} token is a placeholder resolved from templates/client-config.example.json at onboarding. PROVIDER_LIST here must stay in sync with PROVIDER_LIST in vapi/multi-provider-routing.ts — both are generated from the same providers[] block in the client config.",
+    "_nova_config_keys": [
+      "clinic.name",
+      "clinic.timezone",
+      "providers",
+      "calendar.provider",
+      "calendar.credential_name",
+      "digest.enabled",
+      "digest.cron",
+      "digest.channels",
+      "digest.recipients"
+    ]
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "{{ CLINIC_TIMEZONE }}",
+    "saveManualExecutions": true,
+    "errorWorkflow": "{{ ERROR_WORKFLOW_ID }}"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "{{ DIGEST_CRON }}" }]
+        }
+      },
+      "id": "d01-schedule",
+      "name": "Morning Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [-1120, 300],
+      "notes": "DIGEST_CRON example: '0 7 * * 1-6' — 07:00 Mon–Sat in CLINIC_TIMEZONE, matching NovaDent's opening days. Fire it about 2 hours before the first appointment so the owner can act on a gap or a no-show risk."
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1",
+              "name": "day_start",
+              "value": "={{ $now.setZone('{{ CLINIC_TIMEZONE }}').startOf('day').toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "d2",
+              "name": "day_end",
+              "value": "={{ $now.setZone('{{ CLINIC_TIMEZONE }}').endOf('day').toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "d3",
+              "name": "day_label",
+              "value": "={{ $now.setZone('{{ CLINIC_TIMEZONE }}').toFormat('cccc d LLLL') }}",
+              "type": "string"
+            },
+            {
+              "id": "d4",
+              "name": "providers",
+              "value": "={{ {{ PROVIDER_LIST_JSON }} }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d02-window",
+      "name": "Build Day Window",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-900, 300],
+      "notes": "PROVIDER_LIST_JSON is injected at onboarding as a literal array: [{ \"id\": \"...\", \"display_name\": \"...\", \"calendar_id\": \"...\" }, ...]. Generate it from the same providers[] block that feeds vapi/multi-provider-routing.ts so the two never drift."
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "providers",
+        "options": {}
+      },
+      "id": "d03-split-providers",
+      "name": "Split Providers",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [-680, 300]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "calendar": { "__rl": true, "value": "={{ $json.calendar_id }}", "mode": "id" },
+        "returnAll": true,
+        "timeMin": "={{ $('Build Day Window').first().json.day_start }}",
+        "timeMax": "={{ $('Build Day Window').first().json.day_end }}",
+        "options": { "singleEvents": true, "orderBy": "startTime" }
+      },
+      "id": "d04-fetch-events",
+      "name": "Fetch Today's Bookings",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [-460, 300],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleCalendarOAuth2Api": { "id": "{{ CALENDAR_CREDENTIAL_ID }}", "name": "{{ CALENDAR_CREDENTIAL_NAME }}" }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Swap this node for the client's actual calendar system (Cal.com, Outlook, or a PMS API). alwaysOutputData + continueRegularOutput are both deliberate: a provider with an empty day must still appear in the digest as 'no appointments', and one broken calendar must not kill the whole digest."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Group today's events by provider and produce the digest payload.\n// Runs once over all items (runOnceForAllItems), so it sees every provider's\n// events together — that is what makes the cross-provider gap analysis possible.\n\nconst tz = '{{ CLINIC_TIMEZONE }}';\nconst providers = $('Build Day Window').first().json.providers;\nconst dayLabel = $('Build Day Window').first().json.day_label;\n\n// Map every fetched event back to the provider whose calendar it came from.\nconst byProvider = {};\nfor (const p of providers) {\n  byProvider[p.id] = { provider: p, events: [] };\n}\n\nfor (const item of $input.all()) {\n  const ev = item.json;\n  if (!ev || !ev.start) continue;\n  // pairedItem walks back to the Split Providers item this event came from.\n  const src = $('Split Providers').itemMatching(item.pairedItem?.item ?? 0).json;\n  const bucket = byProvider[src.id];\n  if (!bucket) continue;\n  bucket.events.push({\n    start: ev.start.dateTime ?? ev.start.date,\n    end: ev.end?.dateTime ?? ev.end?.date,\n    title: ev.summary ?? 'Appointment',\n    status: ev.status ?? 'confirmed',\n  });\n}\n\n// Per-provider summary lines.\nconst lines = [];\nlet total = 0;\nlet firstStart = null;\nlet lastEnd = null;\n\nfor (const p of providers) {\n  const bucket = byProvider[p.id];\n  const events = bucket.events\n    .filter((e) => e.status !== 'cancelled')\n    .sort((a, b) => String(a.start).localeCompare(String(b.start)));\n\n  total += events.length;\n\n  if (events.length === 0) {\n    lines.push(`• ${p.display_name}: no appointments`);\n    continue;\n  }\n\n  const fmt = (iso) => DateTime.fromISO(iso).setZone(tz).toFormat('HH:mm');\n  const first = fmt(events[0].start);\n  const last = fmt(events[events.length - 1].end ?? events[events.length - 1].start);\n\n  if (!firstStart || events[0].start < firstStart) firstStart = events[0].start;\n  const endOfDay = events[events.length - 1].end ?? events[events.length - 1].start;\n  if (!lastEnd || endOfDay > lastEnd) lastEnd = endOfDay;\n\n  // Gaps over GAP_THRESHOLD_MINUTES are what the owner actually acts on —\n  // an hour of dead chair time is a slot worth filling with a recall patient.\n  const gaps = [];\n  for (let i = 1; i < events.length; i++) {\n    const prevEnd = DateTime.fromISO(events[i - 1].end ?? events[i - 1].start);\n    const nextStart = DateTime.fromISO(events[i].start);\n    const mins = nextStart.diff(prevEnd, 'minutes').minutes;\n    if (mins >= {{ GAP_THRESHOLD_MINUTES }}) {\n      gaps.push(`${prevEnd.setZone(tz).toFormat('HH:mm')}–${nextStart.setZone(tz).toFormat('HH:mm')}`);\n    }\n  }\n\n  let line = `• ${p.display_name}: ${events.length} appt${events.length === 1 ? '' : 's'}, ${first}–${last}`;\n  if (gaps.length) line += `\\n   open: ${gaps.join(', ')}`;\n  lines.push(line);\n}\n\nconst text =\n  `${'{{ CLINIC_NAME }}'} — ${dayLabel}\\n` +\n  `${total} appointment${total === 1 ? '' : 's'} today\\n\\n` +\n  lines.join('\\n');\n\nreturn [{ json: { text, total, day_label: dayLabel, provider_lines: lines } }];"
+      },
+      "id": "d05-build-digest",
+      "name": "Build Digest Text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-240, 300],
+      "notes": "Mode must be 'Run Once for All Items'. GAP_THRESHOLD_MINUTES (e.g. 45) controls which idle windows get called out — the gap list is the part of this digest a practice owner actually acts on."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            {
+              "id": "dc1",
+              "operator": { "type": "boolean", "operation": "true", "singleValue": true },
+              "leftValue": "={{ {{ DIGEST_SEND_ON_EMPTY_DAYS }} || $json.total > 0 }}"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d06-if-worth-sending",
+      "name": "IF — Worth Sending",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-20, 300],
+      "notes": "DIGEST_SEND_ON_EMPTY_DAYS (true/false). On public holidays and closure days a zero-appointment digest is noise; some owners still want it as proof the system ran."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v21.0/{{ WHATSAPP_BUSINESS_NUMBER_ID }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', to: '{{ OWNER_WHATSAPP_NUMBER }}', type: 'template', template: { name: '{{ TEMPLATE_NAME_DIGEST }}', language: { code: '{{ OWNER_LANGUAGE }}' }, components: [ { type: 'body', parameters: [ { type: 'text', text: $json.day_label }, { type: 'text', text: String($json.total) }, { type: 'text', text: $json.provider_lines.join(' | ').slice(0, 900) } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "d07-send-whatsapp",
+      "name": "Send Digest — WhatsApp",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [200, 220],
+      "credentials": {
+        "httpHeaderAuth": { "id": "{{ WHATSAPP_CREDENTIAL_ID }}", "name": "{{ WHATSAPP_CREDENTIAL_NAME }}" }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "WhatsApp template variables cannot contain newlines, so the per-provider lines are flattened with ' | ' and truncated at 900 chars. The email branch carries the full formatted version — which is why both channels exist rather than one."
+    },
+    {
+      "parameters": {
+        "sendTo": "{{ OWNER_EMAIL }}",
+        "subject": "={{ '{{ CLINIC_NAME }}' + ' — schedule for ' + $json.day_label }}",
+        "emailType": "text",
+        "message": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "d08-send-email",
+      "name": "Send Digest — Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [200, 380],
+      "credentials": {
+        "gmailOAuth2": { "id": "{{ EMAIL_CREDENTIAL_ID }}", "name": "{{ EMAIL_CREDENTIAL_NAME }}" }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Swap for the SMTP node if the client isn't on Google Workspace. Plain text is deliberate — this gets read on a phone at 7am."
+    },
+    {
+      "parameters": {},
+      "id": "d09-noop-skip",
+      "name": "Skip — Empty Day",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [200, 520]
+    }
+  ],
+  "connections": {
+    "Morning Trigger": {
+      "main": [[{ "node": "Build Day Window", "type": "main", "index": 0 }]]
+    },
+    "Build Day Window": {
+      "main": [[{ "node": "Split Providers", "type": "main", "index": 0 }]]
+    },
+    "Split Providers": {
+      "main": [[{ "node": "Fetch Today's Bookings", "type": "main", "index": 0 }]]
+    },
+    "Fetch Today's Bookings": {
+      "main": [[{ "node": "Build Digest Text", "type": "main", "index": 0 }]]
+    },
+    "Build Digest Text": {
+      "main": [[{ "node": "IF — Worth Sending", "type": "main", "index": 0 }]]
+    },
+    "IF — Worth Sending": {
+      "main": [
+        [
+          { "node": "Send Digest — WhatsApp", "type": "main", "index": 0 },
+          { "node": "Send Digest — Email", "type": "main", "index": 0 }
+        ],
+        [{ "node": "Skip — Empty Day", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "pinData": {},
+  "tags": [{ "name": "nova" }, { "name": "template" }]
+}

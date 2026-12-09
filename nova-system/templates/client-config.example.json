@@ -1,0 +1,213 @@
+{
+  "_README": "EXAMPLE ONLY — every value below is fake. Copy to clients/<slug>.json, replace everything, and never commit the filled-in copy. This one file holds every placeholder used across vapi/multi-provider-routing.ts and all three n8n workflows, so onboarding is one form to fill in rather than a hunt through five files. Keys marked _fills_ list which files consume that block.",
+
+  "client_slug": "EXAMPLE-novadent-istanbul",
+  "onboarded_on": "2026-01-15",
+  "status": "EXAMPLE",
+
+  "clinic": {
+    "_fills_": ["vapi/multi-provider-routing.ts", "all three workflows"],
+    "name": "EXAMPLE NovaDent Clinic",
+    "phone_number": "+90 212 000 00 00",
+    "address": "EXAMPLE 123 Health Street, Şişli, Istanbul",
+    "timezone": "Europe/Istanbul",
+    "opening_days": [1, 2, 3, 4, 5, 6],
+    "opening_hours": { "start": "09:00", "end": "18:00" },
+    "languages": ["en", "tr", "ar"],
+    "default_language": "tr"
+  },
+
+  "providers": [
+    {
+      "_note": "This array is the single source for PROVIDER_LIST in multi-provider-routing.ts AND PROVIDER_LIST_JSON in daily-digest.json. Generate both from here; do not hand-edit either.",
+      "id": "EXAMPLE_dr_yilmaz",
+      "calendar_id": "EXAMPLE_yilmaz@clinic.example.com",
+      "display_name": { "en": "Dr. Yilmaz", "tr": "Dr. Yılmaz", "ar": "الدكتور يلماز" },
+      "specialties": {
+        "en": ["general dentistry", "cleanings", "checkups"],
+        "tr": ["genel diş hekimliği", "temizlik", "kontrol"],
+        "ar": ["طب الأسنان العام", "التنظيف", "الفحص"]
+      },
+      "bookable": true
+    },
+    {
+      "id": "EXAMPLE_dr_demir",
+      "calendar_id": "EXAMPLE_demir@clinic.example.com",
+      "display_name": { "en": "Dr. Demir", "tr": "Dr. Demir", "ar": "الدكتورة دمير" },
+      "specialties": {
+        "en": ["implants", "extractions", "oral surgery"],
+        "tr": ["implant", "çekim", "ağız cerrahisi"],
+        "ar": ["الزراعة", "الخلع", "جراحة الفم"]
+      },
+      "bookable": true
+    },
+    {
+      "_note": "bookable:false — appears in the owner's digest, never offered to callers.",
+      "id": "EXAMPLE_dr_visiting",
+      "calendar_id": "EXAMPLE_visiting@clinic.example.com",
+      "display_name": { "en": "Dr. Aydın (visiting)", "tr": "Dr. Aydın (misafir)", "ar": "الدكتور آيدن (زائر)" },
+      "specialties": { "en": ["orthodontics"], "tr": ["ortodonti"], "ar": ["تقويم الأسنان"] },
+      "bookable": false
+    }
+  ],
+
+  "vapi": {
+    "_fills_": ["vapi/multi-provider-routing.ts"],
+    "public_key_env": "VITE_VAPI_PUBLIC_KEY",
+    "_public_key_note": "Never put the key itself in this file. The demo site reads it from .env.local; production reads it from the deployment's env.",
+    "booking_webhook_url": "EXAMPLE_https://n8n.example.com/webhook/nova-booking",
+    "booking_webhook_secret_ref": "EXAMPLE_vault://nova/novadent/vapi-webhook-secret",
+    "assistant_ids": {
+      "_note": "Filled in after the assistants are created in Vapi. One per language.",
+      "en": "EXAMPLE_asst_00000000-0000-0000-0000-000000000001",
+      "tr": "EXAMPLE_asst_00000000-0000-0000-0000-000000000002",
+      "ar": "EXAMPLE_asst_00000000-0000-0000-0000-000000000003"
+    }
+  },
+
+  "calendar": {
+    "_fills_": ["n8n-workflows/provider-digest/daily-digest.json"],
+    "provider": "google",
+    "_provider_options": ["google", "calcom", "outlook", "pms_api"],
+    "credential_name": "EXAMPLE — NovaDent Google Calendar",
+    "credential_id": "EXAMPLE_n8n_cred_001"
+  },
+
+  "whatsapp": {
+    "_fills_": ["all three workflows"],
+    "business_number_id": "EXAMPLE_109876543210987",
+    "_business_number_id_note": "The numeric PHONE NUMBER ID from Meta Business Manager — not the phone number itself. Getting these two confused is the most common setup error.",
+    "display_number": "+90 212 000 00 00",
+    "credential_name": "EXAMPLE — NovaDent WhatsApp Bearer",
+    "credential_id": "EXAMPLE_n8n_cred_002",
+    "_credential_note": "n8n Header Auth credential: name 'Authorization', value 'Bearer <permanent access token>'.",
+    "approved_templates": {
+      "_note": "Template BODIES live in Meta Business Manager, not here. These are just the approved names. Each must be submitted and approved separately per language — 3 languages x 4 templates = 12 submissions. Start on day one of onboarding; approval takes hours to days and marketing-category templates get rejected.",
+      "reminder_24h": "EXAMPLE_nova_reminder_24h_v1",
+      "reminder_2h": "EXAMPLE_nova_reminder_2h_v1",
+      "recall_1": "EXAMPLE_nova_recall_first_v1",
+      "recall_2": "EXAMPLE_nova_recall_followup_v1",
+      "recall_3": "EXAMPLE_nova_recall_final_v1",
+      "daily_digest": "EXAMPLE_nova_owner_digest_v1"
+    }
+  },
+
+  "sms": {
+    "_fills_": ["n8n-workflows/reminders/reminder-sequence.json"],
+    "_note": "Fallback only, used when a WhatsApp send fails. The template ships a Twilio node; swap it for Netgsm or İletimerkezi in Turkey, Unifonic in the Gulf.",
+    "gateway": "twilio",
+    "sender_id": "EXAMPLE_NOVADENT",
+    "credential_name": "EXAMPLE — NovaDent Twilio",
+    "credential_id": "EXAMPLE_n8n_cred_003",
+    "fallback_text": {
+      "reminder_24h": {
+        "en": "EXAMPLE: Hi, this is a reminder of your appointment at NovaDent tomorrow. Call +90 212 000 00 00 to reschedule.",
+        "tr": "EXAMPLE: Merhaba, yarınki NovaDent randevunuzu hatırlatırız. Değişiklik için +90 212 000 00 00.",
+        "ar": "EXAMPLE: تذكير بموعدك في عيادة نوفادنت غداً. للتغيير اتصل على 00 00 000 212 90+."
+      }
+    }
+  },
+
+  "patient_db": {
+    "_fills_": ["n8n-workflows/recall/recall-sequence.json"],
+    "_note": "The block most likely to need hand-work. Very few practices run a queryable Postgres — see the recall README for the per-system options.",
+    "type": "postgres",
+    "_type_options": ["postgres", "mysql", "http_api", "google_sheets", "pms_export"],
+    "credential_name": "EXAMPLE — NovaDent Patient DB (read-only)",
+    "credential_id": "EXAMPLE_n8n_cred_004",
+    "_credential_note": "Use a READ-ONLY database role. The recall workflow never writes to the patient table; writes go through the recall log API.",
+    "tables": {
+      "patients": "EXAMPLE_patients",
+      "appointments": "EXAMPLE_appointments",
+      "recall_log": "EXAMPLE_recall_log"
+    },
+    "columns": {
+      "patient_id": "EXAMPLE_id",
+      "patient_name": "EXAMPLE_full_name",
+      "phone": "EXAMPLE_phone_e164",
+      "language": "EXAMPLE_preferred_language",
+      "last_visit": "EXAMPLE_last_visit_date",
+      "last_provider": "EXAMPLE_last_provider_id",
+      "opted_out": "EXAMPLE_marketing_opt_out"
+    }
+  },
+
+  "booking_api": {
+    "_fills_": ["n8n-workflows/reminders/reminder-sequence.json", "n8n-workflows/recall/recall-sequence.json"],
+    "_note": "Small state API the workflows read and write. If the client has no such service, this is the one piece you build per client.",
+    "status_url": "EXAMPLE_https://api.example.com/bookings/",
+    "_status_contract": "GET {status_url}{booking_id} -> { \"status\": \"confirmed\" | \"cancelled\" | \"rescheduled\" }",
+    "event_log_url": "EXAMPLE_https://api.example.com/bookings/events",
+    "recall_log_url": "EXAMPLE_https://api.example.com/recall/log",
+    "_recall_log_contract": "POST { patient_id, touch, channel, at }",
+    "recall_response_url": "EXAMPLE_https://api.example.com/recall/status/",
+    "_recall_response_contract": "GET {url}{patient_id} -> { \"responded\": bool, \"booked\": bool, \"opted_out\": bool }. Must count ANY inbound signal as responded — reply, booking, or inbound call matched to the number.",
+    "credential_name": "EXAMPLE — NovaDent Booking API",
+    "credential_id": "EXAMPLE_n8n_cred_005"
+  },
+
+  "reminders": {
+    "_fills_": ["n8n-workflows/reminders/reminder-sequence.json"],
+    "enabled": true,
+    "webhook_path": "EXAMPLE_nova-booking-a7f3c9e1",
+    "_webhook_path_note": "Must be distinct and unguessable per client — this endpoint schedules outbound messages.",
+    "first_offset_hours": 24,
+    "final_offset_hours": 2,
+    "reschedule_base_url": "EXAMPLE_https://novadent.example.com/r/",
+    "sms_fallback_enabled": true
+  },
+
+  "recall": {
+    "_fills_": ["n8n-workflows/recall/recall-sequence.json"],
+    "enabled": false,
+    "_enabled_note": "Ships DISABLED. Do not enable until the inbound opt-out workflow exists and the SQL has been run read-only against the client's real schema.",
+    "cron": "0 10 * * 1-5",
+    "due_after_months": 6,
+    "cooldown_months": 4,
+    "followup_1_after_days": 7,
+    "followup_2_after_days": 14,
+    "daily_send_cap": 40,
+    "_daily_send_cap_note": "Start at 5 for the first three days on a new client regardless of practice size.",
+    "quiet_hours": { "start": "20:00", "end": "09:00" }
+  },
+
+  "digest": {
+    "_fills_": ["n8n-workflows/provider-digest/daily-digest.json"],
+    "enabled": true,
+    "cron": "0 7 * * 1-6",
+    "gap_threshold_minutes": 45,
+    "send_on_empty_days": false,
+    "channels": ["whatsapp", "email"],
+    "recipients": [
+      {
+        "role": "owner",
+        "name": "EXAMPLE Dr. A. Yılmaz",
+        "whatsapp": "+900000000000",
+        "email": "EXAMPLE_owner@clinic.example.com",
+        "language": "tr"
+      }
+    ],
+    "email_credential_name": "EXAMPLE — NovaDent Gmail",
+    "email_credential_id": "EXAMPLE_n8n_cred_006"
+  },
+
+  "n8n": {
+    "_fills_": ["all three workflows"],
+    "instance_url": "EXAMPLE_https://n8n.example.com",
+    "error_workflow_id": "EXAMPLE_wf_error_handler_001",
+    "_error_workflow_note": "Must actually alert a human. The digest in particular fails quietly.",
+    "_db_requirement": "Self-hosted n8n MUST use Postgres, not SQLite. The reminder and recall workflows hold Wait nodes open for hours or days; on SQLite a restart drops every pending message with no error."
+  },
+
+  "_onboarding_checklist": [
+    "1. Fill in every EXAMPLE_ value above; delete every _note and _fills_ key from the working copy.",
+    "2. Submit all WhatsApp templates to Meta (12 submissions for 3 languages). Do this FIRST — it is the long pole.",
+    "3. Create the six n8n credentials and record their IDs here.",
+    "4. Generate PROVIDER_LIST (TypeScript) and PROVIDER_LIST_JSON (digest workflow) from the providers[] block above.",
+    "5. Import the three workflows; substitute tokens; leave all three inactive.",
+    "6. Run the recall SQL read-only against the real schema and check the row count is small.",
+    "7. Build the inbound opt-out workflow. Recall stays disabled until this exists.",
+    "8. Test reminders with minute-scale offsets against your own number.",
+    "9. Activate digest first, reminders second, recall last with daily_send_cap at 5."
+  ]
+}
