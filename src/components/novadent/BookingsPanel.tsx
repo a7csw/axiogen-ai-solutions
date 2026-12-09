@@ -12,10 +12,10 @@ const BookingsPanel = ({ bookings }: Props) => {
   const { t } = useTranslation();
 
   return (
-    <Card>
+    <Card className="rounded-[1.5rem] border-border bg-surface-1 shadow-none">
       <CardHeader className="flex flex-row items-center gap-2 space-y-0 pb-3">
-        <CalendarCheck className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">{t("demo.novaDent.bookingsPanel.title")}</CardTitle>
+        <CalendarCheck className="h-5 w-5 text-muted-foreground" aria-hidden />
+        <CardTitle className="font-sans text-lg font-medium text-heading">{t("demo.novaDent.bookingsPanel.title")}</CardTitle>
         {bookings.length > 0 && (
           <Badge variant="secondary" className="ms-auto">
             {bookings.length}
@@ -32,16 +32,16 @@ const BookingsPanel = ({ bookings }: Props) => {
             {bookings.map((booking) => (
               <li
                 key={booking.id}
-                className="rounded-xl border border-border bg-background p-4 hover-lift"
+                className="rounded-xl border border-border bg-background p-4"
               >
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10">
-                      <User className="h-4 w-4 text-primary" />
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-muted">
+                      <User className="h-4 w-4 text-heading" aria-hidden />
                     </div>
-                    <p className="font-semibold text-foreground">{booking.patientName}</p>
+                    <p className="font-medium text-heading">{booking.patientName}</p>
                   </div>
-                  <Badge variant="outline" className="border-accent/50 text-accent">
+                  <Badge variant="outline" className="border-border-strong font-normal text-muted-foreground">
                     {t("demo.novaDent.bookingsPanel.statusPending")}
                   </Badge>
                 </div>

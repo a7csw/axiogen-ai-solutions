@@ -1,294 +1,316 @@
 {
+  "meta": {
+    "home": {
+      "title": "Axiogen | Nova, the AI receptionist that answers in Arabic, English and Turkish",
+      "description": "Nova answers your business calls in Arabic, English and Turkish, 24/7. Axiogen builds AI voice receptionists for growing businesses in Türkiye and the Gulf."
+    },
+    "services": {
+      "title": "What Nova does | Axiogen",
+      "description": "Nova answers calls in Arabic, English and Turkish, answers questions from your own information and takes bookings for your team."
+    },
+    "about": {
+      "title": "About | Axiogen",
+      "description": "Axiogen builds AI voice receptionists for businesses in Türkiye and the Gulf."
+    },
+    "contact": {
+      "title": "Contact | Axiogen",
+      "description": "Talk to Axiogen on WhatsApp, by email or on a 30-minute call."
+    },
+    "demo": {
+      "title": "Live demo: Nova for a dental clinic | Axiogen",
+      "description": "Talk to Nova in your browser in Arabic, English or Turkish. The demo is set up for a fictional dental clinic."
+    },
+    "onePager": {
+      "title": "Nova for dental clinics | Axiogen",
+      "description": "A multilingual AI voice receptionist for dental and medical clinics."
+    },
+    "notFound": {
+      "title": "Page not found | Axiogen"
+    }
+  },
   "nav": {
     "home": "Home",
-    "services": "Services",
-    "caseStudies": "Case Studies",
-    "demos": "Demos",
+    "services": "What Nova does",
+    "demo": "Live demo",
     "about": "About",
     "contact": "Contact",
-    "bookACall": "Book a Call"
+    "bookACall": "Book a call",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "logoLabel": "Axiogen, home"
+  },
+  "common": {
+    "talkToNova": "Talk to Nova",
+    "bookACall": "Book a call",
+    "whatsapp": "Message us on WhatsApp",
+    "illustration": "Illustration",
+    "opensInNewTab": "opens in a new tab"
   },
   "home": {
     "hero": {
-      "title": "Book More Patients. Cut Admin Work. We Build the AI Systems That Make It Happen.",
-      "description": "Axiogen builds AI automation systems and software platforms for clinics and dental practices — from WhatsApp booking bots to AI voice agents and full clinic management SaaS.",
-      "bookACall": "Book a Call",
-      "viewCaseStudies": "View Case Studies",
-      "tryLiveDemo": "Try Live Demo →"
+      "title": "Never miss another call.",
+      "description": "Nova answers in Arabic, English and Turkish, 24/7. Axiogen builds AI voice receptionists that answer calls, handle questions and book appointments for growing businesses in Türkiye and the Gulf.",
+      "speaking": "Nova is speaking",
+      "transcript": "Live transcript",
+      "srSummary": "An animation of Nova greeting a caller in Arabic, then English, then Turkish."
     },
-    "stats": {
-      "title": "Results That Healthcare Teams Feel Immediately",
-      "subtitle": "Real improvements delivered through Axiogen-built SaaS platforms and AI-powered healthcare systems.",
-      "booking": "Built to eliminate manual booking calls",
-      "reminders": "Designed to reduce no-shows with automated reminders",
-      "voice": "AI voice agents that answer patients 24/7",
-      "automation": "Automation systems that free your staff for real patient care"
+    "problem": {
+      "title": "A missed call is a missed customer.",
+      "body": "Calls come in while your team is busy with someone, after closing time and at weekends. When nobody picks up, the caller rarely waits. They try the next number.",
+      "logLabel": "Calls nobody answered",
+      "missed": "Missed",
+      "items": [
+        { "label": "Lunch break", "time": "13:12" },
+        { "label": "After closing", "time": "21:40" },
+        { "label": "Saturday morning", "time": "10:05" },
+        { "label": "Both lines busy", "time": "09:01" }
+      ]
     },
-    "services": {
-      "title": "Automation Solutions",
-      "subtitle": "AI systems purpose-built for dental, dermatology, and cosmetic clinics",
-      "voiceReceptionist": {
-        "title": "AI Voice Receptionist",
-        "description": "Answers every call 24/7, books appointments in natural conversation, and never lets a patient slip through the cracks."
-      },
-      "reminders": {
-        "title": "Appointment Reminder System",
-        "description": "Automated SMS and WhatsApp reminders at clinically-optimal intervals — cutting no-shows and protecting revenue."
-      },
-      "reactivation": {
-        "title": "Patient Reactivation Campaigns",
-        "description": "Personalized re-engagement sequences bring lapsed patients back for overdue checkups and pending treatments."
+    "how": {
+      "title": "How Nova works.",
+      "steps": [
+        {
+          "title": "A call comes in.",
+          "body": "Day or night, weekday or holiday. Nova picks up straight away."
+        },
+        {
+          "title": "Nova answers in the caller's language.",
+          "body": "Arabic, English or Turkish, set up for your business and the people who call it."
+        },
+        {
+          "title": "Nova answers the question or takes the booking.",
+          "body": "It uses only the information you give it. When it doesn't know something, it says so and takes a message."
+        },
+        {
+          "title": "Your team gets the details.",
+          "body": "Name, number, what they need and when. Sent where your team already works, such as WhatsApp or email. We set this up with you."
+        }
+      ],
+      "scene": {
+        "incoming": "Incoming call",
+        "answered": "Nova answered",
+        "greeting": "Hello, thanks for calling. This is Nova. How can I help?",
+        "caller": "Caller",
+        "nova": "Nova",
+        "callerLine": "Hi, can I come in on Thursday afternoon?",
+        "novaLine": "I'll note Thursday afternoon for the team to confirm. Can I take your name and number?",
+        "request": "New booking request",
+        "toConfirm": "To confirm",
+        "fields": {
+          "name": "Name",
+          "phone": "Phone",
+          "request": "Request",
+          "time": "Preferred time",
+          "language": "Language"
+        },
+        "values": {
+          "name": "Leyla Aydın",
+          "request": "Consultation",
+          "time": "Thursday, 15:00",
+          "language": "English"
+        }
       }
     },
-    "caseStudies": {
-      "title": "Proven Results",
-      "subtitle": "See how we've helped clinics automate their workflows"
-    },
-    "whyWeBuilt": {
-      "title": "Why We Built Axiogen",
-      "subtitle": "Healthcare teams spend countless hours on manual work, outdated systems, and inefficient processes. We created Axiogen to bring modern SaaS infrastructure and intelligent automation to hospitals, clinics, universities, and medical institutions.",
-      "reduceBurden": {
-        "title": "Reduce Administrative Burden",
-        "description": "Automate repetitive tasks so medical staff can focus on delivering better patient care."
-      },
-      "improveEfficiency": {
-        "title": "Improve Operational Efficiency",
-        "description": "Smart workflows reduce errors, speed up processes, and unlock measurable improvements across your organization."
-      },
-      "integrate": {
-        "title": "Integrate With Existing Tools",
-        "description": "Axiogen connects with EMR systems, calendars, messaging platforms, analytics dashboards, and internal tools — with no disruption."
+    "languages": {
+      "title": "Three languages. One receptionist.",
+      "body": "Your callers speak Arabic, English or Turkish. Nova answers them in it, so nobody has to switch.",
+      "notes": {
+        "ar": "Clear Modern Standard Arabic",
+        "en": "Natural, conversational English",
+        "tr": "Natural, everyday Turkish"
       }
+    },
+    "useCases": {
+      "title": "Built for businesses that live on the phone.",
+      "body": "These are examples. Every setup is shaped around your own calls.",
+      "head": {
+        "business": "Example business",
+        "call": "A typical call",
+        "nova": "What Nova does"
+      },
+      "items": [
+        {
+          "name": "Clinics",
+          "call": "“Can I book a check-up next week?”",
+          "nova": "Takes the booking details and answers questions about hours and services."
+        },
+        {
+          "name": "Real estate offices",
+          "call": "“Is the flat in your listing still available?”",
+          "nova": "Answers from the information you provide and takes details to arrange a viewing."
+        },
+        {
+          "name": "Hotels",
+          "call": "“What time is check-in, and is there parking?”",
+          "nova": "Answers common questions and takes reservation requests for your team."
+        },
+        {
+          "name": "Service businesses",
+          "call": "“Can someone look at my car on Saturday?”",
+          "nova": "Takes the job details and the time that suits the caller."
+        }
+      ]
+    },
+    "demo": {
+      "title": "Hear it yourself.",
+      "body": "Talk to Nova in your browser, in Arabic, English or Turkish. The demo is set up as the receptionist of a fictional dental clinic.",
+      "note": "You'll be asked to allow your microphone. No sign-up.",
+      "cardTitle": "Live demo",
+      "cardBody": "Nova for a dental clinic"
+    },
+    "work": {
+      "title": "How we work with you.",
+      "steps": [
+        {
+          "title": "Setup",
+          "body": "We learn your business: services, hours, prices and the questions your callers ask."
+        },
+        {
+          "title": "Testing on your real questions",
+          "body": "Before any caller hears Nova, we test it on your questions and fix what it gets wrong."
+        },
+        {
+          "title": "Go live",
+          "body": "Nova starts answering your calls, and we watch the first ones closely."
+        },
+        {
+          "title": "Ongoing quality checks",
+          "body": "We review calls with you and keep Nova's answers accurate as your business changes."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Common questions.",
+      "items": [
+        {
+          "q": "Which languages does Nova speak?",
+          "a": "Arabic, English and Turkish. Arabic answers are in clear Modern Standard Arabic. Each call is held in one language from start to finish."
+        },
+        {
+          "q": "How long does setup take?",
+          "a": "It depends on how much Nova needs to know and what you want it to handle. We'll give you a realistic timeline on the first call."
+        },
+        {
+          "q": "What happens when Nova can't answer something?",
+          "a": "Nova doesn't guess. It tells the caller it doesn't have that information and takes their name and number so your team can call back. Forwarding certain calls to a person can be discussed for your setup."
+        },
+        {
+          "q": "What about data and privacy?",
+          "a": "Before going live, we agree with you what Nova records, where it's kept and who on your team can see it. Ask us anything about it on the call."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "It depends on your call volume and what Nova handles. We discuss pricing on a call, once we understand what you need."
+        },
+        {
+          "q": "Can I try it first?",
+          "a": "Yes. The live demo runs in your browser and works in all three languages. It's set up for a fictional dental clinic."
+        }
+      ]
     }
+  },
+  "cta": {
+    "title": "Let Nova pick up.",
+    "body": "Try the demo, then tell us about your calls. We'll tell you honestly whether Nova is a fit."
   },
   "services": {
-    "title": "AI Systems That Grow Your Practice",
-    "subtitle": "Five automation platforms purpose-built for dental, dermatology, and cosmetic clinics — each designed to capture missed revenue, reduce no-shows, and free your front desk.",
-    "voiceReceptionist": {
-      "title": "AI Voice Receptionist",
-      "description": "An always-on AI phone agent that answers calls in natural conversation, books appointments, handles common questions, and transfers urgent cases — so your practice never misses a patient again.",
-      "stat": "Industry data: 62% of small-business calls go unanswered",
-      "statSource": "Source: 411 Locals study of 85 businesses across 58 industries"
-    },
-    "reminders": {
-      "title": "Appointment Reminder System",
-      "description": "Automated multi-channel reminders delivered via SMS, WhatsApp, and email at clinically-optimal intervals — keeping your schedule full and protecting revenue from last-minute cancellations.",
-      "stat": "Industry data: automated reminders cut no-shows by ~23%",
-      "statSource": "Source: Sesame Communications study of 1.6M dental appointments"
-    },
-    "reactivation": {
-      "title": "Patient Reactivation Campaigns",
-      "description": "Automatically re-engage lapsed and dormant patients with personalized follow-up sequences, bringing them back for overdue checkups, recalls, and pending treatments.",
-      "stat": "Brings dormant patients back onto the schedule automatically"
-    },
-    "reputation": {
-      "title": "Reputation & Review System",
-      "description": "Automated post-visit review requests sent at the perfect moment — turning happy patients into Google and Yelp reviews that attract new ones, while quietly routing negative feedback to the practice manager.",
-      "stat": "Industry data: 68% of consumers won't choose a business rated under 4 stars",
-      "statSource": "Source: BrightLocal Local Consumer Review Survey"
-    },
-    "intake": {
-      "title": "Digital Patient Intake",
-      "description": "Modern pre-visit digital forms with e-signature, medical history capture, insurance verification, and direct EHR sync — eliminating paper and clearing waiting-room bottlenecks.",
-      "stat": "Eliminates manual data entry before the visit"
-    }
-  },
-  "caseStudies": {
-    "title": "Research-Backed Case Studies",
-    "subtitle": "Reference implementations and pilot results showing what Axiogen's systems deliver for dental, dermatology, and cosmetic clinics.",
-    "demoLabel": "Demo Case Study",
-    "noShowReduction": {
-      "title": "From 28% to 9% No-Show Rate at a 3-Chair Dental Clinic",
-      "description": "Automated multi-channel reminders cut missed appointments by two-thirds in 90 days.",
-      "tag": "Dental"
-    },
-    "voiceReceptionist": {
-      "title": "47 New Patients Booked After-Hours in 90 Days",
-      "description": "An AI voice agent answered every missed call and booked appointments around the clock at a dental practice.",
-      "tag": "Dental"
-    },
-    "patientReactivation": {
-      "title": "127 Lapsed Patients Reactivated at a Dermatology Clinic",
-      "description": "A 6-week re-engagement sequence brought back patients who hadn't visited in over a year.",
-      "tag": "Dermatology"
-    },
-    "reviewAutomation": {
-      "title": "3.8 → 4.7 Google Rating at a Cosmetic Practice",
-      "description": "Automated post-visit review requests captured happy patients before they forgot.",
-      "tag": "Cosmetic"
-    },
-    "digitalIntake": {
-      "title": "7 Hours Saved Weekly at a Dermatology Clinic",
-      "description": "Digital pre-visit intake eliminated the clipboard and cut front-desk workload in half.",
-      "tag": "Dermatology"
-    },
-    "detail": {
-      "notFound": "Case Study Not Found",
-      "backToCaseStudies": "Back to Case Studies",
-      "challenge": "The Challenge",
-      "solution": "Our Solution",
-      "toolsTechnologies": "Tools & Technologies Used:",
-      "measurableResults": "Measurable Results",
-      "readyForResults": "Ready for similar results?",
-      "discussAutomation": "Let's discuss how we can automate your clinic's workflows",
-      "demoDisclaimer": "Reference implementation built on industry research and Axiogen pilot data. Individual clinic results will vary.",
-      "noShowReduction": {
-        "intro": "An automated multi-channel reminder system that drove a 3-chair dental clinic's no-show rate from 28% to 9% in 90 days.",
-        "problem": "A mid-sized dental clinic was losing thousands in revenue every month to a 28% no-show rate. Manual reminder calls were inconsistent, and the front-desk team couldn't keep up — industry data shows no-show rates above 20% cost small practices $150K+ annually in lost chair time.",
-        "solution": "Axiogen deployed an automated reminder system that delivers personalized SMS, WhatsApp, and email reminders at clinically-optimal intervals (72h, 24h, and 2h before the visit). Patients can confirm, reschedule, or cancel with a single tap — and cancellations instantly trigger waitlist outreach to fill the slot. The system includes:",
-        "solutionBullets": {
-          "1": "Three-touch reminder sequence timed to evidence-based intervals",
-          "2": "One-tap confirm, reschedule, or cancel from any channel",
-          "3": "Instant waitlist outreach when slots open up",
-          "4": "Real-time calendar sync with practice management software",
-          "5": "Language and tone tuned to each clinic's patient base"
-        },
-        "results": {
-          "1": "No-show rate dropped from 28% to 9%",
-          "2": "Over 40 appointment slots recovered per month",
-          "3": "Staff reminder workload down by 85%"
-        }
+    "title": "What Nova does.",
+    "lead": "Nova is an AI receptionist for your business phone. It answers in Arabic, English and Turkish, day and night.",
+    "capabilitiesTitle": "On every call",
+    "capabilities": [
+      {
+        "title": "Answers every call",
+        "body": "No hold music, no voicemail. Nova picks up at 3 am the same way it does at noon."
       },
-      "voiceReceptionist": {
-        "intro": "A 24/7 AI voice receptionist that answered every missed call at a dental practice and booked 47 new patients after-hours in the first 90 days.",
-        "problem": "A dental practice was losing an estimated 30+ calls per week outside business hours and during peak times when the front desk was overwhelmed. Each missed call was a potential new patient — industry research shows 67% of callers who reach voicemail never call back.",
-        "solution": "Axiogen built an AI voice receptionist (Nova) on Vapi, GPT-4o, and ElevenLabs that answers every call, collects patient details, books appointments directly into the practice management calendar, and sends confirmations — all in natural, human-sounding conversation. The solution includes:",
-        "solutionBullets": {
-          "1": "Natural-sounding voice conversation with sub-second latency",
-          "2": "Direct booking into the practice's calendar system",
-          "3": "Automated SMS confirmation and reminder",
-          "4": "Live handoff to human staff for complex or urgent cases",
-          "5": "Multi-language support (English, Turkish, Arabic)"
-        },
-        "results": {
-          "1": "47 new patients booked after-hours in 90 days",
-          "2": "100% call answer rate, day or night",
-          "3": "Estimated $80K+ in recovered revenue"
-        }
+      {
+        "title": "Speaks Arabic, English and Turkish",
+        "body": "Each call in one language, with Arabic in clear Modern Standard Arabic."
       },
-      "patientReactivation": {
-        "intro": "A 6-week automated re-engagement sequence that reactivated 127 lapsed patients at a dermatology clinic — all without adding staff hours.",
-        "problem": "The clinic had thousands of dormant patient records — people who had come once for a consultation or treatment and never returned. Manual outreach was impractical at that scale, and the clinic was leaving years of recall revenue on the table.",
-        "solution": "Axiogen segmented 2,300 dormant patients by original visit type and built an automated WhatsApp + SMS reactivation sequence with personalized offers tailored to each segment (cosmetic follow-ups, skin-cancer screenings, prescription refills, etc.). Responses flowed directly into the online booking system. Features include:",
-        "solutionBullets": {
-          "1": "Segmentation by original treatment type and time-since-visit",
-          "2": "Personalized messaging and offer per segment",
-          "3": "Multi-touch cadence across WhatsApp, SMS, and email",
-          "4": "One-click booking from any message",
-          "5": "Real-time performance dashboard for the practice manager"
-        },
-        "results": {
-          "1": "127 lapsed patients reactivated in 6 weeks",
-          "2": "5.5% reactivation rate on a dormant list",
-          "3": "$45K+ in recovered revenue with zero additional staff overhead"
-        }
+      {
+        "title": "Answers from your information",
+        "body": "Services, hours, prices, location. Nova uses what you give it and nothing else."
       },
-      "reviewAutomation": {
-        "intro": "An automated post-visit review system that lifted a cosmetic practice's Google rating from 3.8 to 4.7 stars in four months.",
-        "problem": "A cosmetic practice had excellent clinical outcomes but a 3.8-star Google rating — because only unhappy patients were motivated enough to leave reviews. Staff regularly forgot to ask, paper cards ended up in the trash, and the practice's reputation was silently hurting new-patient acquisition.",
-        "solution": "Axiogen built an automated reputation system that sends a personalized review request via SMS two hours after each visit — while the experience is still fresh. Happy patients receive a direct link to Google, while patients who rate below 4 stars are routed to a private feedback form delivered straight to the practice manager. The solution includes:",
-        "solutionBullets": {
-          "1": "Timed post-visit review request via SMS",
-          "2": "Smart routing: 4–5 stars go public, ≤3 stars stay private",
-          "3": "Personalized messaging using patient and clinician names",
-          "4": "Private-feedback inbox for the practice manager",
-          "5": "Review performance dashboard with month-over-month tracking"
-        },
-        "results": {
-          "1": "Google rating climbed from 3.8 to 4.7 stars in 4 months",
-          "2": "Review volume up 9x",
-          "3": "Negative feedback captured privately, not publicly"
-        }
+      {
+        "title": "Takes bookings",
+        "body": "Name, number, what the caller needs and when. Your team confirms."
       },
-      "digitalIntake": {
-        "intro": "A mobile-first digital intake flow that saved a dermatology clinic 7+ hours of front-desk time every week and cut waiting-room times in half.",
-        "problem": "Front-desk staff were spending 20+ minutes per new patient on intake paperwork and manual data entry — creating waiting-room backlogs, data-entry errors, and burnout. Paper forms also slowed insurance verification and delayed clinician prep time.",
-        "solution": "Axiogen built a mobile-first digital intake flow that sends patients a secure link 24 hours before their appointment. Patients complete medical history, consent forms, insurance information, and e-signatures on their phone — and everything syncs directly into the EHR before they arrive. Key features include:",
-        "solutionBullets": {
-          "1": "Pre-visit link delivered via SMS and email 24h before appointment",
-          "2": "Mobile-first forms with conditional logic and auto-save",
-          "3": "E-signature for consent and HIPAA documents",
-          "4": "Insurance photo capture with automated verification",
-          "5": "Direct EHR sync so clinicians are prepped before the patient walks in"
-        },
-        "results": {
-          "1": "7+ hours of front-desk time saved per week",
-          "2": "95% pre-visit form completion rate",
-          "3": "Waiting-room times reduced by an average of 18 minutes"
-        }
+      {
+        "title": "Says when it doesn't know",
+        "body": "Instead of guessing, Nova takes a message so your team can call back."
       }
-    }
+    ],
+    "setupTitle": "Can be set up with you",
+    "setupBody": "These depend on your setup and the tools you already use. We confirm what fits on a call.",
+    "setup": [
+      "Booking details sent to your team on WhatsApp or by email",
+      "A daily summary of the calls Nova took",
+      "Appointment reminders on WhatsApp",
+      "Forwarding certain calls to a person"
+    ],
+    "neverTitle": "What Nova won't do",
+    "never": [
+      "Make up prices, opening hours or anything else you haven't given it.",
+      "Promise a time slot it can't see. It takes the request for your team to confirm.",
+      "Pretend to be human. Nova introduces itself as an AI receptionist."
+    ]
   },
   "about": {
-    "title": "Our Mission",
-    "subtitle": "Modernizing healthcare operations with intelligent SaaS platforms and AI-driven automation",
-    "missionStatement": "At Axiogen, we partner with healthcare organizations to build intelligent software infrastructure that transforms clinical operations. Our mission is to modernize medical institutions with custom SaaS platforms and AI-powered automation that enhance patient care, streamline workflows, and drive operational excellence.",
-    "whoWeAre": {
-      "title": "Who We Are",
-      "description": "Axiogen is a healthcare-focused SaaS and automation company specializing in custom software development for medical institutions. We design and build enterprise-grade digital platforms that address the complex operational challenges faced by hospitals, clinics, universities, and healthcare organizations. Our team brings together software engineers, healthcare workflow specialists, and AI experts who understand the nuances of medical operations and regulatory compliance."
-    },
-    "whyWeExist": {
-      "title": "Why We Exist",
-      "description": "Healthcare organizations face unprecedented operational complexity—fragmented systems, administrative overload, and inefficient workflows that drain resources and impact patient care. We founded Axiogen to solve these systemic challenges through purpose-built software platforms and intelligent automation. Our goal is to empower medical institutions with modern technology infrastructure that reduces administrative burden, improves operational efficiency, and enables healthcare professionals to focus on delivering exceptional patient outcomes."
-    },
-    "coreValues": {
-      "title": "Our Core Values",
-      "precision": {
-        "title": "Precision",
-        "description": "In healthcare, accuracy is non-negotiable. Every platform we build is engineered with meticulous attention to detail, ensuring data integrity, regulatory compliance, and reliable performance across all clinical workflows and patient interactions."
+    "title": "About Axiogen.",
+    "lead": "We build AI voice receptionists for businesses in Türkiye and the Gulf.",
+    "body1": "Businesses here often work in more than one language, and so do their callers. A receptionist who speaks only one of them misses people. Nova speaks Arabic, English and Turkish.",
+    "body2": "We're an early-stage company. We don't have client results to show yet, so instead of claims, we built a demo you can call yourself.",
+    "principlesTitle": "How we work.",
+    "principles": [
+      {
+        "title": "Nova doesn't guess.",
+        "body": "If it doesn't know something, it says so and takes a message."
       },
-      "efficiency": {
-        "title": "Efficiency",
-        "description": "We design software that eliminates operational friction. Every platform and automation we build is optimized to streamline workflows, reduce administrative overhead, and maximize resource utilization—enabling healthcare organizations to scale effectively while maintaining quality of care."
+      {
+        "title": "Tested on your questions.",
+        "body": "We check Nova against the questions your callers really ask before it goes live."
       },
-      "care": {
-        "title": "Care & Empathy",
-        "description": "We deeply understand the human side of healthcare. Our solutions are designed with empathy for both patients and providers—creating technology that enhances the care experience, reduces burnout, and supports better health outcomes for everyone in the healthcare ecosystem."
+      {
+        "title": "Straight answers.",
+        "body": "We'll tell you what Nova can and can't do for your business, including when it isn't a fit."
       }
-    }
+    ]
   },
   "contact": {
-    "title": "Let's Build Your Healthcare Solution",
-    "subtitle": "Ready to modernize your healthcare operations? Get in touch with our team.",
+    "title": "Talk to us.",
+    "lead": "Tell us about your calls. WhatsApp is the quickest way to reach us.",
     "whatsapp": {
-      "title": "Chat With Us on WhatsApp",
-      "description": "Get instant responses to your questions",
-      "button": "Open WhatsApp"
+      "title": "WhatsApp",
+      "action": "Message us"
+    },
+    "call": {
+      "title": "A 30-minute call",
+      "action": "Pick a time"
     },
     "email": {
-      "title": "Email Us",
-      "value": "contact@getaxiogenai.com"
+      "title": "Email"
     },
     "phone": {
-      "title": "Call Us",
-      "value": "+90 537 580 9583"
+      "title": "Phone"
     }
   },
   "footer": {
-    "description": "Axiogen builds secure, intelligent healthcare SaaS platforms and automation systems that streamline operations, improve clinical workflows, and enhance patient experience across hospitals, clinics, universities, and medical institutions.",
-    "quickLinks": "Quick Links",
+    "description": "AI voice receptionists for businesses in Türkiye and the Gulf.",
+    "pages": "Pages",
     "contact": "Contact",
     "allRightsReserved": "All rights reserved."
   },
-  "cta": {
-    "title": "Ready to Modernize Your Healthcare Operations?",
-    "description": "Partner with Axiogen to design custom healthcare SaaS platforms and intelligent automations — built for hospitals, clinics, universities, and medical institutions.",
-    "bookACall": "Book a Call",
-    "contactWhatsApp": "Contact Us on WhatsApp"
-  },
-  "common": {
-    "alt": {
-      "logo": "Axiogen",
-      "dashboard": "Axiogen medical automation dashboard",
-      "clinicStaff": "Medical professional using tablet"
-    },
-    "readCaseStudy": "Read case study"
+  "notFound": {
+    "title": "Page not found.",
+    "message": "The page you're looking for doesn't exist or has moved.",
+    "returnHome": "Back to the home page"
   },
   "demo": {
     "novaDent": {
-      "pageTitle": "NovaDent Clinic",
-      "heroHeadline": "Experience AI Reception — Live",
-      "heroSubheadline": "Talk to Nova, NovaDent's AI receptionist. Book appointments, ask questions, hear the future of clinic automation.",
+      "pageTitle": "Live demo: Nova for a dental clinic",
+      "heroHeadline": "Live demo: Nova for a dental clinic",
+      "heroSubheadline": "Talk to Nova, the receptionist of NovaDent, a fictional dental clinic in Istanbul. Ask about services and prices, or book an appointment.",
       "clinicName": "NovaDent Clinic",
       "languageSelector": {
         "label": "Choose a language",
@@ -298,38 +320,38 @@
       },
       "callButton": {
         "idle": "Call Nova",
-        "connecting": "Connecting...",
-        "active": "On Call",
-        "ended": "Call Again"
+        "connecting": "Connecting…",
+        "active": "On call",
+        "ended": "Call again"
       },
-      "endCallButton": "End Call",
+      "endCallButton": "End call",
       "callStatus": {
-        "idle": "Tap 'Call Nova' to begin",
-        "connecting": "Connecting to Nova...",
-        "active": "Nova is listening — speak naturally",
+        "idle": "Press Call Nova to begin",
+        "connecting": "Connecting to Nova…",
+        "active": "Nova is listening. Speak naturally.",
         "ended": "Call ended"
       },
       "transcriptPanel": {
-        "title": "Live Transcript",
-        "empty": "Transcript will appear here once you start a call.",
+        "title": "Live transcript",
+        "empty": "The transcript appears here once you start a call.",
         "you": "You",
         "nova": "Nova"
       },
       "bookingsPanel": {
-        "title": "Captured Bookings",
-        "empty": "No bookings yet — start a call to see Nova capture them live.",
-        "statusPending": "Pending Confirmation"
+        "title": "Captured bookings",
+        "empty": "No bookings yet. Start a call to see Nova capture one live.",
+        "statusPending": "Pending confirmation"
       },
       "bookingCard": {
         "patient": "Patient",
         "phone": "Phone",
-        "type": "Appointment Type",
+        "type": "Appointment type",
         "date": "Date",
         "time": "Time"
       },
       "micError": {
-        "title": "Couldn't access microphone",
-        "description": "Please grant microphone permission in your browser and try again."
+        "title": "Couldn't access your microphone",
+        "description": "Allow microphone access in your browser, then try again."
       },
       "configError": {
         "title": "Demo not configured",
@@ -337,80 +359,57 @@
       },
       "genericError": {
         "title": "Couldn't start the call",
-        "description": "Please try again. If the issue persists, check your connection."
+        "description": "Please try again. If it keeps happening, check your connection."
       },
       "microcopy": {
-        "micHint": "Tap 'Call Nova' and allow microphone access to talk",
+        "micHint": "Press Call Nova and allow microphone access to talk.",
         "callActive": "Call active"
-      },
-      "inAction": {
-        "title": "See It In Action",
-        "subheading": "A preview of Nova's full patient lifecycle system.",
-        "sampleDataNote": "Illustrative example — sample data",
-        "reactivation": {
-          "caption": "Patient Reactivation — automated recall via WhatsApp"
-        },
-        "review": {
-          "caption": "Reputation & Review System — automated review requests"
-        },
-        "intake": {
-          "caption": "Digital Patient Intake — pre-visit forms and e-signature"
-        }
       }
     }
   },
   "novadentOnePager": {
-    "label": "Axiogen AI",
     "headline": "Never miss another patient call.",
-    "subheadline": "A multilingual AI voice receptionist for dental and medical clinics — answers, books, and follows up 24/7.",
+    "subheadline": "A multilingual AI voice receptionist for dental and medical clinics. It answers, takes bookings and handles common questions, day and night.",
     "howItWorks": {
-      "title": "How It Works",
+      "title": "How it works",
       "steps": [
         {
           "title": "The call comes in",
-          "body": "A patient calls the clinic — during business hours, after hours, or while the line is busy. Nova answers instantly, every time. No voicemail, no busy signal, no waiting."
+          "body": "A patient calls during opening hours, after hours or while the line is busy. Nova answers straight away."
         },
         {
-          "title": "Nova handles it, in the patient's language",
-          "body": "Nova talks with the patient naturally — in Arabic, English, or Turkish, whichever they speak — answers their questions, and checks real availability."
+          "title": "Nova handles it in the patient's language",
+          "body": "Nova talks with the patient naturally in Arabic, English or Turkish and answers questions from the clinic's own information."
         },
         {
-          "title": "The appointment lands on the calendar",
-          "body": "Nova books the appointment directly into the clinic's schedule, on the spot. The clinic comes back to a filled calendar, not a stack of missed calls."
+          "title": "The booking request reaches the clinic",
+          "body": "Nova takes the patient's name, number, treatment and preferred time, and passes them to the clinic to confirm."
         }
       ]
     },
     "features": [
       {
-        "title": "Speaks Arabic, English and Turkish natively",
-        "body": "Switches languages mid-call, so no patient gets dropped."
+        "title": "Speaks Arabic, English and Turkish",
+        "body": "Each call in the patient's language, with Arabic in clear Modern Standard Arabic."
       },
       {
         "title": "Answers every call, day or night",
         "body": "No voicemail, no patients lost to a busy front desk."
       },
       {
-        "title": "Books directly into your calendar",
-        "body": "Live appointment booking during the call, not a callback promise."
+        "title": "Takes bookings during the call",
+        "body": "Name, number, treatment and preferred time, ready for your team to confirm."
       },
       {
-        "title": "Live in days, not months",
-        "body": "Deployed and taking real patient calls fast."
+        "title": "Never makes things up",
+        "body": "If Nova doesn't know, it offers a callback instead of guessing."
       }
     ],
     "audience": {
       "title": "Built for",
-      "items": [
-        "Dental & medical clinics",
-        "Multi-provider practices"
-      ]
+      "items": ["Dental clinics", "Medical clinics"]
     },
-    "primaryCta": "Try the Live Demo",
-    "secondaryCta": "Contact Us"
-  },
-  "notFound": {
-    "title": "404",
-    "message": "Oops! Page not found",
-    "returnHome": "Return to Home"
+    "primaryCta": "Try the live demo",
+    "secondaryCta": "Contact us"
   }
 }

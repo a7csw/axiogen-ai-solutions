@@ -1,94 +1,53 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Mail, Phone, Linkedin, Twitter } from "lucide-react";
-import logo from "../assets/axiogen.png";
+import Logo from "@/components/Logo";
+import { CAL_URL, EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/links";
 
 const Footer = () => {
   const { t } = useTranslation();
+  const linkClass = "link-underline text-muted-foreground transition-colors duration-200 hover:text-heading";
+
   return (
-    <footer className="bg-navy text-white">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 py-10 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 text-center md:text-left">
-          {/* About */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center justify-center md:justify-start space-x-2 mb-4">
-              <img
-                src={logo}
-                alt="Axiogen"
-                className="h-16 w-auto object-contain"
-              />
-            </div>
-            <p className="text-sm md:text-base text-gray-300 max-w-md mx-auto md:mx-0">
-              {t("footer.description")}
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">{t("footer.quickLinks")}</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  to="/"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
-                >
-                  {t("nav.home")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
-                >
-                  {t("nav.services")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/case-studies"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
-                >
-                  {t("nav.caseStudies")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
-                >
-                  {t("nav.about")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/contact"
-                  className="text-sm text-gray-300 hover:text-primary transition-colors"
-                >
-                  {t("nav.contact")}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">{t("footer.contact")}</h4>
-            <ul className="space-y-3">
-              <li className="flex items-center justify-center md:justify-start space-x-2 text-gray-300">
-                <Mail className="w-4 h-4 flex-shrink-0" />
-                <span className="text-sm">contact@getaxiogenai.com</span>
-              </li>
-              <li className="flex items-center justify-center md:justify-start space-x-2 text-gray-300">
-                <Phone className="w-4 h-4 flex-shrink-0" />
-                <span className="text-sm">+90 537 580 9583</span>
-              </li>
-            </ul>
-          </div>
+    <footer className="border-t border-border">
+      <div className="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-5">
+          <Logo className="h-8" />
+          <p className="mt-5 max-w-xs text-muted-foreground">{t("footer.description")}</p>
         </div>
 
-        <div className="border-t border-gray-700 mt-10 md:mt-12 pt-8 text-center text-gray-400 text-sm">
-          © {new Date().getFullYear()} Axiogen. {t("footer.allRightsReserved")}
+        <nav aria-labelledby="footer-pages" className="md:col-span-3">
+          <h2 id="footer-pages" className="font-sans text-sm font-medium text-heading">
+            {t("footer.pages")}
+          </h2>
+          <ul className="mt-4 space-y-3">
+            <li><Link to="/" className={linkClass}>{t("nav.home")}</Link></li>
+            <li><Link to="/services" className={linkClass}>{t("nav.services")}</Link></li>
+            <li><Link to="/demo/novadent" className={linkClass}>{t("nav.demo")}</Link></li>
+            <li><Link to="/about" className={linkClass}>{t("nav.about")}</Link></li>
+            <li><Link to="/contact" className={linkClass}>{t("nav.contact")}</Link></li>
+          </ul>
+        </nav>
+
+        <div className="md:col-span-4">
+          <h2 className="font-sans text-sm font-medium text-heading">{t("footer.contact")}</h2>
+          <ul className="mt-4 space-y-3">
+            <li><a href={`mailto:${EMAIL}`} className={linkClass}>{EMAIL}</a></li>
+            <li><a href={`tel:${PHONE_TEL}`} className={linkClass} dir="ltr">{PHONE_DISPLAY}</a></li>
+            <li>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {t("common.whatsapp")}
+              </a>
+            </li>
+            <li>
+              <a href={CAL_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {t("common.bookACall")}
+              </a>
+            </li>
+          </ul>
         </div>
+      </div>
+      <div className="container-site border-t border-border py-6 text-sm text-muted-foreground">
+        © {new Date().getFullYear()} Axiogen. {t("footer.allRightsReserved")}
       </div>
     </footer>
   );

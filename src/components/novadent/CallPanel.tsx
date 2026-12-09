@@ -44,10 +44,10 @@ const CallPanel = ({ status, duration, onStart, onEnd }: Props) => {
           : t("demo.novaDent.callStatus.ended");
 
   return (
-    <div className="flex flex-col items-center justify-center gap-6 rounded-2xl border border-border bg-card p-8 shadow-card">
+    <div className="flex flex-col items-center justify-center gap-6 rounded-[1.5rem] border border-border bg-surface-1 p-8">
       <div className="relative">
         {isActive && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-primary/30" aria-hidden />
+          <span className="ring-pulse absolute inset-0 rounded-full border border-heading/40" aria-hidden />
         )}
         <button
           type="button"
@@ -55,10 +55,10 @@ const CallPanel = ({ status, duration, onStart, onEnd }: Props) => {
           disabled={isConnecting}
           aria-label={buttonLabel}
           className={cn(
-            "relative flex h-32 w-32 items-center justify-center rounded-full shadow-lg transition-all hover-scale",
+            "pressable relative flex h-32 w-32 items-center justify-center rounded-full",
             isActive
-              ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              : "bg-gradient-to-br from-primary to-accent text-white hover:opacity-95",
+              ? "border-2 border-heading bg-transparent text-heading hover:bg-muted"
+              : "bg-primary text-primary-foreground hover:bg-primary/85",
             isConnecting && "opacity-80 cursor-wait",
           )}
         >
@@ -73,19 +73,19 @@ const CallPanel = ({ status, duration, onStart, onEnd }: Props) => {
       </div>
 
       <div className="flex flex-col items-center gap-2 text-center">
-        <p className="text-lg font-semibold text-foreground">{buttonLabel}</p>
+        <p className="font-display text-step-3 text-heading">{buttonLabel}</p>
         <p className="text-sm text-muted-foreground">{statusText}</p>
       </div>
 
       {(isActive || isEnded) && (
-        <Badge variant={isActive ? "default" : "secondary"} className="px-3 py-1 text-sm">
+        <Badge variant="outline" className="border-border-strong px-3 py-1 text-sm text-heading">
           <span className="tabular-nums">{formatDuration(duration)}</span>
         </Badge>
       )}
 
       {isActive && (
         <Button variant="outline" size="sm" onClick={onEnd} className="mt-1">
-          <PhoneOff className="mr-2 h-4 w-4" />
+          <PhoneOff aria-hidden />
           {t("demo.novaDent.endCallButton")}
         </Button>
       )}

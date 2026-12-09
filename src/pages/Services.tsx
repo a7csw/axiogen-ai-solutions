@@ -1,120 +1,86 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { Mic } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import CTABlock from "@/components/CTABlock";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Phone, CalendarCheck, Users, Star, ClipboardList, TrendingUp, LucideIcon } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import { RevealHeading } from "@/motion/Reveal";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { DEMO_PATH } from "@/lib/links";
 
 const Services = () => {
-  const { t, i18n } = useTranslation();
-  const headerRef = useScrollReveal<HTMLDivElement>();
-
-  const statSource = (key: string) => (i18n.exists(key) ? t(key) : undefined);
-
-  const services = [
-    {
-      icon: Phone,
-      title: t("services.voiceReceptionist.title"),
-      description: t("services.voiceReceptionist.description"),
-      stat: t("services.voiceReceptionist.stat"),
-      statSource: statSource("services.voiceReceptionist.statSource"),
-    },
-    {
-      icon: CalendarCheck,
-      title: t("services.reminders.title"),
-      description: t("services.reminders.description"),
-      stat: t("services.reminders.stat"),
-      statSource: statSource("services.reminders.statSource"),
-    },
-    {
-      icon: Users,
-      title: t("services.reactivation.title"),
-      description: t("services.reactivation.description"),
-      stat: t("services.reactivation.stat"),
-      statSource: statSource("services.reactivation.statSource"),
-    },
-    {
-      icon: Star,
-      title: t("services.reputation.title"),
-      description: t("services.reputation.description"),
-      stat: t("services.reputation.stat"),
-      statSource: statSource("services.reputation.statSource"),
-    },
-    {
-      icon: ClipboardList,
-      title: t("services.intake.title"),
-      description: t("services.intake.description"),
-      stat: t("services.intake.stat"),
-      statSource: statSource("services.intake.statSource"),
-    },
-  ];
+  const { t } = useTranslation();
+  usePageMeta("services");
+  const capabilities = t("services.capabilities", { returnObjects: true }) as { title: string; body: string }[];
+  const setup = t("services.setup", { returnObjects: true }) as string[];
+  const never = t("services.never", { returnObjects: true }) as string[];
 
   return (
-    <div className="min-h-screen pt-20">
-      {/* Header */}
-      <section className="py-12 md:py-20 px-4 md:px-6 lg:px-8 bg-gradient-to-b from-background to-muted/40">
-        <div ref={headerRef} className="reveal container mx-auto max-w-4xl text-center">
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 tracking-tight">
-            {t("services.title")}
-          </h1>
-          <p className="text-base md:text-xl text-muted-foreground leading-relaxed">
-            {t("services.subtitle")}
-          </p>
+    <>
+      <PageHeader title={t("services.title")} lead={t("services.lead")}>
+        <div className="mt-10">
+          <Button asChild size="lg">
+            <Link to={DEMO_PATH}>
+              <Mic aria-hidden />
+              {t("common.talkToNova")}
+            </Link>
+          </Button>
+        </div>
+      </PageHeader>
+
+      <section aria-labelledby="capabilities-title" className="section pt-0">
+        <div className="container-site">
+          <h2 id="capabilities-title" className="border-b border-border pb-4 font-sans text-sm font-normal text-muted-foreground">
+            {t("services.capabilitiesTitle")}
+          </h2>
+          <ul>
+            {capabilities.map((c) => (
+              <li key={c.title} className="grid gap-3 border-b border-border py-8 md:grid-cols-12 md:gap-8 md:py-10">
+                <h3 className="text-step-3 md:col-span-6">{c.title}</h3>
+                <p className="max-w-[48ch] text-muted-foreground md:col-span-5 md:col-start-8">{c.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Services */}
-      <section className="py-12 md:py-20 px-4 md:px-6 lg:px-8">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {services.map((service, index) => (
-              <ServiceCardItem key={index} service={service} index={index} />
-            ))}
+      <section aria-labelledby="setup-title" className="section bg-surface-1">
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <RevealHeading id="setup-title" className="text-step-2">
+              {t("services.setupTitle")}
+            </RevealHeading>
+            <p className="mt-6 max-w-[40ch] text-muted-foreground">{t("services.setupBody")}</p>
           </div>
+          <ul className="border-t border-border lg:col-span-6 lg:col-start-7">
+            {setup.map((item) => (
+              <li key={item} className="border-b border-border py-6 text-lg text-heading">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="never-title" className="section">
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <RevealHeading id="never-title" className="text-step-2">
+              {t("services.neverTitle")}
+            </RevealHeading>
+          </div>
+          <ul className="border-t border-border lg:col-span-6 lg:col-start-7">
+            {never.map((item) => (
+              <li key={item} className="border-b border-border py-6 text-lg text-heading">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <CTABlock />
-    </div>
-  );
-};
-
-interface ServiceCardItemProps {
-  service: {
-    icon: LucideIcon;
-    title: string;
-    description: string;
-    stat: string;
-    statSource?: string;
-  };
-  index: number;
-}
-
-const ServiceCardItem = ({ service, index }: ServiceCardItemProps) => {
-  const cardRef = useScrollReveal<HTMLDivElement>();
-  const isLastOdd = index === 4;
-
-  return (
-    <div
-      ref={cardRef}
-      className={`reveal h-full p-6 md:p-8 rounded-2xl border border-border bg-card shadow-sm hover-card transition-all ${
-        isLastOdd ? "md:col-span-2 md:max-w-xl md:mx-auto" : ""
-      }`}
-      style={{ transitionDelay: `${index * 80}ms` }}
-    >
-      <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
-        <service.icon className="w-7 h-7 text-primary" />
-      </div>
-      <h2 className="text-xl md:text-2xl font-bold mb-3 tracking-tight">{service.title}</h2>
-      <p className="text-base md:text-lg text-muted-foreground mb-6 leading-relaxed">
-        {service.description}
-      </p>
-      <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm md:text-base font-semibold text-accent">
-        <TrendingUp className="w-4 h-4" />
-        <span>{service.stat}</span>
-      </div>
-      {service.statSource && (
-        <p className="mt-2 text-xs text-muted-foreground/80">{service.statSource}</p>
-      )}
-    </div>
+    </>
   );
 };
 

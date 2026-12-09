@@ -1,294 +1,326 @@
 {
+  "_TODO-REVIEW": [
+    "home.hero.title",
+    "home.problem.title",
+    "home.languages.title",
+    "home.useCases.title",
+    "home.languages.notes.tr",
+    "cta.title",
+    "services.capabilities[0].body",
+    "about.body2"
+  ],
+  "meta": {
+    "home": {
+      "title": "Axiogen | Arapça, İngilizce ve Türkçe yanıt veren yapay zekâ resepsiyonisti Nova",
+      "description": "Nova, işletmenizin aramalarını Arapça, İngilizce ve Türkçe olarak 7/24 yanıtlar. Axiogen, Türkiye ve Körfez'de büyüyen işletmeler için yapay zekâ sesli resepsiyonistler geliştirir."
+    },
+    "services": {
+      "title": "Nova ne yapar | Axiogen",
+      "description": "Nova aramaları Arapça, İngilizce ve Türkçe yanıtlar, soruları sizin bilgilerinizle cevaplar ve ekibiniz için randevu taleplerini alır."
+    },
+    "about": {
+      "title": "Hakkımızda | Axiogen",
+      "description": "Axiogen, Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler geliştirir."
+    },
+    "contact": {
+      "title": "İletişim | Axiogen",
+      "description": "Axiogen ile WhatsApp, e-posta veya 30 dakikalık bir görüşme üzerinden konuşun."
+    },
+    "demo": {
+      "title": "Canlı demo: Bir diş kliniği için Nova | Axiogen",
+      "description": "Nova ile tarayıcınızdan Arapça, İngilizce veya Türkçe konuşun. Demo, kurgusal bir diş kliniği için hazırlanmıştır."
+    },
+    "onePager": {
+      "title": "Diş klinikleri için Nova | Axiogen",
+      "description": "Diş ve sağlık klinikleri için çok dilli yapay zekâ sesli resepsiyonist."
+    },
+    "notFound": {
+      "title": "Sayfa bulunamadı | Axiogen"
+    }
+  },
   "nav": {
-    "home": "Ana Sayfa",
-    "services": "Hizmetler",
-    "caseStudies": "Vaka Çalışmaları",
-    "demos": "Demolar",
+    "home": "Ana sayfa",
+    "services": "Nova ne yapar",
+    "demo": "Canlı demo",
     "about": "Hakkımızda",
     "contact": "İletişim",
-    "bookACall": "Görüşme Planla"
+    "bookACall": "Görüşme planla",
+    "menu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "language": "Dil",
+    "skipToContent": "İçeriğe geç",
+    "logoLabel": "Axiogen, ana sayfa"
+  },
+  "common": {
+    "talkToNova": "Nova ile konuşun",
+    "bookACall": "Görüşme planla",
+    "whatsapp": "WhatsApp'tan yazın",
+    "illustration": "Örnek görsel",
+    "opensInNewTab": "yeni sekmede açılır"
   },
   "home": {
     "hero": {
-      "title": "Daha Fazla Hasta Kazanın. İdari Yükü Azaltın. Bunu Mümkün Kılan Yapay Zeka Sistemlerini Biz Kuruyoruz.",
-      "description": "Axiogen, klinikler ve diş hekimliği muayenehaneleri için yapay zeka otomasyon sistemleri ve yazılım platformları geliştirir — WhatsApp randevu botlarından yapay zeka sesli asistanlara ve eksiksiz klinik yönetim SaaS çözümlerine kadar.",
-      "bookACall": "Görüşme Planla",
-      "viewCaseStudies": "Vaka Çalışmalarını Görüntüle",
-      "tryLiveDemo": "Canlı Demoyu Deneyin →"
+      "title": "Bir daha hiçbir aramayı kaçırmayın.",
+      "description": "Nova, Arapça, İngilizce ve Türkçe yanıt verir, 7/24. Axiogen, Türkiye ve Körfez'de büyüyen işletmeler için aramaları yanıtlayan, soruları cevaplayan ve randevu alan yapay zekâ sesli resepsiyonistler geliştirir.",
+      "speaking": "Nova konuşuyor",
+      "transcript": "Canlı döküm",
+      "srSummary": "Nova'nın arayanı önce Arapça, sonra İngilizce, sonra Türkçe karşıladığı bir animasyon."
     },
-    "stats": {
-      "title": "Sağlık Ekiplerinin Anında Hissettiği Sonuçlar",
-      "subtitle": "Axiogen tarafından geliştirilen SaaS platformları ve yapay zeka destekli sağlık sistemleri ile elde edilen gerçek iyileştirmeler.",
-      "booking": "Manuel randevu çağrılarını ortadan kaldırmak için tasarlandı",
-      "reminders": "Otomatik hatırlatıcılarla randevuya gelmeme oranını azaltmak için tasarlandı",
-      "voice": "Hastalara 7/24 yanıt veren yapay zeka sesli asistanlar",
-      "automation": "Ekibinizi gerçek hasta bakımı için serbest bırakan otomasyon sistemleri"
+    "problem": {
+      "title": "Kaçan her arama, kaçan bir müşteridir.",
+      "body": "Aramalar, ekibiniz biriyle ilgilenirken, mesai bittikten sonra ve hafta sonları gelir. Kimse açmayınca arayan genelde beklemez. Listedeki bir sonraki numarayı arar.",
+      "logLabel": "Kimsenin açmadığı aramalar",
+      "missed": "Cevapsız",
+      "items": [
+        { "label": "Öğle arası", "time": "13:12" },
+        { "label": "Mesai sonrası", "time": "21:40" },
+        { "label": "Cumartesi sabahı", "time": "10:05" },
+        { "label": "İki hat da meşgul", "time": "09:01" }
+      ]
     },
-    "services": {
-      "title": "Otomasyon Çözümleri",
-      "subtitle": "Diş, dermatoloji ve estetik klinikleri için özel olarak geliştirilen yapay zeka sistemleri",
-      "voiceReceptionist": {
-        "title": "Yapay Zeka Sesli Resepsiyonist",
-        "description": "7/24 aktif çalışan bir yapay zeka telefon asistanı; her aramayı doğal bir sohbetle yanıtlar, randevu alır ve kliniğiniz hiçbir hastayı kaçırmaz."
-      },
-      "reminders": {
-        "title": "Randevu Hatırlatma Sistemi",
-        "description": "SMS ve WhatsApp üzerinden optimal zamanlarda gönderilen otomatik hatırlatmalar — randevuya gelmeme oranını düşürür ve geliri korur."
-      },
-      "reactivation": {
-        "title": "Hasta Yeniden Aktivasyon Kampanyaları",
-        "description": "Kişiselleştirilmiş takip dizileri, kayıp hastaları gecikmiş kontroller ve bekleyen tedaviler için kliniğinize geri getirir."
+    "how": {
+      "title": "Nova nasıl çalışır.",
+      "steps": [
+        {
+          "title": "Bir arama gelir.",
+          "body": "Gece ya da gündüz, hafta içi ya da tatil. Nova hemen açar."
+        },
+        {
+          "title": "Nova, arayanın dilinde yanıt verir.",
+          "body": "Arapça, İngilizce veya Türkçe; işletmenize ve sizi arayanlara göre ayarlanır."
+        },
+        {
+          "title": "Nova soruyu yanıtlar ya da randevu talebini alır.",
+          "body": "Yalnızca sizin verdiğiniz bilgileri kullanır. Bilmediği bir şey olursa bunu açıkça söyler ve not alır."
+        },
+        {
+          "title": "Ekibiniz ayrıntıları alır.",
+          "body": "İsim, numara, ne istediği ve ne zaman. Ekibinizin zaten çalıştığı yere, örneğin WhatsApp'a veya e-postaya gönderilir. Bunu sizinle birlikte kurarız."
+        }
+      ],
+      "scene": {
+        "incoming": "Gelen arama",
+        "answered": "Nova yanıtladı",
+        "greeting": "Merhaba, aradığınız için teşekkürler. Ben Nova, nasıl yardımcı olabilirim?",
+        "caller": "Arayan",
+        "nova": "Nova",
+        "callerLine": "Merhaba, perşembe öğleden sonra gelebilir miyim?",
+        "novaLine": "Perşembe öğleden sonrayı ekibin onayı için not alıyorum. Adınızı ve numaranızı alabilir miyim?",
+        "request": "Yeni randevu talebi",
+        "toConfirm": "Onay bekliyor",
+        "fields": {
+          "name": "İsim",
+          "phone": "Telefon",
+          "request": "Talep",
+          "time": "Tercih edilen saat",
+          "language": "Dil"
+        },
+        "values": {
+          "name": "Leyla Aydın",
+          "request": "Ön görüşme",
+          "time": "Perşembe, 15:00",
+          "language": "Türkçe"
+        }
       }
     },
-    "caseStudies": {
-      "title": "Kanıtlanmış Sonuçlar",
-      "subtitle": "Kliniklerin iş akışlarını nasıl otomatikleştirmelerine yardımcı olduğumuzu görün"
-    },
-    "whyWeBuilt": {
-      "title": "Axiogen'i Neden Kurduk",
-      "subtitle": "Sağlık ekipleri sayısız saati manuel işler, eski sistemler ve verimsiz süreçlerle harcıyor. Axiogen'i modern SaaS altyapısını ve akıllı otomasyonu hastanelere, kliniklere, üniversitelere ve tıbbi kurumlara getirmek için kurduk.",
-      "reduceBurden": {
-        "title": "İdari Yükü Azaltın",
-        "description": "Tekrarlayan görevleri otomatikleştirin ki sağlık personeli daha iyi hasta bakımına odaklanabilsin."
-      },
-      "improveEfficiency": {
-        "title": "Operasyonel Verimliliği Artırın",
-        "description": "Akıllı iş akışları hataları azaltır, süreçleri hızlandırır ve organizasyonunuzda ölçülebilir iyileşmelerin önünü açar."
-      },
-      "integrate": {
-        "title": "Mevcut Araçlarla Entegre Olun",
-        "description": "Axiogen; EMR sistemleri, takvimler, mesajlaşma platformları, analiz panoları ve dahili araçlarla kesintisiz bir şekilde bağlantı kurar."
+    "languages": {
+      "title": "Üç dil. Tek resepsiyonist.",
+      "body": "Sizi arayanlar Arapça, İngilizce ya da Türkçe konuşur. Nova da onlara aynı dilde yanıt verir; kimsenin dil değiştirmesi gerekmez.",
+      "notes": {
+        "ar": "Anlaşılır Modern Standart Arapça",
+        "en": "Doğal, sohbet havasında İngilizce",
+        "tr": "Doğal, gündelik Türkçe"
       }
+    },
+    "useCases": {
+      "title": "Telefonla çalışan işletmeler için.",
+      "body": "Bunlar yalnızca örnekler. Her kurulum sizin aramalarınıza göre şekillenir.",
+      "head": {
+        "business": "Örnek işletme",
+        "call": "Tipik bir arama",
+        "nova": "Nova ne yapar"
+      },
+      "items": [
+        {
+          "name": "Klinikler",
+          "call": "“Gelecek hafta için kontrol randevusu alabilir miyim?”",
+          "nova": "Randevu bilgilerini alır, çalışma saatleri ve hizmetlerle ilgili soruları yanıtlar."
+        },
+        {
+          "name": "Emlak ofisleri",
+          "call": "“İlandaki daire hâlâ müsait mi?”",
+          "nova": "Verdiğiniz bilgilerle yanıt verir ve gösterim ayarlamak için bilgileri alır."
+        },
+        {
+          "name": "Oteller",
+          "call": "“Giriş saati kaçta, otopark var mı?”",
+          "nova": "Sık sorulan soruları yanıtlar ve ekibiniz için rezervasyon taleplerini alır."
+        },
+        {
+          "name": "Hizmet işletmeleri",
+          "call": "“Cumartesi arabama bakabilecek biri var mı?”",
+          "nova": "İşin ayrıntılarını ve arayana uyan saati not alır."
+        }
+      ]
+    },
+    "demo": {
+      "title": "Kendiniz dinleyin.",
+      "body": "Nova ile tarayıcınızdan Arapça, İngilizce veya Türkçe konuşun. Demo, Nova'yı kurgusal bir diş kliniğinin resepsiyonisti olarak gösterir.",
+      "note": "Mikrofon izni istenecek. Kayıt gerekmez.",
+      "cardTitle": "Canlı demo",
+      "cardBody": "Bir diş kliniği için Nova"
+    },
+    "work": {
+      "title": "Sizinle nasıl çalışıyoruz.",
+      "steps": [
+        {
+          "title": "Kurulum",
+          "body": "İşletmenizi tanırız: hizmetler, çalışma saatleri, fiyatlar ve arayanların sorduğu sorular."
+        },
+        {
+          "title": "Gerçek sorularınızla test",
+          "body": "Hiçbir arayan Nova'yı duymadan önce onu sizin sorularınızla test eder, yanlışlarını düzeltiriz."
+        },
+        {
+          "title": "Yayına alma",
+          "body": "Nova aramalarınızı yanıtlamaya başlar; ilk aramaları yakından izleriz."
+        },
+        {
+          "title": "Sürekli kalite kontrolü",
+          "body": "Aramaları sizinle birlikte gözden geçirir, işletmeniz değiştikçe Nova'nın yanıtlarını doğru tutarız."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Sık sorulan sorular.",
+      "items": [
+        {
+          "q": "Nova hangi dilleri konuşuyor?",
+          "a": "Arapça, İngilizce ve Türkçe. Arapça yanıtları anlaşılır Modern Standart Arapça ile verir. Her arama baştan sona tek bir dilde yürür."
+        },
+        {
+          "q": "Kurulum ne kadar sürer?",
+          "a": "Nova'nın ne kadar bilgiye ihtiyaç duyduğuna ve neleri üstlenmesini istediğinize bağlı. İlk görüşmede size gerçekçi bir takvim veririz."
+        },
+        {
+          "q": "Nova bir soruyu yanıtlayamazsa ne olur?",
+          "a": "Nova tahmin yürütmez. Arayana bu bilginin kendisinde olmadığını söyler ve ekibinizin geri dönebilmesi için adını ve numarasını alır. Bazı aramaların bir kişiye aktarılması da kurulumunuza göre konuşulabilir."
+        },
+        {
+          "q": "Veriler ve gizlilik ne olacak?",
+          "a": "Yayına almadan önce Nova'nın neyi kaydedeceğini, nerede saklanacağını ve ekibinizden kimin görebileceğini sizinle birlikte belirleriz. Görüşmede bununla ilgili her şeyi sorabilirsiniz."
+        },
+        {
+          "q": "Ücreti ne kadar?",
+          "a": "Arama hacminize ve Nova'nın üstleneceği işlere bağlı. İhtiyaçlarınızı anladıktan sonra fiyatı bir görüşmede konuşuruz."
+        },
+        {
+          "q": "Önce deneyebilir miyim?",
+          "a": "Evet. Canlı demo tarayıcınızda çalışır ve üç dilde de kullanılabilir. Kurgusal bir diş kliniği için hazırlanmıştır."
+        }
+      ]
     }
+  },
+  "cta": {
+    "title": "Telefonu Nova açsın.",
+    "body": "Demoyu deneyin, sonra bize aramalarınızı anlatın. Nova'nın size uyup uymadığını dürüstçe söyleriz."
   },
   "services": {
-    "title": "Kliniğinizi Büyüten Yapay Zeka Sistemleri",
-    "subtitle": "Diş, dermatoloji ve estetik klinikleri için özel olarak geliştirilen beş otomasyon platformu — her biri kaçan geliri yakalamak, randevuya gelmeme oranını azaltmak ve ön büro ekibinizi rahatlatmak için tasarlandı.",
-    "voiceReceptionist": {
-      "title": "Yapay Zeka Sesli Resepsiyonist",
-      "description": "Her aramayı doğal bir sohbetle yanıtlayan, randevu alan, sık sorulan soruları cevaplayan ve acil durumları yönlendiren 7/24 aktif yapay zeka telefon asistanı — kliniğiniz bir daha asla hasta kaçırmaz.",
-      "stat": "Sektör verisi: küçük işletme aramalarının %62'si yanıtsız kalıyor",
-      "statSource": "Kaynak: 411 Locals'ın 58 sektörden 85 işletmeyle yaptığı araştırma"
-    },
-    "reminders": {
-      "title": "Randevu Hatırlatma Sistemi",
-      "description": "SMS, WhatsApp ve e-posta üzerinden klinik açıdan optimal zamanlarda gönderilen otomatik çok kanallı hatırlatmalar — takviminizi dolu tutar ve son dakika iptallerinden gelirinizi korur.",
-      "stat": "Sektör verisi: otomatik hatırlatmalar randevuya gelmemeyi ~%23 azaltıyor",
-      "statSource": "Kaynak: Sesame Communications'ın 1,6 milyon diş randevusu üzerindeki araştırması"
-    },
-    "reactivation": {
-      "title": "Hasta Yeniden Aktivasyon Kampanyaları",
-      "description": "Kişiselleştirilmiş takip dizileriyle kayıp ve uyuyan hastaları otomatik olarak yeniden etkileşime sokar; onları gecikmiş kontroller, çağrılar ve bekleyen tedaviler için geri getirir.",
-      "stat": "Uyuyan hastaları otomatik olarak takvime geri getirir"
-    },
-    "reputation": {
-      "title": "İtibar ve Yorum Sistemi",
-      "description": "Ziyaret sonrası tam zamanında gönderilen otomatik yorum istekleri — mutlu hastaları yeni hastalar çeken Google ve Yelp yorumlarına dönüştürür, olumsuz geri bildirimleri ise sessizce klinik yöneticisine yönlendirir.",
-      "stat": "Sektör verisi: tüketicilerin %68'i 4 yıldızın altındaki bir işletmeyi tercih etmiyor",
-      "statSource": "Kaynak: BrightLocal Yerel Tüketici Değerlendirme Araştırması"
-    },
-    "intake": {
-      "title": "Dijital Hasta Kaydı",
-      "description": "E-imza, tıbbi geçmiş toplama, sigorta doğrulama ve doğrudan EHR senkronizasyonu ile modern ziyaret öncesi dijital formlar — kağıt işlerini ortadan kaldırır ve bekleme odasındaki darboğazları açar.",
-      "stat": "Ziyaret öncesi manuel veri girişini ortadan kaldırır"
-    }
-  },
-  "caseStudies": {
-    "title": "Araştırmaya Dayalı Vaka Çalışmaları",
-    "subtitle": "Axiogen'in sistemlerinin diş, dermatoloji ve estetik klinikleri için neler sunduğunu gösteren referans uygulamalar ve pilot sonuçlar.",
-    "demoLabel": "Demo Vaka Çalışması",
-    "noShowReduction": {
-      "title": "3 Ünitelik Bir Diş Kliniğinde Randevuya Gelmeme Oranı %28'den %9'a",
-      "description": "Otomatik çok kanallı hatırlatmalar 90 günde kaçırılan randevuları üçte iki oranında azalttı.",
-      "tag": "Diş"
-    },
-    "voiceReceptionist": {
-      "title": "90 Günde Mesai Dışı 47 Yeni Hasta Kaydı",
-      "description": "Bir diş kliniğinde yapay zeka sesli asistan her kaçan aramayı yanıtladı ve 7/24 randevu aldı.",
-      "tag": "Diş"
-    },
-    "patientReactivation": {
-      "title": "Dermatoloji Kliniğinde 127 Kayıp Hasta Geri Kazanıldı",
-      "description": "6 haftalık yeniden etkileşim dizisi, bir yıldan uzun süredir gelmeyen hastaları geri getirdi.",
-      "tag": "Dermatoloji"
-    },
-    "reviewAutomation": {
-      "title": "Estetik Klinikte Google Puanı 3.8 → 4.7",
-      "description": "Ziyaret sonrası otomatik yorum istekleri, mutlu hastaları unutmadan yakaladı.",
-      "tag": "Estetik"
-    },
-    "digitalIntake": {
-      "title": "Dermatoloji Kliniğinde Haftada 7 Saat Tasarruf",
-      "description": "Ziyaret öncesi dijital kayıt sistemi, kâğıt panoyu ortadan kaldırdı ve ön büro iş yükünü yarıya indirdi.",
-      "tag": "Dermatoloji"
-    },
-    "detail": {
-      "notFound": "Vaka Çalışması Bulunamadı",
-      "backToCaseStudies": "Vaka Çalışmalarına Dön",
-      "challenge": "Zorluk",
-      "solution": "Çözümümüz",
-      "toolsTechnologies": "Kullanılan Araçlar ve Teknolojiler:",
-      "measurableResults": "Ölçülebilir Sonuçlar",
-      "readyForResults": "Benzer sonuçlar için hazır mısınız?",
-      "discussAutomation": "Kliniğinizin iş akışlarını nasıl otomatikleştirebileceğimizi konuşalım",
-      "demoDisclaimer": "Sektör araştırmaları ve Axiogen pilot verileri üzerine inşa edilmiş referans uygulama. Her kliniğin sonuçları farklılık gösterebilir.",
-      "noShowReduction": {
-        "intro": "Bir 3 ünitelik diş kliniğinin randevuya gelmeme oranını 90 günde %28'den %9'a düşüren otomatik çok kanallı hatırlatma sistemi.",
-        "problem": "Orta ölçekli bir diş kliniği, %28'lik randevuya gelmeme oranı yüzünden her ay binlerce dolar gelir kaybediyordu. Manuel hatırlatma çağrıları tutarsızdı ve ön büro ekibi yetişemiyordu — sektör verileri, %20'nin üzerindeki gelmeme oranlarının küçük muayenehanelere yıllık 150 bin dolardan fazla koltuk süresi kaybı yaşattığını gösteriyor.",
-        "solution": "Axiogen, klinik açıdan optimal aralıklarla (randevudan 72 saat, 24 saat ve 2 saat önce) SMS, WhatsApp ve e-posta üzerinden kişiselleştirilmiş hatırlatmalar gönderen bir otomatik hatırlatma sistemi devreye aldı. Hastalar tek dokunuşla onaylayabilir, yeniden planlayabilir veya iptal edebilir — iptaller ise boşalan koltuğu doldurmak için anında bekleme listesine tetikleyici gönderir. Sistem şunları içerir:",
-        "solutionBullets": {
-          "1": "Kanıta dayalı aralıklara ayarlı üç adımlı hatırlatma dizisi",
-          "2": "Tüm kanallardan tek dokunuşla onay, yeniden planlama veya iptal",
-          "3": "Slot açıldığında bekleme listesine anında ulaşım",
-          "4": "Muayenehane yönetim yazılımıyla gerçek zamanlı takvim senkronizasyonu",
-          "5": "Her kliniğin hasta kitlesine uygun dil ve ton"
-        },
-        "results": {
-          "1": "Randevuya gelmeme oranı %28'den %9'a düştü",
-          "2": "Ayda 40'ın üzerinde randevu slotu geri kazanıldı",
-          "3": "Personel hatırlatma iş yükü %85 azaldı"
-        }
+    "title": "Nova ne yapar.",
+    "lead": "Nova, işletmenizin telefonu için bir yapay zekâ resepsiyonisttir. Gece gündüz Arapça, İngilizce ve Türkçe yanıt verir.",
+    "capabilitiesTitle": "Her aramada",
+    "capabilities": [
+      {
+        "title": "Her aramayı açar",
+        "body": "Bekletme müziği yok, sesli mesaj yok. Nova gece üçte de öğlen olduğu gibi açar."
       },
-      "voiceReceptionist": {
-        "intro": "Bir diş kliniğinde her kaçan aramayı yanıtlayan ve ilk 90 günde mesai dışı 47 yeni hastayı kaydeden 7/24 yapay zeka sesli resepsiyonisti.",
-        "problem": "Bir diş kliniği, mesai saatleri dışında ve ön büronun yoğun olduğu zamanlarda tahminen haftada 30'dan fazla arama kaybediyordu. Kaçırılan her arama potansiyel yeni bir hastaydı — sektör araştırmaları, sesli mesaja düşen arayanların %67'sinin bir daha aramadığını gösteriyor.",
-        "solution": "Axiogen; Vapi, GPT-4o ve ElevenLabs üzerine inşa edilen bir yapay zeka sesli resepsiyonist (Nova) geliştirdi. Her aramayı yanıtlar, hasta bilgilerini toplar, muayenehane takvimine doğrudan randevu kaydı oluşturur ve onay mesajları gönderir — hepsi doğal, insan gibi konuşan bir sohbetle. Çözüm şunları içerir:",
-        "solutionBullets": {
-          "1": "Saniye altı gecikmeyle doğal sesli sohbet",
-          "2": "Kliniğin takvim sistemine doğrudan randevu yazma",
-          "3": "Otomatik SMS onay ve hatırlatma",
-          "4": "Karmaşık veya acil durumlar için insan personele canlı aktarım",
-          "5": "Çok dilli destek (İngilizce, Türkçe, Arapça)"
-        },
-        "results": {
-          "1": "90 günde mesai dışı 47 yeni hasta kaydı",
-          "2": "Gece gündüz %100 arama yanıt oranı",
-          "3": "Tahmini 80 bin doların üzerinde geri kazanılan gelir"
-        }
+      {
+        "title": "Arapça, İngilizce ve Türkçe konuşur",
+        "body": "Her arama tek bir dilde; Arapça anlaşılır Modern Standart Arapça ile."
       },
-      "patientReactivation": {
-        "intro": "Bir dermatoloji kliniğinde 127 kayıp hastayı yeniden kazanan — hem de ek personel saati olmadan — 6 haftalık otomatik yeniden etkileşim dizisi.",
-        "problem": "Klinikte binlerce uyuyan hasta kaydı vardı — bir konsültasyon veya tedavi için gelip bir daha dönmeyen kişiler. Bu ölçekte manuel ulaşım pratik değildi ve klinik yıllarca süren geri çağırma gelirini masada bırakıyordu.",
-        "solution": "Axiogen, 2.300 uyuyan hastayı ilk ziyaret türüne göre segmente etti ve her segmente özel teklifler içeren (estetik takipleri, cilt kanseri taramaları, reçete yenilemeleri vb.) otomatik bir WhatsApp + SMS yeniden aktivasyon dizisi kurdu. Yanıtlar doğrudan online randevu sistemine akıyor. Özellikler şunları içerir:",
-        "solutionBullets": {
-          "1": "Orijinal tedavi türüne ve son ziyaretten bu yana geçen süreye göre segmentasyon",
-          "2": "Her segment için kişiselleştirilmiş mesaj ve teklif",
-          "3": "WhatsApp, SMS ve e-posta arasında çoklu temas ritmi",
-          "4": "Herhangi bir mesajdan tek tıkla randevu alma",
-          "5": "Klinik yöneticisi için gerçek zamanlı performans panosu"
-        },
-        "results": {
-          "1": "6 haftada 127 kayıp hasta yeniden kazanıldı",
-          "2": "Uyuyan listede %5,5 yeniden aktivasyon oranı",
-          "3": "Sıfır ek personel yüküyle 45 bin doların üzerinde geri kazanılan gelir"
-        }
+      {
+        "title": "Sizin bilgilerinizle yanıtlar",
+        "body": "Hizmetler, çalışma saatleri, fiyatlar, adres. Nova yalnızca verdiklerinizi kullanır."
       },
-      "reviewAutomation": {
-        "intro": "Bir estetik kliniğinin Google puanını dört ayda 3.8'den 4.7 yıldıza çıkaran otomatik ziyaret sonrası yorum sistemi.",
-        "problem": "Bir estetik kliniğin mükemmel klinik sonuçları vardı ama Google puanı yalnızca 3.8'di — çünkü yalnızca memnun olmayan hastalar yorum bırakacak kadar motive oluyordu. Personel düzenli olarak sormayı unutuyor, kağıt kartlar çöpe gidiyor ve kliniğin itibarı sessizce yeni hasta kazanımını baltalıyordu.",
-        "solution": "Axiogen, her ziyaretten iki saat sonra — deneyim hala tazeyken — SMS ile kişiselleştirilmiş yorum isteği gönderen bir otomatik itibar sistemi kurdu. Mutlu hastalar doğrudan Google bağlantısı alırken, 4 yıldızın altında değerlendirme yapan hastalar doğrudan klinik yöneticisine ulaşan özel bir geri bildirim formuna yönlendirilir. Çözüm şunları içerir:",
-        "solutionBullets": {
-          "1": "SMS ile ziyaret sonrası zamanlanmış yorum isteği",
-          "2": "Akıllı yönlendirme: 4–5 yıldız herkese açık, ≤3 yıldız özel kalır",
-          "3": "Hasta ve hekim isimlerini kullanan kişiselleştirilmiş mesajlar",
-          "4": "Klinik yöneticisi için özel geri bildirim gelen kutusu",
-          "5": "Aydan aya takipli yorum performans panosu"
-        },
-        "results": {
-          "1": "4 ayda Google puanı 3.8'den 4.7 yıldıza yükseldi",
-          "2": "Yorum hacmi 9 kat arttı",
-          "3": "Olumsuz geri bildirim herkese açık değil, özel olarak yakalandı"
-        }
+      {
+        "title": "Randevu taleplerini alır",
+        "body": "İsim, numara, arayanın ne istediği ve ne zaman. Onayı ekibiniz verir."
       },
-      "digitalIntake": {
-        "intro": "Bir dermatoloji kliniğine her hafta 7+ saat ön büro zamanı kazandıran ve bekleme odası sürelerini yarıya indiren mobil öncelikli dijital kayıt akışı.",
-        "problem": "Ön büro personeli her yeni hasta için kayıt evrakları ve manuel veri girişiyle 20+ dakika harcıyordu — bu da bekleme odasında birikmelere, veri giriş hatalarına ve tükenmişliğe yol açıyordu. Kağıt formlar ayrıca sigorta doğrulamasını yavaşlatıyor ve hekim hazırlık süresini geciktiriyordu.",
-        "solution": "Axiogen, randevularından 24 saat önce hastalara güvenli bir bağlantı gönderen mobil öncelikli bir dijital kayıt akışı geliştirdi. Hastalar tıbbi geçmişi, onam formlarını, sigorta bilgilerini ve e-imzaları telefonlarında tamamlıyor — ve her şey onlar kliniğe ulaşmadan önce doğrudan EHR'ye senkronize oluyor. Temel özellikler şunları içerir:",
-        "solutionBullets": {
-          "1": "Randevudan 24 saat önce SMS ve e-posta ile gönderilen ziyaret öncesi bağlantı",
-          "2": "Koşullu mantık ve otomatik kayıt içeren mobil öncelikli formlar",
-          "3": "Onam ve HIPAA belgeleri için e-imza",
-          "4": "Otomatik doğrulama ile sigorta kartı fotoğrafı çekimi",
-          "5": "Hasta kapıdan girmeden hekimler hazırlanabilsin diye doğrudan EHR senkronizasyonu"
-        },
-        "results": {
-          "1": "Haftada 7+ saat ön büro zamanı tasarrufu",
-          "2": "Ziyaret öncesi %95 form tamamlama oranı",
-          "3": "Bekleme odası süreleri ortalama 18 dakika azaldı"
-        }
+      {
+        "title": "Bilmediğinde bunu söyler",
+        "body": "Tahmin yürütmek yerine not alır, böylece ekibiniz geri dönebilir."
       }
-    }
+    ],
+    "setupTitle": "Sizinle birlikte kurulabilir",
+    "setupBody": "Bunlar kurulumunuza ve zaten kullandığınız araçlara bağlıdır. Size uyanı bir görüşmede netleştiririz.",
+    "setup": [
+      "Randevu bilgilerinin ekibinize WhatsApp veya e-posta ile gönderilmesi",
+      "Nova'nın yanıtladığı aramaların günlük özeti",
+      "WhatsApp üzerinden randevu hatırlatmaları",
+      "Bazı aramaların bir kişiye aktarılması"
+    ],
+    "neverTitle": "Nova'nın yapmayacakları",
+    "never": [
+      "Fiyat, çalışma saati ya da size ait olmayan herhangi bir bilgi uydurmak.",
+      "Göremediği bir saati kesinleştirmek. Talebi ekibinizin onayı için not alır.",
+      "İnsanmış gibi davranmak. Nova kendini yapay zekâ resepsiyonisti olarak tanıtır."
+    ]
   },
   "about": {
-    "title": "Misyonumuz",
-    "subtitle": "Akıllı SaaS platformları ve yapay zeka destekli otomasyonla sağlık operasyonlarını modernize ediyoruz",
-    "missionStatement": "Axiogen olarak, klinik operasyonları dönüştüren akıllı yazılım altyapısı inşa etmek için sağlık kuruluşlarıyla ortaklık kuruyoruz. Misyonumuz; tıbbi kurumları, hasta bakımını geliştiren, iş akışlarını kolaylaştıran ve operasyonel mükemmelliği sağlayan özel SaaS platformları ve yapay zeka destekli otomasyonla modernleştirmektir.",
-    "whoWeAre": {
-      "title": "Biz Kimiz",
-      "description": "Axiogen, tıbbi kurumlar için özel yazılım geliştirme konusunda uzmanlaşmış, sağlık odaklı bir SaaS ve otomasyon şirketidir. Hastanelerin, kliniklerin, üniversitelerin ve sağlık kuruluşlarının karşılaştığı karmaşık operasyonel zorlukları ele alan kurumsal düzeyde dijital platformlar tasarlıyor ve inşa ediyoruz. Ekibimiz; tıbbi operasyonların ve düzenleyici uyumun inceliklerini kavrayan yazılım mühendislerini, sağlık iş akışı uzmanlarını ve yapay zeka uzmanlarını bir araya getirir."
-    },
-    "whyWeExist": {
-      "title": "Neden Varız",
-      "description": "Sağlık kuruluşları benzeri görülmemiş bir operasyonel karmaşıklıkla karşı karşıya—parçalanmış sistemler, idari aşırı yük ve kaynakları tüketen ve hasta bakımını etkileyen verimsiz iş akışları. Axiogen'i, bu sistemik sorunları amaca yönelik geliştirilmiş yazılım platformları ve akıllı otomasyonla çözmek için kurduk. Amacımız; idari yükü azaltan, operasyonel verimliliği artıran ve sağlık profesyonellerinin olağanüstü hasta sonuçları sunmaya odaklanmasına olanak tanıyan modern teknoloji altyapısıyla tıbbi kurumları güçlendirmektir."
-    },
-    "coreValues": {
-      "title": "Temel Değerlerimiz",
-      "precision": {
-        "title": "Hassasiyet",
-        "description": "Sağlık alanında doğruluk pazarlık konusu değildir. Geliştirdiğimiz her platform; veri bütünlüğünü, düzenleyici uyumu ve tüm klinik iş akışlarında ve hasta etkileşimlerinde güvenilir performansı sağlamak için titiz bir özenle tasarlanır."
+    "title": "Axiogen hakkında.",
+    "lead": "Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler geliştiriyoruz.",
+    "body1": "Buradaki işletmeler çoğu zaman birden fazla dilde çalışır, onları arayanlar da öyle. Tek dil konuşan bir resepsiyonist bazı insanları kaçırır. Nova Arapça, İngilizce ve Türkçe konuşur.",
+    "body2": "Yolun başında bir şirketiz. Henüz gösterebileceğimiz müşteri sonuçları yok; bu yüzden iddialar yerine kendiniz arayabileceğiniz bir demo hazırladık.",
+    "principlesTitle": "Nasıl çalışıyoruz.",
+    "principles": [
+      {
+        "title": "Nova tahmin yürütmez.",
+        "body": "Bir şeyi bilmiyorsa bunu söyler ve not alır."
       },
-      "efficiency": {
-        "title": "Verimlilik",
-        "description": "Operasyonel sürtüşmeyi ortadan kaldıran yazılımlar tasarlıyoruz. Geliştirdiğimiz her platform ve otomasyon; iş akışlarını kolaylaştırmak, idari yükü azaltmak ve kaynak kullanımını en üst düzeye çıkarmak için optimize edilmiştir — böylece sağlık kuruluşları bakım kalitesini korurken etkili bir şekilde ölçeklenebilir."
+      {
+        "title": "Sizin sorularınızla test edilir.",
+        "body": "Yayına almadan önce Nova'yı, sizi arayanların gerçekten sorduğu sorularla deneriz."
       },
-      "care": {
-        "title": "Özen ve Empati",
-        "description": "Sağlığın insani yönünü derinlemesine anlıyoruz. Çözümlerimiz; hastalara ve sağlayıcılara karşı empati ile tasarlanır — bakım deneyimini geliştiren, tükenmişliği azaltan ve sağlık ekosistemindeki herkes için daha iyi sağlık sonuçlarını destekleyen bir teknoloji yaratır."
+      {
+        "title": "Açık sözlü yanıtlar.",
+        "body": "Nova'nın işletmeniz için neyi yapıp neyi yapamayacağını, size uygun olmadığı durumlar dahil, açıkça söyleriz."
       }
-    }
+    ]
   },
   "contact": {
-    "title": "Sağlık Çözümünüzü Birlikte İnşa Edelim",
-    "subtitle": "Sağlık operasyonlarınızı modernleştirmeye hazır mısınız? Ekibimizle iletişime geçin.",
+    "title": "Bizimle konuşun.",
+    "lead": "Bize aramalarınızı anlatın. Bize en hızlı WhatsApp'tan ulaşabilirsiniz.",
     "whatsapp": {
-      "title": "WhatsApp'ta Bizimle Sohbet Edin",
-      "description": "Sorularınıza anında yanıt alın",
-      "button": "WhatsApp'ı Aç"
+      "title": "WhatsApp",
+      "action": "Mesaj gönderin"
+    },
+    "call": {
+      "title": "30 dakikalık görüşme",
+      "action": "Saat seçin"
     },
     "email": {
-      "title": "E-posta Gönderin",
-      "value": "contact@getaxiogenai.com"
+      "title": "E-posta"
     },
     "phone": {
-      "title": "Bizi Arayın",
-      "value": "+90 537 580 9583"
+      "title": "Telefon"
     }
   },
   "footer": {
-    "description": "Axiogen; hastanelerde, kliniklerde, üniversitelerde ve tıbbi kurumlarda operasyonları kolaylaştıran, klinik iş akışlarını iyileştiren ve hasta deneyimini geliştiren güvenli, akıllı sağlık SaaS platformları ve otomasyon sistemleri geliştirir.",
-    "quickLinks": "Hızlı Bağlantılar",
+    "description": "Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler.",
+    "pages": "Sayfalar",
     "contact": "İletişim",
     "allRightsReserved": "Tüm hakları saklıdır."
   },
-  "cta": {
-    "title": "Sağlık Operasyonlarınızı Modernleştirmeye Hazır mısınız?",
-    "description": "Hastaneler, klinikler, üniversiteler ve tıbbi kurumlar için — özel sağlık SaaS platformları ve akıllı otomasyonlar tasarlamak için Axiogen ile ortaklık kurun.",
-    "bookACall": "Görüşme Planla",
-    "contactWhatsApp": "WhatsApp'ta Bize Ulaşın"
-  },
-  "common": {
-    "alt": {
-      "logo": "Axiogen",
-      "dashboard": "Axiogen tıbbi otomasyon panosu",
-      "clinicStaff": "Tablet kullanan sağlık profesyoneli"
-    },
-    "readCaseStudy": "Vaka çalışmasını oku"
+  "notFound": {
+    "title": "Sayfa bulunamadı.",
+    "message": "Aradığınız sayfa mevcut değil ya da taşınmış.",
+    "returnHome": "Ana sayfaya dön"
   },
   "demo": {
     "novaDent": {
-      "pageTitle": "NovaDent Kliniği",
-      "heroHeadline": "Yapay Zeka Resepsiyonu — Canlı Deneyimleyin",
-      "heroSubheadline": "NovaDent'in yapay zeka resepsiyonisti Nova ile konuşun. Randevu alın, sorular sorun ve klinik otomasyonunun geleceğini duyun.",
+      "pageTitle": "Canlı demo: Bir diş kliniği için Nova",
+      "heroHeadline": "Canlı demo: Bir diş kliniği için Nova",
+      "heroSubheadline": "İstanbul'daki kurgusal diş kliniği NovaDent'in resepsiyonisti Nova ile konuşun. Hizmetleri ve fiyatları sorun ya da randevu alın.",
       "clinicName": "NovaDent Kliniği",
       "languageSelector": {
         "label": "Bir dil seçin",
@@ -297,120 +329,97 @@
         "arabic": "Arapça"
       },
       "callButton": {
-        "idle": "Nova'yı Ara",
-        "connecting": "Bağlanıyor...",
-        "active": "Aramada",
-        "ended": "Tekrar Ara"
+        "idle": "Nova'yı ara",
+        "connecting": "Bağlanıyor…",
+        "active": "Görüşmede",
+        "ended": "Tekrar ara"
       },
-      "endCallButton": "Aramayı Bitir",
+      "endCallButton": "Görüşmeyi bitir",
       "callStatus": {
-        "idle": "Başlamak için 'Nova'yı Ara'ya dokunun",
-        "connecting": "Nova'ya bağlanıyor...",
-        "active": "Nova dinliyor — doğal olarak konuşun",
-        "ended": "Arama sona erdi"
+        "idle": "Başlamak için Nova'yı ara'ya basın",
+        "connecting": "Nova'ya bağlanılıyor…",
+        "active": "Nova dinliyor. Doğal bir şekilde konuşun.",
+        "ended": "Görüşme sona erdi"
       },
       "transcriptPanel": {
-        "title": "Canlı Transkript",
-        "empty": "Bir görüşme başlattığınızda transkript burada görünecek.",
+        "title": "Canlı döküm",
+        "empty": "Görüşmeyi başlattığınızda döküm burada görünür.",
         "you": "Siz",
         "nova": "Nova"
       },
       "bookingsPanel": {
-        "title": "Yakalanan Randevular",
-        "empty": "Henüz randevu yok — Nova'nın canlı yakaladığını görmek için bir görüşme başlatın.",
-        "statusPending": "Onay Bekliyor"
+        "title": "Alınan randevular",
+        "empty": "Henüz randevu yok. Nova'nın canlı olarak randevu aldığını görmek için bir görüşme başlatın.",
+        "statusPending": "Onay bekliyor"
       },
       "bookingCard": {
         "patient": "Hasta",
         "phone": "Telefon",
-        "type": "Randevu Türü",
+        "type": "Randevu türü",
         "date": "Tarih",
         "time": "Saat"
       },
       "micError": {
         "title": "Mikrofona erişilemedi",
-        "description": "Lütfen tarayıcınızın mikrofon iznini verin ve tekrar deneyin."
+        "description": "Tarayıcınızda mikrofon izni verin ve tekrar deneyin."
       },
       "configError": {
-        "title": "Demo yapılandırılmadı",
+        "title": "Demo yapılandırılmamış",
         "description": "VITE_VAPI_PUBLIC_KEY ortam değişkeni eksik."
       },
       "genericError": {
         "title": "Görüşme başlatılamadı",
-        "description": "Lütfen bir kez daha deneyin. Sorun devam ederse bağlantınızı kontrol edin."
+        "description": "Lütfen tekrar deneyin. Sorun sürerse bağlantınızı kontrol edin."
       },
       "microcopy": {
-        "micHint": "Görüşmek için 'Nova'yı Ara'ya dokunun ve mikrofon erişimine izin verin",
-        "callActive": "Görüşme aktif"
-      },
-      "inAction": {
-        "title": "Uygulamada Görün",
-        "subheading": "Nova'nın tam hasta yaşam döngüsü sisteminden bir önizleme.",
-        "sampleDataNote": "Örnek gösterim — sahte veri",
-        "reactivation": {
-          "caption": "Hasta Yeniden Aktivasyonu — WhatsApp üzerinden otomatik hatırlatma"
-        },
-        "review": {
-          "caption": "İtibar ve Yorum Sistemi — otomatik yorum istekleri"
-        },
-        "intake": {
-          "caption": "Dijital Hasta Kaydı — ziyaret öncesi formlar ve e-imza"
-        }
+        "micHint": "Konuşmak için Nova'yı ara'ya basın ve mikrofon izni verin.",
+        "callActive": "Görüşme sürüyor"
       }
     }
   },
   "novadentOnePager": {
-    "label": "Axiogen AI",
-    "headline": "Never miss another patient call.",
-    "subheadline": "A multilingual AI voice receptionist for dental and medical clinics — answers, books, and follows up 24/7.",
+    "headline": "Hiçbir hasta aramasını kaçırmayın.",
+    "subheadline": "Diş ve sağlık klinikleri için çok dilli yapay zekâ sesli resepsiyonist. Gece gündüz aramaları açar, randevu taleplerini alır ve sık sorulan soruları yanıtlar.",
     "howItWorks": {
-      "title": "Nasıl Çalışır",
+      "title": "Nasıl çalışır",
       "steps": [
         {
           "title": "Arama gelir",
-          "body": "Bir hasta kliniği arar — mesai saatlerinde, mesai dışında ya da hat meşgulken. Nova her seferinde anında yanıt verir. Sesli mesaj yok, meşgul sinyali yok, bekleme yok."
+          "body": "Hasta mesai saatinde, mesai sonrasında ya da hat meşgulken arar. Nova hemen açar."
         },
         {
-          "title": "Nova, hastanın diliyle ilgilenir",
-          "body": "Nova hastayla doğal bir şekilde konuşur — Arapça, İngilizce veya Türkçe, hangisini konuşuyorsa — sorularını yanıtlar ve gerçek uygunluk durumunu kontrol eder."
+          "title": "Nova, hastanın dilinde ilgilenir",
+          "body": "Nova hastayla Arapça, İngilizce veya Türkçe doğal bir şekilde konuşur ve sorularını kliniğin kendi bilgileriyle yanıtlar."
         },
         {
-          "title": "Randevu takvime işlenir",
-          "body": "Nova randevuyu doğrudan kliniğin programına, o anda kaydeder. Klinik, kaçırılan aramalar yığını yerine dolu bir takvimle karşılaşır."
+          "title": "Randevu talebi kliniğe ulaşır",
+          "body": "Nova hastanın adını, numarasını, tedaviyi ve tercih ettiği saati alır ve onay için kliniğe iletir."
         }
       ]
     },
     "features": [
       {
-        "title": "Speaks Arabic, English and Turkish natively",
-        "body": "Switches languages mid-call, so no patient gets dropped."
+        "title": "Arapça, İngilizce ve Türkçe konuşur",
+        "body": "Her arama hastanın dilinde; Arapça anlaşılır Modern Standart Arapça ile."
       },
       {
-        "title": "Answers every call, day or night",
-        "body": "No voicemail, no patients lost to a busy front desk."
+        "title": "Gece gündüz her aramayı açar",
+        "body": "Sesli mesaj yok, yoğun resepsiyon yüzünden kaybedilen hasta yok."
       },
       {
-        "title": "Books directly into your calendar",
-        "body": "Live appointment booking during the call, not a callback promise."
+        "title": "Görüşme sırasında randevu talebini alır",
+        "body": "İsim, numara, tedavi ve tercih edilen saat; ekibinizin onayına hazır."
       },
       {
-        "title": "Live in days, not months",
-        "body": "Deployed and taking real patient calls fast."
+        "title": "Asla bilgi uydurmaz",
+        "body": "Nova bilmediğinde tahmin yürütmek yerine geri arama teklif eder."
       }
     ],
     "audience": {
-      "title": "Built for",
-      "items": [
-        "Dental & medical clinics",
-        "Multi-provider practices"
-      ]
+      "title": "Kimler için",
+      "items": ["Diş klinikleri", "Sağlık klinikleri"]
     },
-    "primaryCta": "Try the Live Demo",
-    "secondaryCta": "Contact Us"
-  },
-  "notFound": {
-    "title": "404",
-    "message": "Hay aksi! Sayfa bulunamadı",
-    "returnHome": "Ana Sayfaya Dön"
+    "primaryCta": "Canlı demoyu deneyin",
+    "secondaryCta": "Bize ulaşın"
   }
 }

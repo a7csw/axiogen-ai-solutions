@@ -1,55 +1,31 @@
-import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { MessageSquare, Calendar } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Magnetic, RevealHeading } from "@/motion/Reveal";
+import { CAL_URL, WHATSAPP_URL } from "@/lib/links";
 
-interface CTABlockProps {
-  title?: string;
-  description?: string;
-  showWhatsApp?: boolean;
-}
-
-const CTABlock = ({ 
-  title,
-  description,
-  showWhatsApp = true
-}: CTABlockProps) => {
+/** The closing call to action: an inverted (light) block, centred. */
+const CTABlock = () => {
   const { t } = useTranslation();
-  const defaultTitle = t("cta.title");
-  const defaultDescription = t("cta.description");
   return (
-    <section className="reveal py-12 md:py-20 px-4 md:px-6 lg:px-8 bg-gradient-to-br from-primary to-accent text-white cta-shimmer">
-      <div className="container mx-auto max-w-4xl text-center">
-        <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-4 md:mb-6">
-          {title || defaultTitle}
-        </h2>
-        <p className="text-base md:text-xl mb-8 md:mb-10 opacity-90">
-          {description || defaultDescription}
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:gap-4 justify-center">
-          <Button
-            size="lg"
-            variant="secondary"
-            className="w-full sm:w-auto text-lg px-10 hover-scale btn-shimmer"
-            asChild
-          >
-            <a href="https://cal.com/abdulrahman-alfaiadi-jrzs4m/30min" target="_blank" rel="noopener noreferrer">
-              <Calendar className="mr-2 w-5 h-5" />
-              {t("cta.bookACall")}
-            </a>
-          </Button>
-          {showWhatsApp && (
-            <Button
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto text-lg px-10 bg-white/10 hover:bg-white/20 border-white/30 text-white hover-scale btn-shimmer"
-              asChild
-            >
-              <a href="https://wa.me/905375809583" target="_blank" rel="noopener noreferrer">
-                <MessageSquare className="mr-2 w-5 h-5" />
-                {t("cta.contactWhatsApp")}
+    <section aria-labelledby="cta-title" className="theme-invert section">
+      <div className="container-site flex flex-col items-center text-center">
+        <RevealHeading id="cta-title" className="text-hero max-w-[12ch]">
+          {t("cta.title")}
+        </RevealHeading>
+        <p className="text-lead mt-8 max-w-[44ch] text-muted-foreground">{t("cta.body")}</p>
+        <div className="mt-12 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+          <Magnetic className="w-full sm:w-auto">
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                {t("common.bookACall")}
               </a>
             </Button>
-          )}
+          </Magnetic>
+          <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              {t("common.whatsapp")}
+            </a>
+          </Button>
         </div>
       </div>
     </section>

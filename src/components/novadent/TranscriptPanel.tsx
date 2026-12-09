@@ -23,10 +23,10 @@ const TranscriptPanel = ({ transcript, language }: Props) => {
   }, [transcript]);
 
   return (
-    <Card className="flex h-[420px] flex-col">
+    <Card className="flex h-[420px] flex-col rounded-[1.5rem] border-border bg-surface-1 shadow-none">
       <CardHeader className="flex flex-row items-center gap-2 space-y-0 pb-3">
-        <MessageSquare className="h-5 w-5 text-primary" />
-        <CardTitle className="text-lg">{t("demo.novaDent.transcriptPanel.title")}</CardTitle>
+        <MessageSquare className="h-5 w-5 text-muted-foreground" aria-hidden />
+        <CardTitle className="font-sans text-lg font-medium text-heading">{t("demo.novaDent.transcriptPanel.title")}</CardTitle>
       </CardHeader>
       <CardContent className="min-h-0 flex-1 p-0">
         {transcript.length === 0 ? (
@@ -50,15 +50,15 @@ const TranscriptPanel = ({ transcript, language }: Props) => {
                     <div
                       dir={isArabic ? "rtl" : "ltr"}
                       className={cn(
-                        "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm",
+                        "max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.9375rem]",
                         isUser
                           ? "bg-primary text-primary-foreground"
-                          : "bg-muted text-foreground",
+                          : "bg-surface-2 text-heading",
                         alignEnd ? "rounded-br-sm" : "rounded-bl-sm",
                         isArabic && "text-right",
                       )}
                     >
-                      <p className="mb-1 text-xs font-semibold opacity-70">
+                      <p className="mb-1 text-xs font-medium opacity-70">
                         {isUser
                           ? t("demo.novaDent.transcriptPanel.you")
                           : t("demo.novaDent.transcriptPanel.nova")}
