@@ -20,7 +20,7 @@ Newest entries at the bottom. Each entry: what was decided, why.
 - **Capability honesty** (plan §3): the Nova config locks one language per call and never confirms a slot. So the site never says "switches language mid-call", "detects language", "checks availability" or "books into your calendar". Booking = "takes the booking details for your team to confirm". Delivery of details to the business (WhatsApp/email/digest) exists only as templates in `nova-system/` → phrased "can be set up". Human transfer is not built → only "can be discussed" in the FAQ.
 - **Flag:** step 2 of "How Nova works" says Nova answers "in the caller's language" (your brief). In the codebase the language is chosen when the call starts (the demo has a language picker). For a real phone line, how the language is chosen (separate numbers, an IVR choice, or detection) is not built here. Copy says "in Arabic, English or Turkish, the language your callers use" and the step body says it is set up per business. Needs your confirmation.
 - **Flag:** this repo has no real phone-line connection (the demo runs in the browser). The positioning "answers calls" is kept, as it is the product being sold.
-- `public/audit/` (clinic "Patient Revenue Audit" static pages) left untouched: outside the React app, not linked. Needs your decision.
+- `public/audit/` (clinic "Patient Revenue Audit" static pages) was first left untouched, then deleted on your approval (see Approved decisions).
 - `/demo/novadent` "See it in action" section removed: it showed mockups of reactivation, review and intake products that are not part of the offer.
 
 ## Phase 3: design system
@@ -89,3 +89,14 @@ Newest entries at the bottom. Each entry: what was decided, why.
 - **Demo end-to-end:** I started a real call from the production build (Chromium with a fake microphone). It connected in about 6 s and Nova's greeting appeared in the live transcript; the call ended when the test browser closed, after about 20 s. The console shows a warning from the existing Vapi dependency: "daily-js version 0.85.0 is no longer supported". Not touched (call logic); worth upgrading `@vapi-ai/web` separately.
 - **OG image and touch icon:** `public/og.png` (1200×630) and `public/apple-touch-icon.png` (180×180), rendered from HTML in the site fonts and palette.
 - **Screenshots:** `docs/screenshots/`, 7 routes × EN/AR × 375/768/1440, full page, captured with reduced motion so the pinned section shows as a list instead of an empty pin spacer.
+
+## Approved decisions (after review)
+- The caller's language is "set up per business"; this is confirmed. No auto-detection claims.
+- "Answers calls" stays: phone numbers are connected per client during setup.
+- `public/audit/` deleted entirely.
+- `bun.lockb` deleted: the project uses npm and `package-lock.json`.
+- Removed `@tanstack/react-query`, `next-themes` and `sonner`. Their only user was the unused shadcn wrapper `src/components/ui/sonner.tsx`, which was deleted too. Did a clean reinstall; the build passes.
+- `../CLAUDE.md` rewritten for the new positioning, design system and docs. It sits outside this git repo, so it is not in any commit.
+
+## Follow-ups
+- Upgrade Vapi web SDK (daily-js 0.85.0 unsupported) on its own branch after merge, then test a real call.
