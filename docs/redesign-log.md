@@ -149,3 +149,15 @@ Newest entries at the bottom. Each entry: what was decided, why.
 - I scanned every Arabic string that refers to Nova. Four more masculine forms became feminine: `home.languages.title` (وكيلة واحدة), `services.lead` (وكيلة صوتية), `meta.onePager.description` and `novadentOnePager.subheadline` (وكيلة صوتية… متعددة اللغات… تردّ وتسجّل وتجيب).
 - The plural "وكلاء صوتيون" (Axiogen's agents in general, in the About and footer copy and the meta) is generic, not Nova, and stays.
 - Turkish TODO-REVIEW items are unchanged, as requested.
+
+## Vapi SDK upgrade (branch `vapi-upgrade`, 2026-12-10, not merged)
+- `@vapi-ai/web` went from 2.5.2 to 3.1.1, and `@daily-co/daily-js` from 0.85.0 to 0.94.0. Daily 0.95.0 exists, but SDK 3.1.1 declares `^0.94.0`, which excludes 0.95 for a 0.x version. Forcing it would run a combination Vapi has not released.
+- **Release notes read: 2.5.3 through 3.1.1.** What applied here:
+  - **3.0.0:** installing needs Node 22.14 or newer, so `package.json` now has `"engines": { "node": "22.x" }`, which Vercel uses to choose its Node version.
+  - **3.0.1:** `start()` checks the microphone first and no longer throws when access is denied. It emits `error` shaped `{ type: "microphone-preflight-<DOMException name>", error: { message } }` and resolves `null`. `useNovaCall` read only `e.message`, so a denied microphone would have shown the generic error toast. A `classifyError()` helper now reads the new shape and the old one, and a microphone failure returns the UI to idle, since no call was created.
+  - **3.1.0** removed Tavus, which the code does not use.
+  - **2.6 to 2.7** add features only.
+- **Demo prompt (`src/lib/vapi/novaConfig.ts`):** the prompt is built in code and passed to `vapi.start()`; there is no dashboard assistant ID. The clinic location was removed in EN, TR and AR: "in Istanbul" (×3) and "Şişli, Istanbul" in the address (×3). The address keeps "123 Health Street" with no city or district, because the prompt elsewhere tells Nova it knows "the address written above". Nothing else in the prompt changed. The first messages had no location. Prices are still quoted in lira (₺ / ليرة); that is a currency, not a location, and was left as instructed.
+- **Test:** three real calls from the production build (Chromium with a fake microphone), one each in EN, AR and TR. Each connected, Nova greeted in the chosen language, and End call ended it.
+  - 0 console errors. The old "daily-js 0.85.0 is no longer supported" error is gone.
+  - Remaining warnings: Daily's "MediaStreamTrack found in props or cache. audioSource", expected now that the SDK acquires the microphone and hands the track to Daily, and a headless GPU driver notice on the first run.

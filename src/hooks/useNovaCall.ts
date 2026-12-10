@@ -75,6 +75,36 @@ function extractBookingCalls(message: Record<string, unknown>): ParsedToolArgs[]
   return bookings;
 }
 
+/**
+ * Classify an SDK error. @vapi-ai/web 3.x reports start() failures as an
+ * `error` event shaped { type, stage, error: { message } } instead of
+ * throwing: a blocked or missing microphone arrives as
+ * type "microphone-preflight-<DOMException name>". Older shapes ({ message })
+ * are still read.
+ */
+function classifyError(e: unknown): NovaCallError {
+  const err = (e ?? {}) as {
+    type?: unknown;
+    message?: unknown;
+    error?: { message?: unknown; errorMsg?: unknown } | null;
+    errorMsg?: unknown;
+  };
+  const type = typeof err.type === "string" ? err.type : "";
+  const msg = [err.message, err.error?.message, err.error?.errorMsg, err.errorMsg].find(
+    (m): m is string => typeof m === "string" && m.length > 0,
+  ) ?? "";
+  const lower = `${type} ${msg}`.toLowerCase();
+  if (
+    type.startsWith("microphone-preflight") ||
+    lower.includes("microphone") ||
+    lower.includes("permission") ||
+    lower.includes("notallowed")
+  ) {
+    return { kind: "mic" };
+  }
+  return { kind: "generic", message: msg };
+}
+
 export function useNovaCall() {
   const vapiRef = useRef<Vapi | null>(null);
   const [status, setStatus] = useState<CallStatus>("idle");
@@ -95,14 +125,10 @@ export function useNovaCall() {
     instance.on("call-start", () => setStatus("active"));
     instance.on("call-end", () => setStatus("ended"));
     instance.on("error", (e: unknown) => {
-      const msg = (e as { message?: string } | null)?.message ?? "";
-      const lower = msg.toLowerCase();
-      if (lower.includes("microphone") || lower.includes("permission") || lower.includes("notallowed")) {
-        setError({ kind: "mic" });
-      } else {
-        setError({ kind: "generic", message: msg });
-      }
-      setStatus("ended");
+      const classified = classifyError(e);
+      setError(classified);
+      // No call was created when the microphone check fails: back to idle.
+      setStatus(classified.kind === "mic" ? "idle" : "ended");
     });
     instance.on("message", (message: Record<string, unknown>) => {
       if (message.type === "transcript" && message.transcriptType === "final") {
@@ -170,13 +196,9 @@ export function useNovaCall() {
       try {
         await instance.start(buildNovaAssistant(language));
       } catch (e) {
-        const msg = (e as { message?: string } | null)?.message ?? "";
-        const lower = msg.toLowerCase();
-        if (lower.includes("microphone") || lower.includes("permission") || lower.includes("notallowed")) {
-          setError({ kind: "mic" });
-        } else {
-          setError({ kind: "generic", message: msg });
-        }
+        // 3.x reports failures through the "error" event and resolves null;
+        // a throw here is unexpected but still handled.
+        setError(classifyError(e));
         setStatus("idle");
       }
     },
