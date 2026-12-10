@@ -67,7 +67,7 @@ const Navigation = () => {
         {t("nav.skipToContent")}
       </a>
       <div className="container-site flex h-nav items-center justify-between gap-6">
-        <Link to="/" aria-label={t("nav.logoLabel")} className="shrink-0 rounded-sm">
+        <Link to="/" aria-label={t("nav.logoLabel")} className="inline-flex h-11 shrink-0 items-center rounded-sm">
           <Logo />
         </Link>
 

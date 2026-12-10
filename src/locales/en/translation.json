@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "Axiogen | Nova, the AI receptionist that answers in Arabic, English and Turkish",
-      "description": "Nova answers your business calls in Arabic, English and Turkish, 24/7. Axiogen builds AI voice receptionists for growing businesses in Türkiye and the Gulf."
+      "title": "Axiogen | AI voice agents for businesses",
+      "description": "Nova answers your business calls in Arabic, English and Turkish, 24/7. It handles questions and books appointments so you never miss a customer."
     },
     "services": {
       "title": "What Nova does | Axiogen",
@@ -10,7 +10,7 @@
     },
     "about": {
       "title": "About | Axiogen",
-      "description": "Axiogen builds AI voice receptionists for businesses in Türkiye and the Gulf."
+      "description": "Axiogen builds AI voice agents for businesses. Our agent, Nova, answers calls in Arabic, English and Turkish."
     },
     "contact": {
       "title": "Contact | Axiogen",
@@ -22,7 +22,7 @@
     },
     "onePager": {
       "title": "Nova for dental clinics | Axiogen",
-      "description": "A multilingual AI voice receptionist for dental and medical clinics."
+      "description": "A multilingual AI voice agent for dental and medical clinics."
     },
     "notFound": {
       "title": "Page not found | Axiogen"
@@ -55,7 +55,7 @@
   "home": {
     "hero": {
       "title": "Never miss another call.",
-      "description": "Nova answers in Arabic, English and Turkish, 24/7. Axiogen builds AI voice receptionists that answer calls, handle questions and book appointments for growing businesses in Türkiye and the Gulf.",
+      "description": "Nova is an AI voice agent that answers your calls in Arabic, English and Turkish, handles questions and books appointments, day and night.",
       "speaking": "Nova is speaking",
       "transcript": "Live transcript",
       "srSummary": "An animation of Nova greeting a caller in Arabic, then English, then Turkish."
@@ -130,7 +130,7 @@
       }
     },
     "languages": {
-      "title": "Three languages. One receptionist.",
+      "title": "Three languages. One agent.",
       "body": "Your callers speak Arabic, English or Turkish. Nova answers them in it, so nobody has to switch.",
       "notes": {
         "ar": "Clear Modern Standard Arabic",
@@ -201,7 +201,7 @@
       "title": "Common questions.",
       "items": [
         {
-          "q": "Which languages does Nova speak?",
+          "q": "Which languages?",
           "a": "Arabic, English and Turkish. Arabic answers are in clear Modern Standard Arabic. Each call is held in one language from start to finish."
         },
         {
@@ -209,11 +209,11 @@
           "a": "It depends on how much Nova needs to know and what you want it to handle. We'll give you a realistic timeline on the first call."
         },
         {
-          "q": "What happens when Nova can't answer something?",
+          "q": "What if it can't answer?",
           "a": "Nova doesn't guess. It tells the caller it doesn't have that information and takes their name and number so your team can call back. Forwarding certain calls to a person can be discussed for your setup."
         },
         {
-          "q": "What about data and privacy?",
+          "q": "How is my data handled?",
           "a": "Before going live, we agree with you what Nova records, where it's kept and who on your team can see it. Ask us anything about it on the call."
         },
         {
@@ -234,7 +234,7 @@
   },
   "services": {
     "title": "What Nova does.",
-    "lead": "Nova is an AI receptionist for your business phone. It answers in Arabic, English and Turkish, day and night.",
+    "lead": "Nova is an AI voice agent for your business phone. It answers in Arabic, English and Turkish, day and night.",
     "capabilitiesTitle": "On every call.",
     "capabilities": [
       {
@@ -270,13 +270,13 @@
     "never": [
       "Make up prices, opening hours or anything else you haven't given it.",
       "Promise a time slot it can't see. It takes the request for your team to confirm.",
-      "Pretend to be human. Nova introduces itself as an AI receptionist."
+      "Pretend to be human. Nova tells callers it is an AI."
     ]
   },
   "about": {
     "title": "About Axiogen.",
-    "lead": "We build AI voice receptionists for businesses in Türkiye and the Gulf.",
-    "body1": "Businesses here often work in more than one language, and so do their callers. A receptionist who speaks only one of them misses people. Nova speaks Arabic, English and Turkish.",
+    "lead": "We build AI voice agents for businesses.",
+    "body1": "Many businesses work in more than one language, and so do their callers. A phone line that answers in only one of them misses people. Nova speaks Arabic, English and Turkish.",
     "body2": "We're an early-stage company. We don't have client results to show yet, so instead of claims, we built a demo you can call yourself.",
     "principlesTitle": "How we work.",
     "principles": [
@@ -313,7 +313,7 @@
     }
   },
   "footer": {
-    "description": "AI voice receptionists for businesses in Türkiye and the Gulf.",
+    "description": "AI voice agents for businesses.",
     "pages": "Pages",
     "contact": "Contact"
   },
@@ -326,7 +326,7 @@
     "novaDent": {
       "pageTitle": "Live demo: Nova for a dental clinic",
       "heroHeadline": "Live demo: Nova for a dental clinic",
-      "heroSubheadline": "Talk to Nova, the receptionist of NovaDent, a fictional dental clinic in Istanbul. Ask about services and prices, or book an appointment.",
+      "heroSubheadline": "Talk to Nova, the receptionist of NovaDent, a fictional dental clinic. Ask about services and prices, or book an appointment.",
       "clinicName": "NovaDent Clinic",
       "languageSelector": {
         "label": "Choose a language",
@@ -385,7 +385,7 @@
   },
   "novadentOnePager": {
     "headline": "Never miss another patient call.",
-    "subheadline": "A multilingual AI voice receptionist for dental and medical clinics. It answers, takes bookings and handles common questions, day and night.",
+    "subheadline": "A multilingual AI voice agent for dental and medical clinics. It answers, takes bookings and handles common questions, day and night.",
     "howItWorks": {
       "title": "How it works",
       "steps": [
@@ -427,8 +427,6 @@
         "Dental clinics",
         "Medical clinics"
       ]
-    },
-    "primaryCta": "Try the live demo",
-    "secondaryCta": "Contact us"
+    }
   }
 }

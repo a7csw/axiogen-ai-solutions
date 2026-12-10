@@ -162,12 +162,35 @@ const HeroVoice = () => {
     <figure className="relative rounded-[1.5rem] border border-border bg-surface-1 p-5 sm:p-7">
       <figcaption className="sr-only">{t("home.hero.srSummary")}</figcaption>
       <div className="flex items-center justify-between gap-4">
-        <div aria-hidden className="flex items-center gap-2.5 text-sm text-muted-foreground">
-          <span className={cn("live-dot", !speaking && !reduced && "[animation-play-state:paused] opacity-40")} />
+        {/* State, not decoration: bright and pulsing while Nova speaks, steady muted between lines. */}
+        <div
+          aria-hidden
+          className={cn(
+            "flex items-center gap-2.5 text-sm transition-colors duration-200",
+            speaking || reduced ? "text-heading" : "text-muted-foreground",
+          )}
+        >
+          <span className={cn("live-dot", !speaking && !reduced && "bg-muted-foreground [animation:none]")} />
           <span>{t("home.hero.speaking")}</span>
         </div>
-        <div className="flex items-center gap-3">
-          <ol aria-hidden className="flex items-center gap-3 text-sm">
+        {!reduced && (
+          <button
+            type="button"
+            onClick={() => setPaused((v) => !v)}
+            aria-label={paused ? t("common.playAnimation") : t("common.pauseAnimation")}
+            className="pressable -me-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-heading"
+          >
+            {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+          </button>
+        )}
+      </div>
+
+      <canvas ref={canvasRef} aria-hidden className="mt-6 block h-24 w-full sm:h-28" />
+
+      <div aria-hidden className="mt-6 border-t border-border pt-5">
+        <div className="mb-2 flex items-center justify-between gap-4 text-sm">
+          <p className="text-muted-foreground">{t("home.hero.transcript")}</p>
+          <ol className="flex items-center gap-3">
             {GREETINGS.map((g, i) => (
               <li
                 key={g.lang}
@@ -181,23 +204,7 @@ const HeroVoice = () => {
               </li>
             ))}
           </ol>
-          {!reduced && (
-            <button
-              type="button"
-              onClick={() => setPaused((v) => !v)}
-              aria-label={paused ? t("common.playAnimation") : t("common.pauseAnimation")}
-              className="pressable -me-2 inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-heading"
-            >
-              {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
-            </button>
-          )}
         </div>
-      </div>
-
-      <canvas ref={canvasRef} aria-hidden className="mt-6 block h-24 w-full sm:h-28" />
-
-      <div aria-hidden className="mt-6 border-t border-border pt-5">
-        <p className="mb-2 text-sm text-muted-foreground">{t("home.hero.transcript")}</p>
         {reduced ? (
           <ul className="space-y-3">
             {GREETINGS.map((g) => (
@@ -210,7 +217,7 @@ const HeroVoice = () => {
           <p
             lang={current.lang}
             dir={current.dir}
-            className="min-h-[5.25rem] text-lg leading-snug text-heading sm:min-h-[3.5rem] sm:text-xl"
+            className="min-h-[5.25rem] text-lg leading-snug text-heading sm:min-h-[3.5rem] sm:text-xl xl:min-h-[5.25rem]"
           >
             {current.text.slice(0, chars)}
             {animate && <span className="caret" />}

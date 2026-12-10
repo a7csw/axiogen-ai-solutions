@@ -27,7 +27,7 @@ const Contact = () => {
   return (
     <>
       <PageHeader title={t("contact.title")} lead={t("contact.lead")} />
-      <section className="section pt-0">
+      <section className="section section-seam-top">
         <div className="container-site">
           <ul className="border-t border-border">
             {rows.map(({ icon: Icon, title, value, href, external, ltr }) => (

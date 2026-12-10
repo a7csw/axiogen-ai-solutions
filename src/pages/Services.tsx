@@ -28,7 +28,7 @@ const Services = () => {
         </div>
       </PageHeader>
 
-      <section aria-labelledby="capabilities-title" className="section pt-0">
+      <section aria-labelledby="capabilities-title" className="section section-seam-top">
         <div className="container-site">
           <RevealHeading id="capabilities-title" className="text-step-2">
             {t("services.capabilitiesTitle")}

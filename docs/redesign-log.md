@@ -100,3 +100,46 @@ Newest entries at the bottom. Each entry: what was decided, why.
 
 ## Follow-ups
 - Upgrade Vapi web SDK (daily-js 0.85.0 unsupported) on its own branch after merge, then test a real call.
+
+## Final refinements (2026-12-10)
+
+### Positioning
+- **All regional targeting removed.** The site now says "Axiogen builds AI voice agents for businesses". A search of `src/`, `public/` and `index.html` (Türkiye, Turkey, Gulf, GCC, MENA, Istanbul, Dubai, region; تركيا، الخليج، إسطنبول; Türkiye, Körfez, İstanbul) found 21 hits in the three locale files and 3 in the `index.html` meta tags. All were fixed:
+  - Home meta, About meta, the hero, About lead and body ("Businesses here..." became "Many businesses..."), and the footer.
+  - The demo sub-line no longer places the fictional clinic in Istanbul.
+  - The "How Nova works" illustration's masked number dropped its `+90` country code.
+- `src/lib/vapi/novaConfig.ts` still mentions Istanbul twice in Nova's demo prompt (the clinic's address). It was not touched: call logic, per the project's rules. Flagged for the Vapi follow-up branch.
+- **"AI voice agent(s)"** replaces "AI voice receptionist(s)" across meta, hero, Services, About, footer and the one-pager. "Receptionist" stays only where Nova plays one inside the dental-clinic demo. "Introduces itself as an AI receptionist" became "tells callers it is an AI", which matches what the demo does.
+- The hero sub-line is now one sentence (EN and AR verbatim from the brief, TR translated and marked TODO-REVIEW). Meta title and description, plus the OG and Twitter tags, match the brief.
+- **Arabic grammar note (TODO-REVIEW):** the approved AR sub-line uses masculine agreement ("نوفا وكيل صوتي ... يردّ"), following وكيل. Elsewhere Nova is the direct subject and takes feminine forms ("نوفا تتحدث"). Both are grammatical; a native reviewer should confirm the mix reads naturally.
+
+### Design polish: critique, then fixes
+1. **Rhythm.**
+   - Measured content-to-content gaps on every page. Background changes sat 336px apart (2× `--section-y` at 1440), but same-background seams ran 248 to 337px: hero to Problem, How we work to FAQ (a hairline with 168px on each side), and the footer.
+   - Page heads met their first section at 96px (64px mobile), 65px on the demo.
+   - **Rule now:** every section pads by `--section-y`. Same-background neighbours meet at exactly one `--section-y` (`.section-seam-top` / `.section-seam-bottom`, half each); a background change sits two apart. Page heads and the footer use the same half step.
+   - **Exception:** the demo page keeps its tighter head seam so "Call Nova" stays above the fold on a 375×812 phone. It is a tool screen.
+2. **Desktop hero.** From 1280px the voice card sits in a 26rem column beside the headline and sub-line, vertically centred, so the right side no longer sits empty above the card. The headline size is unchanged.
+   - Measured at 1280, 1366, 1440 and 1920: the headline stays on 2 lines, the sub-line on 2 lines (`text-wrap: pretty` on leads), and the CTAs sit 549 to 593px down.
+   - From 1024 to 1279 the stacked layout stays, since the headline is too wide to share the row.
+3. **Mobile hero (375).**
+   - The order is headline, sub-line, CTAs, voice card (DOM order).
+   - The card header was cramped ("Nova is speaking" wrapped beside the language labels and the pause button). The language labels moved to the transcript row, leaving status and pause on the header row.
+   - The pause button grew from 36px to 44px, and the logo link from 28px to 44px. Footer links are now 44px rows (the underline sits on an inner span so it stays under the text).
+   - A sweep of every link and button on all 7 routes at 375 (EN and AR) found nothing under 44px. Inline links inside text are not part of this sweep.
+4. **"Nova is speaking" indicator.**
+   - The dot pulsed down to 25% opacity, about 2:1 against the card, below the 3:1 WCAG 1.4.11 asks of an indicator. The pulse floor is now 55% (about 6:1) and the dot grew from 8 to 10px.
+   - Between lines it is a steady muted dot (#A3A3A3, 7.6:1) and the label dims; while Nova speaks, the dot and the label turn heading-white.
+   - Monochrome throughout.
+5. **CTAs.** Every page now uses the same labels for the same jobs: "Talk to Nova" (to the demo, primary), "Book a call" (Cal.com) and "Message us on WhatsApp". The one-pager's "Try the live demo" and "Contact us" were brought in line, and the unused locale keys were removed.
+6. **Floating button on the hero.** The site renders no floating element: the only `position: fixed` node is the header. The button seen on the preview is Vercel's toolbar, which Vercel injects into preview deployments only. The small ⏸ inside the voice card is the pause control WCAG 2.2.2 requires for the looping animation, so it stays.
+7. **Hallmark sweep** (`sloplint --render`, every route): 0 FAIL on every route.
+   - 49a (Floor) was fixed, not waived. Three FAQ questions wrapped at 320px; they were shortened after measuring candidates in the real font: "Which languages?", "What if it can't answer?", "How is my data handled?". AR and TR got matching cuts where they wrapped (TODO-REVIEW).
+   - The `/novadent` hero card moved closer to its text (44c).
+   - The waivers in the CSS stamp are now in the format sloplint accepts (one gate each, with guard and reason): 39b, 79, 59, 44c, 78, 44a, 77. Dismissed: 54 and 29.
+
+### Checks
+- Build, typecheck and lint: 0 errors.
+- axe (WCAG 2.1 AA): 0 violations across 7 routes × EN/AR × 375/1440, with motion on and reduced.
+- **Lighthouse mobile, Home, five runs:** Performance 96, 96, 96, 96 and one 85 outlier (only the main-thread render delay grew, consistent with local CPU load). Accessibility, Best Practices and SEO were 100 in every run.
+- Screenshots regenerated: `docs/screenshots/` (all routes, EN and AR, 375/768/1440).

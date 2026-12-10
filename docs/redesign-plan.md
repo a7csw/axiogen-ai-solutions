@@ -1,5 +1,7 @@
 # Axiogen redesign plan (branch `redesign-mono`)
 
+> **Positioning update, 2026-12-10:** Axiogen builds AI voice agents for businesses; Nova speaks Arabic, English and Turkish. All regional targeting (Türkiye, the Gulf and the like) was removed from the site. Where this plan says "receptionists for businesses in Türkiye and the Gulf", read "AI voice agents for businesses". See `redesign-log.md`, "Final refinements".
+
 Positioning: Axiogen builds multilingual AI voice receptionists for businesses in Türkiye and the Gulf. The product is **Nova**: it answers calls in Arabic, English and Turkish, 24/7, handles questions and takes bookings. Industry-neutral; industries appear only as examples. No paying clients yet, so nothing on the site may read as a result, a client, a testimonial or a metric.
 
 ---

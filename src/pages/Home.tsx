@@ -19,34 +19,35 @@ const Home = () => {
       {/* 1. Hero */}
       <section
         aria-labelledby="hero-title"
-        className="pb-[clamp(3rem,6vw,5rem)] pt-[calc(var(--nav-h)+clamp(2.5rem,7vh,5.5rem))]"
+        className="section-seam-bottom pt-[calc(var(--nav-h)+clamp(2.5rem,7vh,5.5rem))]"
       >
-        <div className="container-site">
-          <h1 id="hero-title" className="text-hero max-w-[14ch]">
+        {/* Mobile: headline, sub-line, actions, voice card (DOM order).
+            lg: headline across, then text and card side by side.
+            xl: the card moves up beside the headline so the right side carries weight. */}
+        <div className="container-site grid gap-x-8 gap-y-10 lg:grid-cols-12 xl:grid-cols-[minmax(0,1fr)_26rem] xl:gap-x-12">
+          <h1 id="hero-title" className="text-hero max-w-[14ch] lg:col-span-12 xl:col-span-1 xl:row-start-1 xl:self-end">
             {t("home.hero.title")}
           </h1>
-          <div className="mt-10 grid items-start gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-5">
-              <p className="text-lead max-w-[42ch] text-muted-foreground">{t("home.hero.description")}</p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-                <Magnetic className="w-full sm:w-auto">
-                  <Button asChild size="lg" className="w-full sm:w-auto">
-                    <Link to={DEMO_PATH}>
-                      <Mic aria-hidden />
-                      {t("common.talkToNova")}
-                    </Link>
-                  </Button>
-                </Magnetic>
-                <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-                  <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
-                    {t("common.bookACall")}
-                  </a>
+          <div className="lg:col-span-6 xl:col-span-1 xl:col-start-1 xl:row-start-2">
+            <p className="text-lead max-w-[66ch] text-muted-foreground">{t("home.hero.description")}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Magnetic className="w-full sm:w-auto">
+                <Button asChild size="lg" className="w-full sm:w-auto">
+                  <Link to={DEMO_PATH}>
+                    <Mic aria-hidden />
+                    {t("common.talkToNova")}
+                  </Link>
                 </Button>
-              </div>
+              </Magnetic>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+                <a href={CAL_URL} target="_blank" rel="noopener noreferrer">
+                  {t("common.bookACall")}
+                </a>
+              </Button>
             </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <HeroVoice />
-            </div>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2 xl:col-span-1 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:self-center">
+            <HeroVoice />
           </div>
         </div>
       </section>

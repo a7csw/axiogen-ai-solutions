@@ -33,7 +33,7 @@ export const Problem = () => {
   );
 
   return (
-    <section aria-labelledby="problem-title" className="section">
+    <section aria-labelledby="problem-title" className="section section-seam-top">
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
           <RevealHeading id="problem-title" className="text-step-2 max-w-[14ch]">
@@ -218,7 +218,7 @@ export const HowWeWork = () => {
   const { t } = useTranslation();
   const steps = t("home.work.steps", { returnObjects: true }) as { title: string; body: string }[];
   return (
-    <section aria-labelledby="work-title" className="section">
+    <section aria-labelledby="work-title" className="section section-seam-bottom">
       <div className="container-site">
         <RevealHeading id="work-title" className="text-step-2 max-w-[16ch]">
           {t("home.work.title")}
@@ -242,7 +242,7 @@ export const FAQ = () => {
   const { t } = useTranslation();
   const items = t("home.faq.items", { returnObjects: true }) as { q: string; a: string }[];
   return (
-    <section aria-labelledby="faq-title" className="section border-t border-border">
+    <section aria-labelledby="faq-title" className="section section-seam-top border-t border-border">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <RevealHeading id="faq-title" className="text-step-2">

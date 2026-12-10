@@ -7,12 +7,20 @@
     "home.languages.notes.tr",
     "cta.title",
     "services.capabilities[0].body",
-    "about.body2"
+    "about.body2",
+    "home.hero.description",
+    "meta.home.title",
+    "meta.home.description",
+    "services.lead",
+    "services.never[2]",
+    "about.body1",
+    "home.faq.items[0].q",
+    "home.faq.items[2].q"
   ],
   "meta": {
     "home": {
-      "title": "Axiogen | Arapça, İngilizce ve Türkçe yanıt veren yapay zekâ resepsiyonisti Nova",
-      "description": "Nova, işletmenizin aramalarını Arapça, İngilizce ve Türkçe olarak 7/24 yanıtlar. Axiogen, Türkiye ve Körfez'de büyüyen işletmeler için yapay zekâ sesli resepsiyonistler geliştirir."
+      "title": "Axiogen | İşletmeler için yapay zekâ sesli asistanlar",
+      "description": "Nova, işletmenizin aramalarını Arapça, İngilizce ve Türkçe olarak 7/24 yanıtlar. Soruları cevaplar ve randevu alır; böylece hiçbir müşteriyi kaçırmazsınız."
     },
     "services": {
       "title": "Nova ne yapar | Axiogen",
@@ -20,7 +28,7 @@
     },
     "about": {
       "title": "Hakkımızda | Axiogen",
-      "description": "Axiogen, Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler geliştirir."
+      "description": "Axiogen, işletmeler için yapay zekâ sesli asistanlar geliştirir. Asistanımız Nova, aramaları Arapça, İngilizce ve Türkçe yanıtlar."
     },
     "contact": {
       "title": "İletişim | Axiogen",
@@ -32,7 +40,7 @@
     },
     "onePager": {
       "title": "Diş klinikleri için Nova | Axiogen",
-      "description": "Diş ve sağlık klinikleri için çok dilli yapay zekâ sesli resepsiyonist."
+      "description": "Diş ve sağlık klinikleri için çok dilli yapay zekâ sesli asistan."
     },
     "notFound": {
       "title": "Sayfa bulunamadı | Axiogen"
@@ -65,7 +73,7 @@
   "home": {
     "hero": {
       "title": "Bir daha hiçbir aramayı kaçırmayın.",
-      "description": "Nova, Arapça, İngilizce ve Türkçe yanıt verir, 7/24. Axiogen, Türkiye ve Körfez'de büyüyen işletmeler için aramaları yanıtlayan, soruları cevaplayan ve randevu alan yapay zekâ sesli resepsiyonistler geliştirir.",
+      "description": "Nova; aramalarınızı Arapça, İngilizce ve Türkçe yanıtlayan, soruları cevaplayan ve gece gündüz randevu alan bir yapay zekâ sesli asistandır.",
       "speaking": "Nova konuşuyor",
       "transcript": "Canlı döküm",
       "srSummary": "Nova'nın arayanı önce Arapça, sonra İngilizce, sonra Türkçe karşıladığı bir animasyon."
@@ -140,7 +148,7 @@
       }
     },
     "languages": {
-      "title": "Üç dil. Tek resepsiyonist.",
+      "title": "Üç dil. Tek asistan.",
       "body": "Sizi arayanlar Arapça, İngilizce ya da Türkçe konuşur. Nova da onlara aynı dilde yanıt verir; kimsenin dil değiştirmesi gerekmez.",
       "notes": {
         "ar": "Anlaşılır Modern Standart Arapça",
@@ -211,7 +219,7 @@
       "title": "Sık sorulan sorular.",
       "items": [
         {
-          "q": "Nova hangi dilleri konuşuyor?",
+          "q": "Hangi dilleri konuşuyor?",
           "a": "Arapça, İngilizce ve Türkçe. Arapça yanıtları anlaşılır Modern Standart Arapça ile verir. Her arama baştan sona tek bir dilde yürür."
         },
         {
@@ -219,7 +227,7 @@
           "a": "Nova'nın ne kadar bilgiye ihtiyaç duyduğuna ve neleri üstlenmesini istediğinize bağlı. İlk görüşmede size gerçekçi bir takvim veririz."
         },
         {
-          "q": "Nova bir soruyu yanıtlayamazsa ne olur?",
+          "q": "Yanıt veremezse ne olur?",
           "a": "Nova tahmin yürütmez. Arayana bu bilginin kendisinde olmadığını söyler ve ekibinizin geri dönebilmesi için adını ve numarasını alır. Bazı aramaların bir kişiye aktarılması da kurulumunuza göre konuşulabilir."
         },
         {
@@ -244,7 +252,7 @@
   },
   "services": {
     "title": "Nova ne yapar.",
-    "lead": "Nova, işletmenizin telefonu için bir yapay zekâ resepsiyonisttir. Gece gündüz Arapça, İngilizce ve Türkçe yanıt verir.",
+    "lead": "Nova, işletmenizin telefonu için bir yapay zekâ sesli asistandır. Gece gündüz Arapça, İngilizce ve Türkçe yanıt verir.",
     "capabilitiesTitle": "Her aramada.",
     "capabilities": [
       {
@@ -280,13 +288,13 @@
     "never": [
       "Fiyat, çalışma saati ya da size ait olmayan herhangi bir bilgi uydurmak.",
       "Göremediği bir saati kesinleştirmek. Talebi ekibinizin onayı için not alır.",
-      "İnsanmış gibi davranmak. Nova kendini yapay zekâ resepsiyonisti olarak tanıtır."
+      "İnsanmış gibi davranmak. Nova, arayanlara yapay zekâ olduğunu söyler."
     ]
   },
   "about": {
     "title": "Axiogen hakkında.",
-    "lead": "Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler geliştiriyoruz.",
-    "body1": "Buradaki işletmeler çoğu zaman birden fazla dilde çalışır, onları arayanlar da öyle. Tek dil konuşan bir resepsiyonist bazı insanları kaçırır. Nova Arapça, İngilizce ve Türkçe konuşur.",
+    "lead": "İşletmeler için yapay zekâ sesli asistanlar geliştiriyoruz.",
+    "body1": "Pek çok işletme birden fazla dilde çalışır, onları arayanlar da öyle. Yalnızca tek dilde yanıt veren bir telefon hattı bazı insanları kaçırır. Nova Arapça, İngilizce ve Türkçe konuşur.",
     "body2": "Yolun başında bir şirketiz. Henüz gösterebileceğimiz müşteri sonuçları yok; bu yüzden iddialar yerine kendiniz arayabileceğiniz bir demo hazırladık.",
     "principlesTitle": "Nasıl çalışıyoruz.",
     "principles": [
@@ -323,7 +331,7 @@
     }
   },
   "footer": {
-    "description": "Türkiye ve Körfez'deki işletmeler için yapay zekâ sesli resepsiyonistler.",
+    "description": "İşletmeler için yapay zekâ sesli asistanlar.",
     "pages": "Sayfalar",
     "contact": "İletişim"
   },
@@ -336,7 +344,7 @@
     "novaDent": {
       "pageTitle": "Canlı demo: Bir diş kliniği için Nova",
       "heroHeadline": "Canlı demo: Bir diş kliniği için Nova",
-      "heroSubheadline": "İstanbul'daki kurgusal diş kliniği NovaDent'in resepsiyonisti Nova ile konuşun. Hizmetleri ve fiyatları sorun ya da randevu alın.",
+      "heroSubheadline": "Kurgusal diş kliniği NovaDent'in resepsiyonisti Nova ile konuşun. Hizmetleri ve fiyatları sorun ya da randevu alın.",
       "clinicName": "NovaDent Kliniği",
       "languageSelector": {
         "label": "Bir dil seçin",
@@ -395,7 +403,7 @@
   },
   "novadentOnePager": {
     "headline": "Hiçbir hasta aramasını kaçırmayın.",
-    "subheadline": "Diş ve sağlık klinikleri için çok dilli yapay zekâ sesli resepsiyonist. Gece gündüz aramaları açar, randevu taleplerini alır ve sık sorulan soruları yanıtlar.",
+    "subheadline": "Diş ve sağlık klinikleri için çok dilli yapay zekâ sesli asistan. Gece gündüz aramaları açar, randevu taleplerini alır ve sık sorulan soruları yanıtlar.",
     "howItWorks": {
       "title": "Nasıl çalışır",
       "steps": [
@@ -437,8 +445,6 @@
         "Diş klinikleri",
         "Sağlık klinikleri"
       ]
-    },
-    "primaryCta": "Canlı demoyu deneyin",
-    "secondaryCta": "Bize ulaşın"
+    }
   }
 }

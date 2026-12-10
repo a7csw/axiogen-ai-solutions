@@ -8,7 +8,7 @@ import { loadMotion } from "@/motion/runtime";
 
 type Step = { title: string; body: string };
 
-const MASKED_NUMBER = "+90 5•• ••• •• 41";
+const MASKED_NUMBER = "+•• ••• ••• •• 41";
 
 /** One panel per step: what the call looks like at that moment. */
 const Scene = ({ index }: { index: number }) => {

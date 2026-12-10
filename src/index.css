@@ -1,5 +1,13 @@
-/* Hallmark · redesign: full · genre: atmospheric · theme: custom (brief-pinned monochrome) · job: book a call, the action in the hero and the close · hero: Settled, headline full width over the lede and the voice panel · signature: the live voice waveform typing Nova's greeting in Arabic, English and Turkish · nav: edge-aligned wordmark, four links, language switch and one action · footer: wordmark over links and contact · surface: #0A0A0A base, #111111 and #171717 raises, #FAFAFA inverted blocks, as the brief pins */
+/* Hallmark · redesign: full · genre: atmospheric · theme: custom (brief-pinned monochrome) · job: book a call, the action in the hero and the close · hero: Settled, headline and one sentence beside the voice panel from 1280px (stacked below) · signature: the live voice waveform typing Nova's greeting in Arabic, English and Turkish · nav: edge-aligned wordmark, four links, language switch and one action · footer: wordmark over links and contact · surface: #0A0A0A base, #111111 and #171717 raises, #FAFAFA inverted blocks, as the brief pins */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, the argument is plain (a missed call is a missed customer); kept plain because the brief forbids stats and urgency */
+/* Hallmark · waive 39b · accordion rows 76px and demo language tiles 70px · FAQ rows are full questions and the demo tiles are two-line language toggles, not marketing buttons */
+/* Hallmark · waive 79 · page-head seam is one --section-y · the Axiogen rhythm rule: same-background neighbours meet at one --section-y, so inner page heads sit 168px above their first section */
+/* Hallmark · waive 59 · demo head seam 40px · the NovaDent demo is a tool screen; a tighter head keeps the Call Nova button above the fold on a 375x812 phone */
+/* Hallmark · waive 44c · Home hero grid fills the first screen · the linter measures the Home h1 alone; the voice card and actions complete the hero beside and below it */
+/* Hallmark · waive 78 · demo panel titles are app-scale h2s · Live transcript and Captured bookings label working panels in the NovaDent demo tool, not page sections */
+/* Hallmark · waive 44a · demo head sits low on purpose · the NovaDent demo head is compact so the language picker and call panel lead the first screen */
+/* Hallmark · waive 77 · About statement is 32 words at step-3 across nine columns · three sentences about callers and languages read as prose at 32px; at the 69px step they would become a six-line poster */
+/* Hallmark · dismissed: 54 (RevealHeading renders <h2>), 29 (header blur only after scroll, over a solid 85% base) */
 
 @tailwind base;
 @tailwind components;
@@ -9,8 +17,8 @@
    Self-hosted Fontshare faces (ITF Free Font License). Turkish glyphs
    (ş ğ ı İ ç ö ü) verified in the files. Fallback faces are metric-matched
    to the real fonts (computed with fontTools against Arial) so the swap
-   does not shift layout. Arabic (IBM Plex Sans Arabic, OFL, from
-   @fontsource) is self-hosted with an Arabic-only unicode-range, so it
+   does not shift layout. Arabic (IBM Plex Sans Arabic, OFL) is
+   self-hosted with an Arabic-only unicode-range, so it
    only downloads when Arabic text is on the page. It sits before the
    Arial-based fallbacks in every stack: macOS Arial has Arabic glyphs and
    would otherwise win. */
@@ -282,6 +290,17 @@
     padding-block: var(--section-y);
   }
 
+  /* Rhythm rule: a background change sits two --section-y apart (each side
+     pads in full). Two neighbours on the same background meet at exactly one
+     --section-y: each side gives half. Page heads use the same half step. */
+  .section-seam-top {
+    padding-top: calc(var(--section-y) / 2);
+  }
+
+  .section-seam-bottom {
+    padding-bottom: calc(var(--section-y) / 2);
+  }
+
   .text-hero {
     font-family: var(--font-display);
     font-size: var(--step-hero);
@@ -321,6 +340,7 @@
   .text-lead {
     font-size: var(--step-lead);
     line-height: 1.5;
+    text-wrap: pretty;
   }
 
   /* Underline that draws from the reading-start edge. */
@@ -344,7 +364,9 @@
   }
   .link-underline:hover::after,
   .link-underline:focus-visible::after,
-  .link-underline[aria-current="page"]::after {
+  .link-underline[aria-current="page"]::after,
+  :is(a, button):hover > .link-underline::after,
+  :is(a, button):focus-visible > .link-underline::after {
     transform: scaleX(1);
   }
 
@@ -376,8 +398,8 @@
 
   /* "Nova is speaking": the heading white, pulsing in opacity. No colour. */
   .live-dot {
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.625rem;
+    height: 0.625rem;
     border-radius: 9999px;
     background: hsl(var(--heading));
     animation: live-pulse 1.4s ease-in-out infinite;
@@ -427,7 +449,8 @@
     opacity: 1;
   }
   50% {
-    opacity: 0.25;
+    /* Never below ~5:1 on the card surface (WCAG 1.4.11 asks 3:1). */
+    opacity: 0.55;
   }
 }
 

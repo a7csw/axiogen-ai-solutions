@@ -13,7 +13,7 @@ const About = () => {
     <>
       <PageHeader title={t("about.title")} lead={t("about.lead")} />
 
-      <section className="section pt-0">
+      <section className="section section-seam-top">
         <div className="container-site grid gap-10 lg:grid-cols-12 lg:gap-8">
           <p className="font-display text-step-3 text-heading lg:col-span-9">{t("about.body1")}</p>
           <p className="text-lead max-w-[46ch] text-muted-foreground lg:col-span-5 lg:col-start-8">{t("about.body2")}</p>
