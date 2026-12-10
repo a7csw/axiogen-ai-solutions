@@ -143,3 +143,9 @@ Newest entries at the bottom. Each entry: what was decided, why.
 - axe (WCAG 2.1 AA): 0 violations across 7 routes × EN/AR × 375/1440, with motion on and reduced.
 - **Lighthouse mobile, Home, five runs:** Performance 96, 96, 96, 96 and one 85 outlier (only the main-thread render delay grew, consistent with local CPU load). Accessibility, Best Practices and SEO were 100 in every run.
 - Screenshots regenerated: `docs/screenshots/` (all routes, EN and AR, 375/768/1440).
+
+## Arabic gender consistency (2026-12-10, approved)
+- The Arabic hero sub-line was replaced with the approved feminine wording: "نوفا وكيلة صوتية بالذكاء الاصطناعي تردّ على مكالماتك…". It is no longer TODO-REVIEW.
+- I scanned every Arabic string that refers to Nova. Four more masculine forms became feminine: `home.languages.title` (وكيلة واحدة), `services.lead` (وكيلة صوتية), `meta.onePager.description` and `novadentOnePager.subheadline` (وكيلة صوتية… متعددة اللغات… تردّ وتسجّل وتجيب).
+- The plural "وكلاء صوتيون" (Axiogen's agents in general, in the About and footer copy and the meta) is generic, not Nova, and stays.
+- Turkish TODO-REVIEW items are unchanged, as requested.
