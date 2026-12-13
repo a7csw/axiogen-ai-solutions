@@ -13,7 +13,34 @@
     "services.lead",
     "novadentOnePager.subheadline",
     "about.body1",
-    "home.faq.items[2].q"
+    "home.faq.items[2].q",
+    "meta.novaestate.title",
+    "meta.novaestate.description",
+    "demo.novaEstate.heroHeadline",
+    "demo.novaEstate.heroSubheadline",
+    "demo.novaEstate.fictionalNote",
+    "demo.novaEstate.privacyNote",
+    "demo.novaEstate.personNote",
+    "demo.novaEstate.languageSelector.label",
+    "demo.novaEstate.languageSelector.auto",
+    "demo.novaEstate.languageSelector.autoHint",
+    "demo.novaEstate.listings.title",
+    "demo.novaEstate.listings.ref",
+    "demo.novaEstate.listings.home",
+    "demo.novaEstate.listings.area",
+    "demo.novaEstate.listings.price",
+    "demo.novaEstate.listings.status",
+    "demo.novaEstate.listings.available",
+    "demo.novaEstate.listings.reserved",
+    "demo.novaEstate.listings.sold",
+    "demo.novaEstate.requests.title",
+    "demo.novaEstate.requests.empty",
+    "demo.novaEstate.requests.viewing",
+    "demo.novaEstate.requests.video_call",
+    "demo.novaEstate.requests.callback",
+    "demo.novaEstate.requests.urgent",
+    "demo.novaEstate.requests.pending",
+    "demo.novaEstate.requests.timeZone"
   ],
   "meta": {
     "home": {
@@ -42,6 +69,10 @@
     },
     "notFound": {
       "title": "الصفحة غير موجودة | Axiogen"
+    },
+    "novaestate": {
+      "title": "عرض مباشر: نوفا لمكتب عقارات | Axiogen",
+      "description": "تحدّث مع نوفا من متصفحك بالعربية أو الإنجليزية أو التركية. العرض مُعدّ لوكالة عقارات افتراضية في إسطنبول."
     }
   },
   "nav": {
@@ -396,6 +427,39 @@
       "microcopy": {
         "micHint": "اضغط اتصل بنوفا واسمح باستخدام الميكروفون للتحدث.",
         "callActive": "المكالمة جارية"
+      }
+    },
+    "novaEstate": {
+      "heroHeadline": "عرض مباشر: نوفا لمكتب عقارات",
+      "heroSubheadline": "تحدّث مع نوفا على خط لانترنستون العقارية، وكالة افتراضية في إسطنبول. اسأل عن العقارات أدناه، أو احجز معاينة أو مكالمة فيديو.",
+      "fictionalNote": "لانترنستون العقارية وعقاراتها وأسعارها مؤلّفة لهذا العرض.",
+      "privacyNote": "المكالمة تُفرَّغ نصياً ولا تُسجَّل صوتياً. استخدم اسماً ورقم هاتف من اختيارك، لا بياناتك الحقيقية.",
+      "personNote": "إذا طلبت التحدث مع موظف هنا، تسجّل نوفا طلب اتصال.",
+      "languageSelector": {
+        "label": "لغة الترحيب",
+        "auto": "الثلاث",
+        "autoHint": "العربية والإنجليزية والتركية"
+      },
+      "listings": {
+        "title": "العقارات التي تعرفها نوفا",
+        "ref": "الرقم",
+        "home": "العقار",
+        "area": "المنطقة",
+        "price": "السعر",
+        "status": "الحالة",
+        "available": "متاحة",
+        "reserved": "محجوزة",
+        "sold": "مباعة"
+      },
+      "requests": {
+        "title": "الطلبات التي سجّلتها نوفا",
+        "empty": "احجز معاينة أو مكالمة فيديو وستظهر هنا.",
+        "viewing": "معاينة",
+        "video_call": "مكالمة فيديو",
+        "callback": "طلب اتصال",
+        "urgent": "عاجل",
+        "pending": "يؤكدها المكتب",
+        "timeZone": "بتوقيت إسطنبول"
       }
     }
   },

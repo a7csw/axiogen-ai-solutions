@@ -15,7 +15,34 @@
     "services.never[2]",
     "about.body1",
     "home.faq.items[0].q",
-    "home.faq.items[2].q"
+    "home.faq.items[2].q",
+    "meta.novaestate.title",
+    "meta.novaestate.description",
+    "demo.novaEstate.heroHeadline",
+    "demo.novaEstate.heroSubheadline",
+    "demo.novaEstate.fictionalNote",
+    "demo.novaEstate.privacyNote",
+    "demo.novaEstate.personNote",
+    "demo.novaEstate.languageSelector.label",
+    "demo.novaEstate.languageSelector.auto",
+    "demo.novaEstate.languageSelector.autoHint",
+    "demo.novaEstate.listings.title",
+    "demo.novaEstate.listings.ref",
+    "demo.novaEstate.listings.home",
+    "demo.novaEstate.listings.area",
+    "demo.novaEstate.listings.price",
+    "demo.novaEstate.listings.status",
+    "demo.novaEstate.listings.available",
+    "demo.novaEstate.listings.reserved",
+    "demo.novaEstate.listings.sold",
+    "demo.novaEstate.requests.title",
+    "demo.novaEstate.requests.empty",
+    "demo.novaEstate.requests.viewing",
+    "demo.novaEstate.requests.video_call",
+    "demo.novaEstate.requests.callback",
+    "demo.novaEstate.requests.urgent",
+    "demo.novaEstate.requests.pending",
+    "demo.novaEstate.requests.timeZone"
   ],
   "meta": {
     "home": {
@@ -44,6 +71,10 @@
     },
     "notFound": {
       "title": "Sayfa bulunamadı | Axiogen"
+    },
+    "novaestate": {
+      "title": "Canlı demo: Bir emlak ofisi için Nova | Axiogen",
+      "description": "Nova ile tarayıcınızdan Arapça, İngilizce veya Türkçe konuşun. Demo, İstanbul'daki kurgusal bir emlak ofisi için hazırlanmıştır."
     }
   },
   "nav": {
@@ -398,6 +429,39 @@
       "microcopy": {
         "micHint": "Konuşmak için Nova'yı ara'ya basın ve mikrofon izni verin.",
         "callActive": "Görüşme sürüyor"
+      }
+    },
+    "novaEstate": {
+      "heroHeadline": "Canlı demo: Bir emlak ofisi için Nova",
+      "heroSubheadline": "İstanbul'daki kurgusal bir emlak ofisi olan Lanternstone Gayrimenkul'ün hattında Nova ile konuşun. Aşağıdaki ilanları sorun ya da yerinde gösterim veya görüntülü görüşme ayarlayın.",
+      "fictionalNote": "Lanternstone Gayrimenkul, ilanları ve fiyatları bu demo için uydurulmuştur.",
+      "privacyNote": "Görüşme yazıya dökülür, ses kaydı alınmaz. Kendi bilgileriniz yerine uydurma bir ad ve telefon numarası kullanın.",
+      "personNote": "Burada bir yetkiliyle görüşmek isterseniz Nova geri arama talebi alır.",
+      "languageSelector": {
+        "label": "Karşılama dili",
+        "auto": "Üçü de",
+        "autoHint": "İngilizce, Arapça ve Türkçe"
+      },
+      "listings": {
+        "title": "Nova'nın bildiği ilanlar",
+        "ref": "Kod",
+        "home": "Konut",
+        "area": "Bölge",
+        "price": "Fiyat",
+        "status": "Durum",
+        "available": "Müsait",
+        "reserved": "Opsiyonlu",
+        "sold": "Satıldı"
+      },
+      "requests": {
+        "title": "Nova'nın aldığı talepler",
+        "empty": "Yerinde gösterim ya da görüntülü görüşme ayarlayın, burada görünsün.",
+        "viewing": "Yerinde gösterim",
+        "video_call": "Görüntülü görüşme",
+        "callback": "Geri arama talebi",
+        "urgent": "Acil",
+        "pending": "Ofis onaylar",
+        "timeZone": "İstanbul saati"
       }
     }
   },

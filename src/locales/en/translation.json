@@ -26,6 +26,10 @@
     },
     "notFound": {
       "title": "Page not found | Axiogen"
+    },
+    "novaestate": {
+      "title": "Live demo: Nova for a real estate office | Axiogen",
+      "description": "Talk to Nova in your browser in Arabic, English or Turkish. The demo is set up for a fictional real estate agency in Istanbul."
     }
   },
   "nav": {
@@ -380,6 +384,39 @@
       "microcopy": {
         "micHint": "Press Call Nova and allow microphone access to talk.",
         "callActive": "Call active"
+      }
+    },
+    "novaEstate": {
+      "heroHeadline": "Live demo: Nova for a real estate office",
+      "heroSubheadline": "Talk to Nova on the phone line of Lanternstone Properties, a fictional agency in Istanbul. Ask about the listings below, or book a viewing or a video call.",
+      "fictionalNote": "Lanternstone Properties, its listings and its prices are invented for this demo.",
+      "privacyNote": "The call is transcribed, not recorded. Use a made-up name and phone number, not your own.",
+      "personNote": "If you ask for a person here, Nova takes a callback request.",
+      "languageSelector": {
+        "label": "Greeting language",
+        "auto": "All three",
+        "autoHint": "English, Arabic and Turkish"
+      },
+      "listings": {
+        "title": "Listings Nova knows",
+        "ref": "Ref",
+        "home": "Home",
+        "area": "Area",
+        "price": "Price",
+        "status": "Status",
+        "available": "Available",
+        "reserved": "Reserved",
+        "sold": "Sold"
+      },
+      "requests": {
+        "title": "Requests Nova captured",
+        "empty": "Book a viewing or a video call and it appears here.",
+        "viewing": "Viewing",
+        "video_call": "Video call",
+        "callback": "Callback request",
+        "urgent": "Urgent",
+        "pending": "The agency confirms",
+        "timeZone": "Istanbul time"
       }
     }
   },

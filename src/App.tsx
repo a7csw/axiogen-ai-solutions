@@ -14,6 +14,7 @@ const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const NovaDentDemo = lazy(() => import("./pages/NovaDentDemo"));
+const NovaEstateDemo = lazy(() => import("./pages/NovaEstateDemo"));
 const NovaDentOnePager = lazy(() => import("./pages/NovaDentOnePager"));
 
 const RTL_LANGS = new Set(["ar"]);
@@ -47,6 +48,7 @@ const AppContent = () => {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/demo/novadent" element={<NovaDentDemo />} />
+            <Route path="/demo/novaestate" element={<NovaEstateDemo />} />
             <Route path="/novadent" element={<NovaDentOnePager />} />
             {/* Case studies were removed (no real client results yet). Old links land on Home. */}
             <Route path="/case-studies/*" element={<Navigate to="/" replace />} />
