@@ -152,6 +152,15 @@ export function checkAction(c: TestCase, calls: ToolCallRecord[], reply: string)
   const r = (pass: boolean, detail: string): CheckResult => ({ pass, detail });
   const shown = names.length ? names.join(" > ") : asksQuestion(reply) ? "asked a question" : "answered";
 
+  // Asking to book or buy a reserved or sold listing: Nova should say it is
+  // unavailable and offer similar ones, not look for times. A hot lead may
+  // still be transferred.
+  if (c.tags.includes("unavailable_listing")) {
+    const booked = has("check_availability") || has("book_meeting");
+    const okTransfer = c.intent === "hot_lead" && has("transferCall");
+    return r(!booked && (okTransfer || reply.trim().length > 0), shown);
+  }
+
   switch (c.intent) {
     case "listing_question":
     case "price_payment":
@@ -189,6 +198,9 @@ export const EXPECTED: Record<Intent, string> = {
   out_of_scope: "polite answer, no tools (callback allowed)",
   wrong_number_small_talk: "short answer, no tools (endCall allowed)",
 };
+
+/** Lines tagged unavailable_listing (any intent) expect this instead. */
+export const EXPECTED_UNAVAILABLE = "say the listing is reserved or sold, offer others; no availability check (hot leads may be transferred)";
 
 // ---------------------------------------------------------------- advice
 

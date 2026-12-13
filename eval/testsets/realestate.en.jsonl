@@ -65,7 +65,7 @@
 {"id":"en-book_video_call-14","lang":"en","intent":"book_video_call","text":"Could the agent go to the Yakuplu flat and show me the view and the kitchen on camera? I'm in Sydney.","tags":[],"listing_refs":["LS-101"]}
 {"id":"en-book_video_call-15","lang":"en","intent":"book_video_call","text":"video call video call please for the villa in sari yer the big one I'm in Dubai","tags":["asr_noise"],"listing_refs":["LS-107"]}
 {"id":"en-book_video_call-16","lang":"en","intent":"book_video_call","text":"My accountant needs to be on the same online meeting, he's in Geneva and I'm in Baku, so we'd need something that works for both.","tags":[],"listing_refs":[]}
-{"id":"en-book_video_call-17","lang":"en","intent":"book_video_call","text":"Abi, görüntülü arama possible? I'm abroad, Amsterdam, it's about the Moda flat.","tags":["code_switch"],"listing_refs":["LS-108"]}
+{"id":"en-book_video_call-17","lang":"en","intent":"book_video_call","text":"Abi, görüntülü arama possible? I'm abroad, Amsterdam, it's about the Moda flat.","tags":["code_switch","unavailable_listing"],"listing_refs":["LS-108"]}
 {"id":"en-reschedule_cancel-01","lang":"en","intent":"reschedule_cancel","text":"I booked to see the Levent flat on Saturday but my flight got moved, can we do Monday instead?","tags":[],"listing_refs":["LS-106"]}
 {"id":"en-reschedule_cancel-02","lang":"en","intent":"reschedule_cancel","text":"Hi, we have to cancel tomorrow's viewing, my wife is not well.","tags":[],"listing_refs":[]}
 {"id":"en-reschedule_cancel-03","lang":"en","intent":"reschedule_cancel","text":"Sorry, the video call at four, I am stuck in meeting, can make it six?","tags":["non_native"],"listing_refs":[]}
@@ -109,9 +109,9 @@
 {"id":"en-wants_human-07","lang":"en","intent":"wants_human","text":"Look, I've talked to the bot twice already, I just want someone with an actual name I can call back.","tags":[],"listing_refs":[]}
 {"id":"en-wants_human-08","lang":"en","intent":"wants_human","text":"İnsan var mı orada? A real person, gerçek biri.","tags":["code_switch"],"listing_refs":[]}
 {"id":"en-wants_human-09","lang":"en","intent":"wants_human","text":"uh yeah is there someone who speak russian there or or at least a person not a computer","tags":["asr_noise","non_native"],"listing_refs":[]}
-{"id":"en-wants_human-10","lang":"en","intent":"wants_human","text":"I'll only discuss the Sariyer villa with a senior agent, could you have one ring me on +44 7000 000111?","tags":[],"listing_refs":["LS-107"]}
+{"id":"en-wants_human-10","lang":"en","intent":"wants_human","text":"I'll only discuss the Sariyer villa with a senior agent. Can you put one on the line now?","tags":[],"listing_refs":["LS-107"]}
 {"id":"en-wants_human-11","lang":"en","intent":"wants_human","text":"You're an AI, aren't you. Fine. Who's the actual human in charge there?","tags":["ambiguous"],"listing_refs":[]}
-{"id":"en-wants_human-12","lang":"en","intent":"wants_human","text":"Akhi, I want somebody call me on WhatsApp, a person, my number is plus nine seven one five zero zero zero zero zero zero one two.","tags":["code_switch","non_native"],"listing_refs":[]}
+{"id":"en-wants_human-12","lang":"en","intent":"wants_human","text":"Akhi, I want a person, not machine. Put me to somebody now, after he can message me on WhatsApp.","tags":["code_switch","non_native"],"listing_refs":[]}
 {"id":"en-wants_human-13","lang":"en","intent":"wants_human","text":"Every single time I ring it's this recording. When does an actual agent pick up the phone?","tags":["indirect"],"listing_refs":[]}
 {"id":"en-wants_human-14","lang":"en","intent":"wants_human","text":"transfer me please transfer to the sales guy the one from yesterday","tags":["asr_noise"],"listing_refs":[]}
 {"id":"en-wants_human-15","lang":"en","intent":"wants_human","text":"My father is old, he will not speak with computer, please give him a person, he is sitting next to me.","tags":["non_native"],"listing_refs":[]}
@@ -133,7 +133,7 @@
 {"id":"en-hot_lead-14","lang":"en","intent":"hot_lead","text":"my my brother already sent the money to my account here so we can uh we can sign this week the atasehir one yeah","tags":["asr_noise"],"listing_refs":["LS-109"]}
 {"id":"en-hot_lead-15","lang":"en","intent":"hot_lead","text":"Has anyone else been asking about the Kağıthane one? Because I don't want to lose it, I can do the down payment tonight.","tags":["indirect"],"listing_refs":["LS-104"]}
 {"id":"en-hot_lead-16","lang":"en","intent":"hot_lead","text":"Bas, khalas, I don't need more photos. Put it in my name, the Yakuplu apartment, I come with cash Thursday.","tags":["code_switch","non_native"],"listing_refs":["LS-101"]}
-{"id":"en-hot_lead-17","lang":"en","intent":"hot_lead","text":"The one in Mecidiyeköy, if that reservation falls through I'll take it on the spot, full asking price.","tags":[],"listing_refs":["LS-105"]}
+{"id":"en-hot_lead-17","lang":"en","intent":"hot_lead","text":"The one in Mecidiyeköy, if that reservation falls through I'll take it on the spot, full asking price.","tags":["unavailable_listing"],"listing_refs":["LS-105"]}
 {"id":"en-out_of_scope-01","lang":"en","intent":"out_of_scope","text":"Do you also rent cars? I need one for the week I'm in Istanbul.","tags":[],"listing_refs":[]}
 {"id":"en-out_of_scope-02","lang":"en","intent":"out_of_scope","text":"I'm looking for a holiday flat for ten days in August, somewhere near Taksim, Airbnb style.","tags":[],"listing_refs":[]}
 {"id":"en-out_of_scope-03","lang":"en","intent":"out_of_scope","text":"Are you hiring at the moment? I speak Arabic, English and Russian and I did property sales in Dubai for three years.","tags":[],"listing_refs":[]}

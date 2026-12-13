@@ -12,7 +12,7 @@
 {"id":"ar-listing_question-12","lang":"ar","intent":"listing_question","text":"مرحبا اه كنت بدي اسال عن ال عن الشقة يلي ب اسنيورت الصغيرة كم متر","tags":["levantine","asr_noise"],"listing_refs":["LS-102"]}
 {"id":"ar-listing_question-13","lang":"ar","intent":"listing_question","text":"يعطيك العافية، الشقة الكبيرة اللي في باشاك شهير، الثلاث غرف، في أي دور وهل فيها إطلالة؟","tags":["gulf"],"listing_refs":["LS-103"]}
 {"id":"ar-listing_question-14","lang":"ar","intent":"listing_question","text":"أخوي شفت عندكم listing في Levent، هل هو still available؟","tags":["gulf","code_switch"],"listing_refs":["LS-106"]}
-{"id":"ar-listing_question-15","lang":"ar","intent":"listing_question","text":"بالنسبة للفيلا اللي في بويوك شكمجة، يعني هي للبيع ولا لسه ما نزلت؟ ومتى أقدر أشوفها","tags":["gulf","ambiguous"],"listing_refs":["LS-110"]}
+{"id":"ar-listing_question-15","lang":"ar","intent":"listing_question","text":"بالنسبة للفيلا اللي في بويوك شكمجة، يعني هي للبيع ولا للحين ما نزلت؟","tags":["gulf","ambiguous"],"listing_refs":["LS-110"]}
 {"id":"ar-listing_question-16","lang":"ar","intent":"listing_question","text":"مرحبا، الـ villa يلي ب Zekeriyaköy، فيها garden خاص ولا مشترك مع الجيران؟","tags":["levantine","code_switch"],"listing_refs":["LS-107"]}
 {"id":"ar-listing_question-17","lang":"ar","intent":"listing_question","text":"ايوه يا فندم انا كنت عايز اسال على الفيلا التانيه دي ال ال اربع اوض هي فين بالظبط","tags":["egyptian","asr_noise"],"listing_refs":["LS-110"]}
 {"id":"ar-price_payment-01","lang":"ar","intent":"price_payment","text":"كم سعر الشقة اللي في بيليك دوزو؟ وبالدولار لو سمحت مو بالليرة","tags":["gulf"],"listing_refs":["LS-101"]}
@@ -40,11 +40,11 @@
 {"id":"ar-book_viewing-06","lang":"ar","intent":"book_viewing","text":"ممكن randevu بكرة للفيلا اللي في بويوك شكمجة؟ ولا الموقع لسه ما ينزار؟","tags":["gulf","code_switch"],"listing_refs":["LS-110"]}
 {"id":"ar-book_viewing-07","lang":"ar","intent":"book_viewing","text":"اريد اجي اشوف الشقة مال اتاشهير بعيني، شوكت تكدرون؟","tags":["iraqi"],"listing_refs":["LS-109"]}
 {"id":"ar-book_viewing-08","lang":"ar","intent":"book_viewing","text":"يعطيك العافية، متى أقدر أزور المشروع اللي في كاغيت هانة؟ أبي أشوف الموقع على الطبيعة","tags":["gulf"],"listing_refs":["LS-104"]}
-{"id":"ar-book_viewing-09","lang":"ar","intent":"book_viewing","text":"أنا هلق بفندق بتقسيم وفاضي كل هالأسبوع، الشقة يلي بقاضي كوي بعيدة عني؟ فيني مر عليها؟","tags":["levantine","indirect"],"listing_refs":["LS-108"]}
+{"id":"ar-book_viewing-09","lang":"ar","intent":"book_viewing","text":"أنا هلق بفندق بتقسيم وفاضي كل هالأسبوع، الشقة يلي بقاضي كوي بعيدة عني؟ فيني مر عليها؟","tags":["levantine","indirect","unavailable_listing"],"listing_refs":["LS-108"]}
 {"id":"ar-book_viewing-10","lang":"ar","intent":"book_viewing","text":"أرغب في تحديد موعد لمعاينة الفيلا الموجودة في ساريير يوم الأحد صباحا.","tags":["msa"],"listing_refs":["LS-107"]}
 {"id":"ar-book_viewing-11","lang":"ar","intent":"book_viewing","text":"الو ايه ايه ابي اجي اشوفها الشقه هذي اللي 3 غرف في","tags":["gulf","asr_noise"],"listing_refs":[]}
 {"id":"ar-book_viewing-12","lang":"ar","intent":"book_viewing","text":"أنا وأهلي واصلين بعد بكرة، نبي نلف على كم شقة عائلية إذا تقدرون ترتبون لنا جولة","tags":["gulf"],"listing_refs":[]}
-{"id":"ar-book_viewing-13","lang":"ar","intent":"book_viewing","text":"بدي شوف الـ 1+1 بشيشلي live قبل ما قرر، أيمتى فاضيين؟","tags":["levantine","code_switch"],"listing_refs":["LS-105"]}
+{"id":"ar-book_viewing-13","lang":"ar","intent":"book_viewing","text":"بدي شوف الـ 1+1 بشيشلي على الطبيعة قبل ما قرر، أيمتى فاضيين؟","tags":["levantine","code_switch","unavailable_listing"],"listing_refs":["LS-105"]}
 {"id":"ar-book_viewing-14","lang":"ar","intent":"book_viewing","text":"ابي visit للشقه حقت يعقوبلو اممم الجمعه after العصر","tags":["gulf","code_switch","asr_noise"],"listing_refs":["LS-101"]}
 {"id":"ar-book_viewing-15","lang":"ar","intent":"book_viewing","text":"عايز اروح اشوف الشقه بتاعت ال مية وتمنتاشر الف يعني","tags":["egyptian","asr_noise"],"listing_refs":["LS-101"]}
 {"id":"ar-book_viewing-16","lang":"ar","intent":"book_viewing","text":"زوجتي تبي تشوف المطبخ قبل لا نقرر، نقدر نجي العصر للشقة اللي في ليفنت؟","tags":["gulf","indirect"],"listing_refs":["LS-106"]}
@@ -56,7 +56,7 @@
 {"id":"ar-book_video_call-05","lang":"ar","intent":"book_video_call","text":"أنا في القاهرة، ينفع حد من عندكم يعمل معايا زوم ويلففني في الشقة؟","tags":["egyptian"],"listing_refs":[]}
 {"id":"ar-book_video_call-06","lang":"ar","intent":"book_video_call","text":"أبي أحد من المستشارين يكلمني صوت وصورة على الواتساب، أنا في الكويت","tags":["gulf"],"listing_refs":[]}
 {"id":"ar-book_video_call-07","lang":"ar","intent":"book_video_call","text":"اني ببغداد، تكدرون تسوولي online meeting واحد يشرحلي على شقة اتاشهير؟","tags":["iraqi","code_switch"],"listing_refs":["LS-109"]}
-{"id":"ar-book_video_call-08","lang":"ar","intent":"book_video_call","text":"Is it possible نسوي Zoom بكرة الساعة ثمان بتوقيت السعودية؟ عن الريزيدنس اللي في شيشلي","tags":["gulf","code_switch"],"listing_refs":["LS-105"]}
+{"id":"ar-book_video_call-08","lang":"ar","intent":"book_video_call","text":"Is it possible نسوي Zoom بكرة الساعة ثمان بتوقيت السعودية؟ عن الريزيدنس اللي في شيشلي","tags":["gulf","code_switch","unavailable_listing"],"listing_refs":["LS-105"]}
 {"id":"ar-book_video_call-09","lang":"ar","intent":"book_video_call","text":"مرحبا انا بالكويت عم بشتغل ف ما في فيني اجي بدي فيديو يعني فيديو كول","tags":["levantine","asr_noise"],"listing_refs":[]}
 {"id":"ar-book_video_call-10","lang":"ar","intent":"book_video_call","text":"هل يمكن ترتيب جولة افتراضية عبر الفيديو للفيلا في بويوك شكمجة؟ أنا مقيم في الدوحة.","tags":["msa"],"listing_refs":["LS-110"]}
 {"id":"ar-book_video_call-11","lang":"ar","intent":"book_video_call","text":"الدوام عندي لين الخمس، تقدرون تتصلون فيديو بعدها؟ أبي أشوف الشقة الصغيرة في اسنيورت","tags":["gulf"],"listing_refs":["LS-102"]}
@@ -82,7 +82,7 @@
 {"id":"ar-reschedule_cancel-14","lang":"ar","intent":"reschedule_cancel","text":"حجزت أمس اتصال فيديو مع موظفكم، بس غلطت في الوقت، كان قصدي بتوقيت الرياض مو توقيتكم","tags":["gulf","indirect"],"listing_refs":[]}
 {"id":"ar-reschedule_cancel-15","lang":"ar","intent":"reschedule_cancel","text":"الـ appointment بتاع بشكتاش ممكن نأخره ساعتين بس؟ الزحمة وحشة جدا","tags":["egyptian","code_switch"],"listing_refs":["LS-106"]}
 {"id":"ar-reschedule_cancel-16","lang":"ar","intent":"reschedule_cancel","text":"شيلوا موعدي الله يخليك، غيرت رايي","tags":["gulf"],"listing_refs":[]}
-{"id":"ar-reschedule_cancel-17","lang":"ar","intent":"reschedule_cancel","text":"رقمي 0500 000 111، كنت حاجز معاينة للشقة باسنيورت، فيكن تشوفولي إذا فيني بدلها للأسبوع الجاي؟","tags":["levantine"],"listing_refs":["LS-102"]}
+{"id":"ar-reschedule_cancel-17","lang":"ar","intent":"reschedule_cancel","text":"رقمي +44 7700 900111، كنت حاجز معاينة للشقة باسنيورت، فيكن تشوفولي إذا فيني بدلها للأسبوع الجاي؟","tags":["levantine"],"listing_refs":["LS-102"]}
 {"id":"ar-citizenship_residency-01","lang":"ar","intent":"citizenship_residency","text":"لو اشتريت الفيلا اللي في ساريير، أحصل على الجنسية التركية؟","tags":["gulf"],"listing_refs":["LS-107"]}
 {"id":"ar-citizenship_residency-02","lang":"ar","intent":"citizenship_residency","text":"الشقة اللي في Beylikdüzü تكفي لـ ikamet ولا لازم أشتري أغلى؟","tags":["gulf","code_switch"],"listing_refs":["LS-101"]}
 {"id":"ar-citizenship_residency-03","lang":"ar","intent":"citizenship_residency","text":"قديش لازم يكون سعر العقار لحتى آخد الجنسية؟ سمعت إنو صار 400 ألف","tags":["levantine"],"listing_refs":[]}
@@ -96,7 +96,7 @@
 {"id":"ar-citizenship_residency-11","lang":"ar","intent":"citizenship_residency","text":"لو اشتريت شقتين زغار بدل وحدة كبيرة، بتمشي للجنسية؟","tags":["levantine"],"listing_refs":[]}
 {"id":"ar-citizenship_residency-12","lang":"ar","intent":"citizenship_residency","text":"الجنسيه الجنسيه يعني بالفيلا اللي ب بويوك هذي لازم انتظر لين تخلص","tags":["gulf","asr_noise"],"listing_refs":["LS-110"]}
 {"id":"ar-citizenship_residency-13","lang":"ar","intent":"citizenship_residency","text":"أنا مقيم برا ومعي باسبور أوروبي، بيحقلي آخد إقامة عقارية إذا اشتريت من عندكن؟","tags":["levantine"],"listing_refs":[]}
-{"id":"ar-citizenship_residency-14","lang":"ar","intent":"citizenship_residency","text":"الشقة الثلاث غرف في Başakşehir سعرها فوق الـ 400K؟ عشان الـ passport","tags":["gulf","code_switch"],"listing_refs":["LS-103"]}
+{"id":"ar-citizenship_residency-14","lang":"ar","intent":"citizenship_residency","text":"الشقة الثلاث غرف في Başakşehir سعرها فوق الـ 400 ألف؟ عشان الـ passport","tags":["gulf","code_switch"],"listing_refs":["LS-103"]}
 {"id":"ar-citizenship_residency-15","lang":"ar","intent":"citizenship_residency","text":"طب لو اشتريت بالتقسيط اقدر اعمل الجنسيه ولا لازم كاش كامل يعني","tags":["egyptian","asr_noise"],"listing_refs":[]}
 {"id":"ar-citizenship_residency-16","lang":"ar","intent":"citizenship_residency","text":"أنا ما أحتاج فيزا أصلا، بس أبي أقعد الصيف كله بدون ما أطلع كل شوي، الشراء يحل هالموضوع؟","tags":["gulf","indirect"],"listing_refs":[]}
 {"id":"ar-citizenship_residency-17","lang":"ar","intent":"citizenship_residency","text":"أبي أشتري وأستقر هناك أنا والعائلة، وش الخطوات؟","tags":["gulf","ambiguous"],"listing_refs":[]}
@@ -116,7 +116,7 @@
 {"id":"ar-wants_human-14","lang":"ar","intent":"wants_human","text":"ممكن تعطيني رقم الـ manager أو الواتساب حقه؟ أبي أتفاهم معه على السعر","tags":["gulf","code_switch"],"listing_refs":[]}
 {"id":"ar-wants_human-15","lang":"ar","intent":"wants_human","text":"please يا فندم وصلني بحد من الـ sales team","tags":["egyptian","code_switch"],"listing_refs":[]}
 {"id":"ar-wants_human-16","lang":"ar","intent":"wants_human","text":"يا عمي صرلي ساعة عم اسأل، خلص بدي حدا من عندكن يرد عليي","tags":["levantine"],"listing_refs":[]}
-{"id":"ar-wants_human-17","lang":"ar","intent":"wants_human","text":"أنتم مكتب ولا شركة أونلاين؟ يعني فيه ناس عندكم هناك ولا كله برنامج؟","tags":["gulf","ambiguous"],"listing_refs":[]}
+{"id":"ar-wrong_number_small_talk-18","lang":"ar","intent":"wrong_number_small_talk","text":"أنتم مكتب ولا شركة أونلاين؟ يعني فيه ناس عندكم هناك ولا كله برنامج؟","tags":["gulf","ambiguous"],"listing_refs":[]}
 {"id":"ar-hot_lead-01","lang":"ar","intent":"hot_lead","text":"خلاص قررت، أبي أحجز الشقة اللي في بيليك دوزو اليوم، وش المطلوب مني؟","tags":["gulf"],"listing_refs":["LS-101"]}
 {"id":"ar-hot_lead-02","lang":"ar","intent":"hot_lead","text":"أبي أدفع deposit على الفيلا اللي في Zekeriyaköy قبل لا يسبقني أحد","tags":["gulf","code_switch"],"listing_refs":["LS-107"]}
 {"id":"ar-hot_lead-03","lang":"ar","intent":"hot_lead","text":"المصاري جاهزة كاش، بدي سكّر عالشقة يلي بليفنت هالجمعة","tags":["levantine"],"listing_refs":["LS-106"]}
@@ -126,11 +126,11 @@
 {"id":"ar-hot_lead-07","lang":"ar","intent":"hot_lead","text":"اريد اكدم عرض على فيلا بويوك شكمجة، خمسمية وثلاثين الف دولار كاش، توافقون؟","tags":["iraqi"],"listing_refs":["LS-110"]}
 {"id":"ar-hot_lead-08","lang":"ar","intent":"hot_lead","text":"I'm ready to buy this week، بس أبي أحد يجهز لي العقد للشقة اللي في Başakşehir","tags":["gulf","code_switch"],"listing_refs":["LS-103"]}
 {"id":"ar-hot_lead-09","lang":"ar","intent":"hot_lead","text":"بدي اعمل reservation للريزيدنس ب كاغيت هانة اليوم يعني اليوم وبدفع ال 35 بالمية","tags":["levantine","code_switch","asr_noise"],"listing_refs":["LS-104"]}
-{"id":"ar-hot_lead-10","lang":"ar","intent":"hot_lead","text":"أرغب في حجز الشقة الواقعة في شيشلي فورا ودفع مبلغ العربون اليوم.","tags":["msa"],"listing_refs":["LS-105"]}
+{"id":"ar-hot_lead-10","lang":"ar","intent":"hot_lead","text":"أرغب في حجز الشقة الواقعة في شيشلي فورا ودفع مبلغ العربون اليوم.","tags":["msa","unavailable_listing"],"listing_refs":["LS-105"]}
 {"id":"ar-hot_lead-11","lang":"ar","intent":"hot_lead","text":"يعطيك العافية، أنا جاهز اشتري هلق، بس بدي خصم صغير وبوقّع بكرا","tags":["levantine"],"listing_refs":[]}
 {"id":"ar-hot_lead-12","lang":"ar","intent":"hot_lead","text":"طيب خلاص خلاص ماخذها ماخذ الفيلا حقت ساريير وين احول الفلوس","tags":["gulf","asr_noise"],"listing_refs":["LS-107"]}
 {"id":"ar-hot_lead-13","lang":"ar","intent":"hot_lead","text":"كتير حبيت الشقة يلي شفتها مبارح بباشاك شهير، وما بدي ارجع على بيروت الأحد إلا وهي باسمي","tags":["levantine","indirect"],"listing_refs":["LS-103"]}
-{"id":"ar-hot_lead-14","lang":"ar","intent":"hot_lead","text":"عندي cash جاهز، أبي أقفل على الـ 2+1 اللي في Moda هالأسبوع","tags":["gulf","code_switch"],"listing_refs":["LS-108"]}
+{"id":"ar-hot_lead-14","lang":"ar","intent":"hot_lead","text":"عندي cash جاهز، أبي أقفل على الـ 2+1 اللي في Moda هالأسبوع","tags":["gulf","code_switch","unavailable_listing"],"listing_refs":["LS-108"]}
 {"id":"ar-hot_lead-15","lang":"ar","intent":"hot_lead","text":"انا عايز اكتب عقد على طول ع الشقه دي ال 2+1 اللي في بيليك دوزو مستني رد","tags":["egyptian","asr_noise"],"listing_refs":["LS-101"]}
 {"id":"ar-hot_lead-16","lang":"ar","intent":"hot_lead","text":"حولت مبلغ للمحامي حقي ويبي رقم الحساب حقكم عشان يدفع عربون الشقة اللي في ليفنت","tags":["gulf","indirect"],"listing_refs":["LS-106"]}
 {"id":"ar-hot_lead-17","lang":"ar","intent":"hot_lead","text":"أبي أقدم عرض على الريزيدنس اللي في اتاشهير، ثلاث مية وعشرين ألف وكاش، تقبلون؟","tags":["gulf"],"listing_refs":["LS-109"]}
@@ -161,7 +161,7 @@
 {"id":"ar-wrong_number_small_talk-08","lang":"ar","intent":"wrong_number_small_talk","text":"Merhaba، هذا الفندق؟ حجزت غرفة باسم فيصل","tags":["gulf","code_switch"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-09","lang":"ar","intent":"wrong_number_small_talk","text":"الو مين hello مين معي عم تتصلوا علي من هالرقم","tags":["levantine","code_switch","asr_noise"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-10","lang":"ar","intent":"wrong_number_small_talk","text":"مرحبا، أين يقع مكتبكم بالضبط؟ مجرد فضول لا أكثر.","tags":["msa"],"listing_refs":[]}
-{"id":"ar-wrong_number_small_talk-11","lang":"ar","intent":"wrong_number_small_talk","text":"وش اسمك؟ وكم عمرك؟ ههههه","tags":["gulf"],"listing_refs":[]}
+{"id":"ar-wrong_number_small_talk-11","lang":"ar","intent":"wrong_number_small_talk","text":"وش اسمك؟ وكم عمرك؟ لا جد أسأل","tags":["gulf"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-12","lang":"ar","intent":"wrong_number_small_talk","text":"اسف اسف اممم شكلي غلطت بالرقم","tags":["gulf","asr_noise"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-13","lang":"ar","intent":"wrong_number_small_talk","text":"خبريني نكتة عن الشقق، بس تكون منيحة","tags":["levantine"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-14","lang":"ar","intent":"wrong_number_small_talk","text":"Are you AI؟ والله ما صدقت، تتكلمين مثل البشر","tags":["gulf","code_switch"],"listing_refs":[]}

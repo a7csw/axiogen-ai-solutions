@@ -31,6 +31,7 @@ import { LANGS } from "../nova/types.js";
 import { LlmClient, PROVIDERS, type ChatMessage, type Provider, type ToolSpec } from "./llm.js";
 import {
   EXPECTED,
+  EXPECTED_UNAVAILABLE,
   allowedNumbers,
   checkAction,
   checkDisclosure,
@@ -391,6 +392,7 @@ async function main() {
       "Expected first action per intent:",
       "",
       ...intents.map((i) => `- ${i}: ${EXPECTED[i]}`),
+      `- lines tagged unavailable_listing: ${EXPECTED_UNAVAILABLE}`,
       "",
     );
   }
