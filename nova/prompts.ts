@@ -77,9 +77,8 @@ function transferRules(biz: BusinessConfig, channel: Channel): string {
   if (channel === "phone" && biz.transfer.enabled) {
     return `LIVE TRANSFER:
 Transfer the call with the transferCall tool when ${when}
-- If the caller is upset, transfer at once. Otherwise, if you don't have their name and number yet, ask for them in one quick question first, so an agent can call back if nobody picks up.
-- Do not announce the transfer yourself; the tool speaks a short message.
-- If a transfer did not go through, apologise once, then call request_callback with urgent set to true.`;
+- Transfer at once: do not ask questions first. The tool speaks a short message, so don't announce the transfer yourself.
+- If a transfer did not go through, apologise once, ask for their name and phone number, then call request_callback with urgent set to true.`;
   }
   return `LIVE TRANSFER IS NOT AVAILABLE on this call. When ${when}
 - Say an agent will call them back as soon as possible, collect their name and phone number, and call request_callback. Set urgent to true for hot leads, upset callers and callers who asked for a person.`;
