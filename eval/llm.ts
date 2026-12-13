@@ -66,6 +66,7 @@ export class LlmError extends Error {
     message: string,
     readonly status: number,
     readonly retryAfterMs?: number,
+    readonly daily = false,
   ) {
     super(message);
   }
@@ -124,6 +125,8 @@ export class LlmClient {
       }
       // Error bodies from these APIs never echo the key, but keep only the first line short.
       const text = (await res.text()).replace(/\s+/g, " ").slice(0, 300);
+      // A per-day quota does not refill by waiting: stop instead of retrying.
+      if (res.status === 429 && /per ?day|PerDay|daily/i.test(text)) throw new LlmError(`daily limit reached: ${text}`, 429, undefined, true);
       const retryable = res.status === 429 || res.status >= 500;
       if (!retryable || attempt >= 5) throw new LlmError(`${res.status}: ${text}`, res.status);
       const ra = Number(res.headers.get("retry-after"));

@@ -67,7 +67,7 @@ export function functionDefs(biz: BusinessConfig): FunctionDef[] {
       {
         name: "check_availability",
         description:
-          "Get real free times for a meeting from the agency calendar. Call this before offering any time. Returns free start times in the agency's local time zone.",
+          "Get free meeting times from the agency calendar, only when the caller wants to book or move a viewing or video call. It does NOT tell you whether a property is still for sale: listing status (available, reserved, sold) is in LISTINGS. Returns free start times in the agency's local time zone.",
         parameters: {
           type: "object",
           properties: {

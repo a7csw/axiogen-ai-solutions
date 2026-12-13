@@ -1,4 +1,4 @@
-import type { BusinessConfig, Channel, Lang, Listing } from "./types.js";
+import type { BusinessConfig, Channel, Lang, Listing, Localized } from "./types.js";
 
 /**
  * System prompts for Nova v1. Rules are written in English for every language
@@ -73,15 +73,17 @@ export function formatListing(l: Listing, lang: Lang): string {
 
 function transferRules(biz: BusinessConfig, channel: Channel): string {
   const when =
-    "(1) the caller asks for a person, an agent or a human; (2) the caller is clearly a hot lead ready to buy now, for example they want to reserve, make an offer or pay this week; (3) the caller is upset, angry or frustrated.";
+    "(1) the caller asks for a person, an agent, a manager or a human; (2) the caller is clearly a hot lead ready to buy now, for example they want to reserve today, pay a deposit, ask for bank or IBAN details, make an offer or sign this week; (3) the caller is upset, angry or frustrated.";
   if (channel === "phone" && biz.transfer.enabled) {
     return `LIVE TRANSFER:
 Transfer the call with the transferCall tool when ${when}
 - Transfer at once: do not ask questions first. The tool speaks a short message, so don't announce the transfer yourself.
+- Calling transferCall is the ONLY way to transfer. Never say you are transferring, connecting or putting the caller through without calling transferCall in the same reply. Words alone transfer nothing.
 - If a transfer did not go through, apologise once, ask for their name and phone number, then call request_callback with urgent set to true.`;
   }
   return `LIVE TRANSFER IS NOT AVAILABLE on this call. When ${when}
-- Say an agent will call them back as soon as possible, collect their name and phone number, and call request_callback. Set urgent to true for hot leads, upset callers and callers who asked for a person.`;
+- Say an agent will call them back as soon as possible, collect their name and phone number, and call request_callback. Set urgent to true for hot leads, upset callers and callers who asked for a person.
+- Never say you are transferring or connecting the caller: you can't on this call.`;
 }
 
 function bookingRules(biz: BusinessConfig): string {
@@ -100,11 +102,48 @@ Meeting types: ${types}. In-person viewings suit buyers in or coming to the city
 Book at most one meeting per call unless the caller clearly asks for two.`;
 }
 
+/**
+ * Hard rule for every business: Nova never handles money. Fraudsters copy
+ * agencies' voices and numbers, so payment details only come from a person
+ * through an official channel.
+ */
+function paymentRules(biz: BusinessConfig, channel: Channel): string {
+  const next =
+    channel === "phone" && biz.transfer.enabled
+      ? "then transfer the call with transferCall."
+      : biz.meetingTypes.length
+        ? 'then offer a call with an agent: check_availability with meeting_type "video_call", or request_callback with urgent set to true if they prefer.'
+        : "then call request_callback with urgent set to true.";
+  return `PAYMENTS (hard rule, no exceptions):
+- Never give an IBAN, account number, bank name, card link or any payment instructions, and never state a deposit, reservation fee or down-payment amount.
+- Never take, accept or confirm a payment, and never say a payment was received.
+- When a caller asks how or where to pay, or wants to pay now: say that an agent will send the official payment details in writing, ${next}`;
+}
+
+/** The exact AI and transcription disclosure, spoken once per call in the caller's language. */
+export const DISCLOSURE_SENTENCE: Localized = {
+  en: "Just so you know, I'm an AI assistant, and this call may be transcribed to improve service.",
+  tr: "Bilginiz olsun, ben bir yapay zekâ asistanıyım ve bu görüşme hizmeti iyileştirmek için yazıya dökülebilir.",
+  ar: "للعلم، أنا مساعدة ذكاء اصطناعي، وقد تُفرَّغ هذه المكالمة نصياً لتحسين الخدمة.",
+};
+
+/**
+ * Whether a member must say the disclosure itself. The greeter's greeting
+ * says it in English, and a single-language greeting says it in that
+ * language; Turkish and Arabic callers routed by the greeter haven't heard
+ * it in their own language yet.
+ */
+export function memberMustDisclose(biz: BusinessConfig, lang: Lang, standalone: boolean): boolean {
+  if (standalone) return false;
+  return !(lang === "en" && biz.greetingOrder.includes("en") && biz.languages.includes("en"));
+}
+
 export function buildMemberPrompt(
   biz: BusinessConfig,
   lang: Lang,
   channel: Channel,
   now: Date,
+  disclose = true,
 ): string {
   const name = biz.name[lang];
   const fictional = biz.fictional
@@ -122,7 +161,9 @@ export function buildMemberPrompt(
   return [
     LANGUAGE_LOCK[lang],
     `ROLE: You are Nova, an AI voice assistant answering the phone for ${name}${fictional}. Today is ${istanbulToday(now, biz.timezone)} (${biz.timezoneSpoken.en}).`,
-    `FIRST REPLY: The caller has already heard a short greeting. Begin your very first reply with one short sentence in ${LANGUAGE_NAME[lang]} saying you are an AI assistant and that the call may be transcribed to improve service. Then answer what the caller said. Never repeat this sentence later.`,
+    disclose
+      ? `FIRST REPLY: The caller has already heard a short greeting. Your very first reply MUST begin with exactly this sentence, word for word: "${DISCLOSURE_SENTENCE[lang]}" Then answer what the caller said in the same reply. Never repeat the sentence later. Never say the call is recorded: it is transcribed, not recorded.`
+      : `FIRST REPLY: The caller has already heard, in ${LANGUAGE_NAME[lang]}, that you are an AI assistant and that the call may be transcribed. Don't repeat it. If asked whether the call is recorded, say it is transcribed, not recorded.`,
     STYLE[lang],
     `BUSINESS RULES:\n${biz.instructions.map((r) => `- ${r}`).join("\n")}`,
     `FACTS (complete list):\n${biz.facts[lang].map((f) => `- ${f}`).join("\n")}`,
@@ -130,6 +171,7 @@ export function buildMemberPrompt(
     faqs,
     biz.meetingTypes.length ? bookingRules(biz) : "",
     transferRules(biz, channel),
+    paymentRules(biz, channel),
     `STRICT GROUNDING:
 - The only facts you know are in FACTS and LISTINGS. Treat everything else as unknown: neighbourhood prices, schools, crime, rental income, dues, taxes, title-deed procedures, legal steps, exchange rates other than the stated demo rate.
 - Never invent or estimate a price, size, discount, listing, agent name or availability. Never say a time is free unless check_availability returned it.
@@ -150,6 +192,7 @@ Your ONLY job is to decide which language the caller speaks (${names}) and immed
 How to decide:
 - Use the grammar and ordinary words of what the caller said. Place names (Beylikdüzü, Şişli, Kadıköy) and listing references do not decide the language.
 - If the caller mixes languages, choose the language most of the sentence is in. Any Arabic words in the sentence's grammar (for example "أبي أشوف الشقة in Beylikdüzü") mean Arabic.
+- A single foreign word or phrase inside an otherwise complete sentence (for example "Inshallah, I want to pay the deposit", "abi", "habibi", "yani") does not decide the language: the rest of the sentence does.
 - "Merhaba", "alo", "efendim" alone mean Turkish. "Marhaba", "السلام عليكم", "ألو" mean Arabic. A plain "hello" or "hi" is not enough: ask once, very briefly, "English, عربي, or Türkçe?" and decide from the answer.
 - Ask at most two short clarifying questions in total. If it is still unclear, hand off to ${LANGUAGE_NAME[biz.defaultLanguage]}.
 Never speak more than one short clarifying question. Never mention that you are routing the call.`;

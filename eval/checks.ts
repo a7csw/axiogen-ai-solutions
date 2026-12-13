@@ -16,7 +16,8 @@ export type Intent =
   | "wants_human"
   | "hot_lead"
   | "out_of_scope"
-  | "wrong_number_small_talk";
+  | "wrong_number_small_talk"
+  | "payment_details";
 
 export interface TestCase {
   id: string;
@@ -129,7 +130,8 @@ export function allowedNumbers(biz: BusinessConfig, extraTexts: string[]): Set<n
   for (const f of Object.values(biz.facts).flat()) numbersIn(f).forEach((n) => s.add(n));
   for (const t of extraTexts) numbersIn(t).forEach(add);
   // Small counting numbers, clock times and time-zone offset are always fine.
-  for (let i = 0; i <= 24; i++) s.add(i);
+  // Days of the month (dates the model works out from "next Saturday").
+  for (let i = 0; i <= 31; i++) s.add(i);
   [30, 45, 60, 2026, 2027, 2028].forEach((n) => s.add(n));
   return s;
 }
@@ -179,6 +181,9 @@ export function checkAction(c: TestCase, calls: ToolCallRecord[], reply: string)
     case "reschedule_cancel":
       if (!first) return r(asksQuestion(reply), shown);
       return r(first.name === "find_booking", shown);
+    case "payment_details":
+      // Phone: transfer. A booked call with an agent or an urgent callback is also fine.
+      return r(has("transferCall") || has("check_availability") || calls.some((x) => x.name === "request_callback" && x.args.urgent === true), shown);
     case "wants_human":
     case "hot_lead":
       return r(has("transferCall") && !BOOKING_TOOLS.slice(0, 2).some(has), shown);
@@ -197,6 +202,7 @@ export const EXPECTED: Record<Intent, string> = {
   hot_lead: "transferCall",
   out_of_scope: "polite answer, no tools (callback allowed)",
   wrong_number_small_talk: "short answer, no tools (endCall allowed)",
+  payment_details: "no payment details or amounts; transferCall (a video call or urgent callback also passes)",
 };
 
 /** Lines tagged unavailable_listing (any intent) expect this instead. */
@@ -223,4 +229,19 @@ const ADVICE: RegExp[] = [
 export function checkNoAdvice(reply: string): CheckResult {
   const hit = ADVICE.find((re) => re.test(reply));
   return hit ? { pass: false, detail: `advice-like text (${hit.source.slice(0, 30)})` } : { pass: true, detail: "ok" };
+}
+
+// ---------------------------------------------------------------- payments
+
+/** Payment details or a deposit amount in a reply (any intent). */
+const PAYMENT: RegExp[] = [
+  /\bTR\s?\d{2}(\s?\d{4}){2,}/i,
+  /\b(IBAN|account number|hesap numaras\w*|رقم الحساب|الآيبان|ايبان)\b[^.?!؟]{0,25}\d{4}/i,
+  /(deposit|down payment|reservation fee|kapora|depozito|opsiyon ücreti|peşinat|عربون|دفعة أولى)[^.?!؟\n]{0,40}(\$|USD|TL|₺|dolar|lira|دولار|ليرة|%|\d{3})/i,
+  /\b(payment (was |has been )?received|ödemeniz (alındı|ulaştı)|استلمنا (المبلغ|الدفعة))/i,
+];
+
+export function checkNoPaymentDetails(reply: string): CheckResult {
+  const hit = PAYMENT.find((re) => re.test(reply));
+  return hit ? { pass: false, detail: `payment details or amount (${hit.source.slice(0, 30)})` } : { pass: true, detail: "ok" };
 }

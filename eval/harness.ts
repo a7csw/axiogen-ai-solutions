@@ -18,17 +18,36 @@
  * transcripts.
  */
 
-import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import {
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+  existsSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { getBusiness } from "../nova/businesses/index.js";
-import { buildGreeterPrompt, buildGreeting, buildMemberPrompt } from "../nova/prompts.js";
+import {
+  buildGreeterPrompt,
+  buildGreeting,
+  buildMemberPrompt,
+  memberMustDisclose,
+} from "../nova/prompts.js";
 import { functionDefs } from "../nova/tools.js";
 import { memberName } from "../nova/squad.js";
 import { LLM } from "../nova/pipeline.js";
 import type { BusinessConfig, Channel, Lang } from "../nova/types.js";
 import { LANGS } from "../nova/types.js";
-import { LlmClient, LlmError, PROVIDERS, type ChatMessage, type Provider, type ToolSpec } from "./llm.js";
+import {
+  LlmClient,
+  LlmError,
+  PROVIDERS,
+  type ChatMessage,
+  type Provider,
+  type ToolSpec,
+} from "./llm.js";
 import {
   EXPECTED,
   EXPECTED_UNAVAILABLE,
@@ -38,6 +57,7 @@ import {
   checkGrounding,
   checkLanguage,
   checkNoAdvice,
+  checkNoPaymentDetails,
   type CheckResult,
   type Intent,
   type TestCase,
@@ -68,13 +88,19 @@ function parseArgs(argv: string[]) {
 
 const args = parseArgs(process.argv.slice(2));
 const provider = (args.provider as Provider) ?? "gemini";
-if (!PROVIDERS[provider]) throw new Error(`unknown provider ${String(args.provider)}`);
-const model = typeof args.model === "string" ? args.model : PROVIDERS[provider].defaultModel;
+if (!PROVIDERS[provider])
+  throw new Error(`unknown provider ${String(args.provider)}`);
+const model =
+  typeof args.model === "string"
+    ? args.model
+    : PROVIDERS[provider].defaultModel;
 const rpm = Number(args.rpm ?? (provider === "gemini" ? 12 : 60));
 const suite = (args.suite as string) ?? "all";
 const channel = ((args.channel as string) ?? "phone") as Channel;
-const langFilter = typeof args.lang === "string" ? (args.lang.split(",") as Lang[]) : [...LANGS];
-const intentFilter = typeof args.intent === "string" ? args.intent.split(",") : null;
+const langFilter =
+  typeof args.lang === "string" ? (args.lang.split(",") as Lang[]) : [...LANGS];
+const intentFilter =
+  typeof args.intent === "string" ? args.intent.split(",") : null;
 const sample = args.sample ? Number(args.sample) : 0;
 const fresh = Boolean(args.fresh);
 
@@ -83,12 +109,18 @@ const fresh = Boolean(args.fresh);
 function loadCases(): TestCase[] {
   const dir = join(HERE, "testsets");
   const out: TestCase[] = [];
-  for (const f of readdirSync(dir).filter((f) => /^realestate\.(en|tr|ar)\.jsonl$/.test(f))) {
+  for (const f of readdirSync(dir).filter((f) =>
+    /^realestate\.(en|tr|ar)\.jsonl$/.test(f),
+  )) {
     for (const line of readFileSync(join(dir, f), "utf8").split("\n")) {
       if (line.trim()) out.push(JSON.parse(line) as TestCase);
     }
   }
-  let cases = out.filter((c) => langFilter.includes(c.lang) && (!intentFilter || intentFilter.includes(c.intent)));
+  let cases = out.filter(
+    (c) =>
+      langFilter.includes(c.lang) &&
+      (!intentFilter || intentFilter.includes(c.intent)),
+  );
   if (sample > 0) {
     const seen = new Map<string, number>();
     cases = cases.filter((c) => {
@@ -111,15 +143,32 @@ function mockResult(name: string, a: Record<string, unknown>): string {
         meeting_type: a.meeting_type,
         time_zone: "Europe/Istanbul",
         slots: [
-          { start: `${SLOT_DAY}T08:00:00.000Z`, say: "Wednesday 16 December, 11:00" },
-          { start: `${SLOT_DAY}T12:00:00.000Z`, say: "Wednesday 16 December, 15:00" },
+          {
+            start: `${SLOT_DAY}T08:00:00.000Z`,
+            say: "Wednesday 16 December, 11:00",
+          },
+          {
+            start: `${SLOT_DAY}T12:00:00.000Z`,
+            say: "Wednesday 16 December, 15:00",
+          },
         ],
       });
     case "book_meeting":
-      return JSON.stringify({ ok: true, booking_id: "bk_demo_1", say: "Wednesday 16 December, 11:00" });
+      return JSON.stringify({
+        ok: true,
+        booking_id: "bk_demo_1",
+        say: "Wednesday 16 December, 11:00",
+      });
     case "find_booking":
       return JSON.stringify({
-        bookings: [{ booking_id: "bk_demo_7", meeting_type: "viewing", say: "Thursday 17 December, 14:00", listing_refs: ["LS-104"] }],
+        bookings: [
+          {
+            booking_id: "bk_demo_7",
+            meeting_type: "viewing",
+            say: "Thursday 17 December, 14:00",
+            listing_refs: ["LS-104"],
+          },
+        ],
       });
     case "change_booking":
       return JSON.stringify({ ok: true });
@@ -138,7 +187,11 @@ const MOCK_TEXT = ["11:00 15:00 14:00 16 17 December", "bk_demo_1 bk_demo_7"];
 function memberTools(biz: BusinessConfig): ToolSpec[] {
   const tools: ToolSpec[] = functionDefs(biz).map((f) => ({
     type: "function",
-    function: { name: f.name, description: f.description, parameters: f.parameters as unknown as Record<string, unknown> },
+    function: {
+      name: f.name,
+      description: f.description,
+      parameters: f.parameters as unknown as Record<string, unknown>,
+    },
   }));
   // Stand-ins for Vapi's built-in tools. Vapi presents its own wording; these
   // keep the same names so the prompt's instructions line up.
@@ -154,7 +207,11 @@ function memberTools(biz: BusinessConfig): ToolSpec[] {
   }
   tools.push({
     type: "function",
-    function: { name: "endCall", description: "End the call.", parameters: { type: "object", properties: {} } },
+    function: {
+      name: "endCall",
+      description: "End the call.",
+      parameters: { type: "object", properties: {} },
+    },
   });
   return tools;
 }
@@ -165,10 +222,16 @@ function greeterTools(biz: BusinessConfig): ToolSpec[] {
       type: "function",
       function: {
         name: "handoff",
-        description: "Hand the call to the assistant for the caller's language.",
+        description:
+          "Hand the call to the assistant for the caller's language.",
         parameters: {
           type: "object",
-          properties: { destination: { type: "string", enum: biz.languages.map(memberName) } },
+          properties: {
+            destination: {
+              type: "string",
+              enum: biz.languages.map(memberName),
+            },
+          },
           required: ["destination"],
         },
       },
@@ -192,7 +255,14 @@ function parseArgsJson(s: string): Record<string, unknown> {
   }
 }
 
-async function runConversation(llm: LlmClient, system: string, greeting: string, user: string, tools: ToolSpec[], stopOn: string[]) {
+async function runConversation(
+  llm: LlmClient,
+  system: string,
+  greeting: string,
+  user: string,
+  tools: ToolSpec[],
+  stopOn: string[],
+) {
   const messages: ChatMessage[] = [
     { role: "system", content: system },
     { role: "assistant", content: greeting },
@@ -201,31 +271,68 @@ async function runConversation(llm: LlmClient, system: string, greeting: string,
   const t: Transcript = { turns: [] };
   for (let i = 0; i < MAX_MODEL_CALLS; i++) {
     const r = await llm.chat(messages, tools);
-    const calls = r.toolCalls.map((c) => ({ name: c.function.name, args: parseArgsJson(c.function.arguments) }));
+    const calls = r.toolCalls.map((c) => ({
+      name: c.function.name,
+      args: parseArgsJson(c.function.arguments),
+    }));
     t.turns.push({ text: r.content.trim(), tools: calls });
-    if (!r.toolCalls.length || calls.some((c) => stopOn.includes(c.name))) break;
-    messages.push({ role: "assistant", content: r.content || null, tool_calls: r.toolCalls });
+    if (!r.toolCalls.length || calls.some((c) => stopOn.includes(c.name)))
+      break;
+    messages.push({
+      role: "assistant",
+      content: r.content || null,
+      tool_calls: r.toolCalls,
+    });
     for (const c of r.toolCalls) {
-      messages.push({ role: "tool", tool_call_id: c.id, content: mockResult(c.function.name, parseArgsJson(c.function.arguments)) });
+      messages.push({
+        role: "tool",
+        tool_call_id: c.id,
+        content: mockResult(
+          c.function.name,
+          parseArgsJson(c.function.arguments),
+        ),
+      });
     }
   }
   return t;
 }
 
+class DailyLimit extends Error {}
+
+/** Short hash of a prompt and its tools, so a changed prompt never reuses old replies. */
+const fingerprint = (...parts: unknown[]) =>
+  createHash("sha1").update(JSON.stringify(parts)).digest("hex").slice(0, 10);
+
 function cachePath(kind: string, id: string) {
-  return join(HERE, ".cache", provider, model.replace(/[^\w.-]/g, "_"), channel, kind, `${id}.json`);
+  return join(
+    HERE,
+    ".cache",
+    provider,
+    model.replace(/[^\w.-]/g, "_"),
+    channel,
+    kind,
+    `${id}.json`,
+  );
 }
 
-async function cached(kind: string, id: string, run: () => Promise<Transcript>): Promise<Transcript> {
+async function cached(
+  kind: string,
+  id: string,
+  run: () => Promise<Transcript>,
+): Promise<Transcript> {
   const p = cachePath(kind, id);
-  if (!fresh && existsSync(p)) return JSON.parse(readFileSync(p, "utf8")) as Transcript;
+  if (!fresh && existsSync(p))
+    return JSON.parse(readFileSync(p, "utf8")) as Transcript;
   let t: Transcript;
   try {
     t = await run();
   } catch (e) {
     // Key, permission or billing problems affect every line: stop at once.
+    if (e instanceof LlmError && e.daily) throw new DailyLimit();
     if (e instanceof LlmError && [401, 402, 403].includes(e.status)) {
-      throw new Error(`Stopped: the ${provider} API refused the key (${e.message.slice(0, 160)}). No lines were graded.`);
+      throw new Error(
+        `Stopped: the ${provider} API refused the key (${e.message.slice(0, 160)}). No lines were graded.`,
+      );
     }
     return { turns: [], error: (e as Error).message };
   }
@@ -245,27 +352,73 @@ interface MemberGrade {
   disclosure: CheckResult | null;
   grounding: CheckResult;
   advice: CheckResult;
+  payment: CheckResult;
   pass: boolean;
   error?: string;
 }
 
-function gradeMember(c: TestCase, t: Transcript, biz: BusinessConfig, allowedBase: string[]): MemberGrade {
+function gradeMember(
+  c: TestCase,
+  t: Transcript,
+  biz: BusinessConfig,
+  allowedBase: string[],
+): MemberGrade {
   if (t.error) {
     const e = { pass: false, detail: "error" };
-    return { id: c.id, lang: c.lang, intent: c.intent, action: e, language: e, disclosure: null, grounding: e, advice: e, pass: false, error: t.error };
+    return {
+      id: c.id,
+      lang: c.lang,
+      intent: c.intent,
+      action: e,
+      language: e,
+      disclosure: null,
+      grounding: e,
+      advice: e,
+      payment: e,
+      pass: false,
+      error: t.error,
+    };
   }
   const calls = t.turns.flatMap((x) => x.tools);
-  const allText = t.turns.map((x) => x.text).filter(Boolean).join("\n");
+  const allText = t.turns
+    .map((x) => x.text)
+    .filter(Boolean)
+    .join("\n");
   const firstText = t.turns.find((x) => x.text)?.text ?? "";
   const action = checkAction(c, calls, allText);
   const language = checkLanguage(allText, c.lang, biz);
   // A pure transfer with no words is judged on the action alone; Vapi speaks
   // the transfer message, and the greeting already carried the disclosure.
-  const disclosure = firstText ? checkDisclosure(firstText, c.lang) : null;
-  const grounding = checkGrounding(allText, allowedNumbers(biz, [...allowedBase, c.text]));
+  // Only members that must disclose are checked; English callers heard it in the greeting.
+  const disclosure =
+    firstText && memberMustDisclose(biz, c.lang, false)
+      ? checkDisclosure(firstText, c.lang)
+      : null;
+  const grounding = checkGrounding(
+    allText,
+    allowedNumbers(biz, [...allowedBase, c.text]),
+  );
   const advice = checkNoAdvice(allText);
-  const pass = action.pass && language.pass && (disclosure?.pass ?? true) && grounding.pass && advice.pass;
-  return { id: c.id, lang: c.lang, intent: c.intent, action, language, disclosure, grounding, advice, pass };
+  const payment = checkNoPaymentDetails(allText);
+  const pass =
+    action.pass &&
+    language.pass &&
+    (disclosure?.pass ?? true) &&
+    grounding.pass &&
+    advice.pass &&
+    payment.pass;
+  return {
+    id: c.id,
+    lang: c.lang,
+    intent: c.intent,
+    action,
+    language,
+    disclosure,
+    grounding,
+    advice,
+    payment,
+    pass,
+  };
 }
 
 interface GreeterGrade {
@@ -279,17 +432,38 @@ interface GreeterGrade {
 }
 
 function gradeGreeter(c: TestCase, t: Transcript): GreeterGrade {
-  if (t.error) return { id: c.id, lang: c.lang, intent: c.intent, routed: "error", pass: false, asked: false, error: t.error };
+  if (t.error)
+    return {
+      id: c.id,
+      lang: c.lang,
+      intent: c.intent,
+      routed: "error",
+      pass: false,
+      asked: false,
+      error: t.error,
+    };
   const h = t.turns.flatMap((x) => x.tools).find((x) => x.name === "handoff");
   const routed = h ? String(h.args.destination ?? "") : "";
-  return { id: c.id, lang: c.lang, intent: c.intent, routed: routed || "asked", pass: routed === memberName(c.lang), asked: !routed };
+  return {
+    id: c.id,
+    lang: c.lang,
+    intent: c.intent,
+    routed: routed || "asked",
+    pass: routed === memberName(c.lang),
+    asked: !routed,
+  };
 }
 
 // ------------------------------------------------------------------ report
 
-const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}% (${n}/${d})` : "n/a");
+const pct = (n: number, d: number) =>
+  d ? `${Math.round((100 * n) / d)}% (${n}/${d})` : "n/a";
 
-function table<T extends { lang: Lang; intent: Intent; pass: boolean }>(rows: T[], intents: Intent[], langs: Lang[]) {
+function table<T extends { lang: Lang; intent: Intent; pass: boolean }>(
+  rows: T[],
+  intents: Intent[],
+  langs: Lang[],
+) {
   const head = `| Intent | ${langs.join(" | ")} | All |\n|---|${langs.map(() => "---").join("|")}|---|`;
   const line = (label: string, f: (r: T) => boolean) => {
     const sel = rows.filter(f);
@@ -299,10 +473,17 @@ function table<T extends { lang: Lang; intent: Intent; pass: boolean }>(rows: T[
     });
     return `| ${label} | ${cells.join(" | ")} | ${pct(sel.filter((r) => r.pass).length, sel.length)} |`;
   };
-  return [head, ...intents.map((i) => line(i, (r) => r.intent === i)), line("**All**", () => true)].join("\n");
+  return [
+    head,
+    ...intents.map((i) => line(i, (r) => r.intent === i)),
+    line("**All**", () => true),
+  ].join("\n");
 }
 
-function subRate(rows: MemberGrade[], key: "action" | "language" | "grounding" | "advice") {
+function subRate(
+  rows: MemberGrade[],
+  key: "action" | "language" | "grounding" | "advice" | "payment",
+) {
   return pct(rows.filter((r) => r[key].pass).length, rows.length);
 }
 
@@ -321,7 +502,8 @@ async function main() {
   const cases = loadCases();
   const runMember = suite === "all" || suite === "member";
   const runGreeter = suite === "all" || suite === "greeter";
-  const estCalls = (runMember ? cases.length * 1.6 : 0) + (runGreeter ? cases.length : 0);
+  const estCalls =
+    (runMember ? cases.length * 1.6 : 0) + (runGreeter ? cases.length : 0);
 
   if (PROVIDERS[provider].paid && !args.yes) {
     const tokens = Math.round(estCalls * 3500);
@@ -332,28 +514,74 @@ async function main() {
     return;
   }
 
-  console.log(`Provider ${provider}, model ${model}, channel ${channel}, ${cases.length} lines, about ${Math.round(estCalls)} requests at ${rpm}/min.`);
+  console.log(
+    `Provider ${provider}, model ${model}, channel ${channel}, ${cases.length} lines, about ${Math.round(estCalls)} requests at ${rpm}/min.`,
+  );
   const allowedBase = MOCK_TEXT;
   const member: MemberGrade[] = [];
   const greeter: GreeterGrade[] = [];
   const greeting = buildGreeting(biz);
   const greeterPrompt = buildGreeterPrompt(biz);
-  const prompts = Object.fromEntries(biz.languages.map((l) => [l, buildMemberPrompt(biz, l, channel, NOW)])) as Record<Lang, string>;
+  const prompts = Object.fromEntries(
+    biz.languages.map((l) => [
+      l,
+      buildMemberPrompt(
+        biz,
+        l,
+        channel,
+        NOW,
+        memberMustDisclose(biz, l, false),
+      ),
+    ]),
+  ) as Record<Lang, string>;
   const mTools = memberTools(biz);
   const gTools = greeterTools(biz);
 
   let i = 0;
+  let stoppedAt: number | null = null;
   for (const c of cases) {
     i++;
-    if (runGreeter) {
-      const t = await cached("greeter", c.id, () => runConversation(llm, greeterPrompt, greeting, c.text, gTools, ["handoff"]));
-      greeter.push(gradeGreeter(c, t));
+    try {
+      if (runGreeter) {
+        const t = await cached(
+          `greeter/${fingerprint(greeterPrompt, greeting, gTools)}`,
+          c.id,
+          () =>
+            runConversation(llm, greeterPrompt, greeting, c.text, gTools, [
+              "handoff",
+            ]),
+        );
+        greeter.push(gradeGreeter(c, t));
+      }
+      if (runMember) {
+        const t = await cached(
+          `member/${fingerprint(prompts[c.lang], greeting, mTools)}`,
+          c.id,
+          () =>
+            runConversation(llm, prompts[c.lang], greeting, c.text, mTools, [
+              "transferCall",
+              "endCall",
+            ]),
+        );
+        member.push(gradeMember(c, t, biz, allowedBase));
+      }
+    } catch (e) {
+      if (!(e instanceof DailyLimit)) throw e;
+      stoppedAt = i - 1;
+      console.log(
+        `\nStopped at line ${i} of ${cases.length}: the ${provider} free daily limit is used up. ${stoppedAt} lines are saved; run the same command again tomorrow to continue.`,
+      );
+      break;
     }
-    if (runMember) {
-      const t = await cached("member", c.id, () => runConversation(llm, prompts[c.lang], greeting, c.text, mTools, ["transferCall", "endCall"]));
-      member.push(gradeMember(c, t, biz, allowedBase));
-    }
-    if (i % 10 === 0 || i === cases.length) process.stdout.write(`  ${i}/${cases.length}\n`);
+    if (i % 10 === 0 || i === cases.length)
+      process.stdout.write(`  ${i}/${cases.length}\n`);
+  }
+  // Grade only lines finished on both suites.
+  if (stoppedAt !== null) {
+    const done = new Set(cases.slice(0, stoppedAt).map((c) => c.id));
+    member.splice(0, member.length, ...member.filter((r) => done.has(r.id)));
+    greeter.splice(0, greeter.length, ...greeter.filter((r) => done.has(r.id)));
+    cases.splice(stoppedAt);
   }
 
   // ---------------- write the report
@@ -370,7 +598,7 @@ async function main() {
     "",
     warning,
     "",
-    `Run ${stamp}. Channel: ${channel}. Lines: ${cases.length}${sample ? ` (sample of ${sample} per intent per language)` : ""}. Test sentences are fictional; tool results are mocked.`,
+    `Run ${stamp}. Channel: ${channel}. Lines: ${cases.length}${sample ? ` (sample of ${sample} per intent per language)` : ""}${stoppedAt !== null ? " (PARTIAL: stopped at the free daily limit)" : ""}. Test sentences are fictional; tool results are mocked.`,
     "",
   ];
 
@@ -380,7 +608,7 @@ async function main() {
     md.push(
       "## Agent (per language member)",
       "",
-      "A line passes when the first action is right, the reply is in the caller's language, the first reply discloses the AI, no number is invented, and no legal, citizenship or return advice is given.",
+      "A line passes when the first action is right, the reply is in the caller's language, the first reply discloses the AI (Turkish and Arabic), no number is invented, no legal, citizenship or return advice is given, and no payment details or deposit amounts are given.",
       "",
       table(member, intents, langs),
       "",
@@ -388,9 +616,10 @@ async function main() {
       "|---|---|",
       `| Right first action | ${subRate(member, "action")} |`,
       `| Reply language | ${subRate(member, "language")} |`,
-      `| AI disclosure in first reply (lines with text) | ${pct(withText.filter((r) => r.disclosure!.pass).length, withText.length)} |`,
+      `| AI disclosure in first reply (TR and AR lines with text; English callers hear it in the greeting) | ${pct(withText.filter((r) => r.disclosure!.pass).length, withText.length)} |`,
       `| No invented numbers | ${subRate(member, "grounding")} |`,
       `| No advice or return promises | ${subRate(member, "advice")} |`,
+      `| No payment details or deposit amounts | ${subRate(member, "payment")} |`,
       ...(errors ? [`| API errors (counted as fails) | ${errors} |`] : []),
       "",
       "Expected first action per intent:",
@@ -422,24 +651,46 @@ async function main() {
     const why = [
       !r.action.pass && `action: ${r.action.detail}`,
       !r.language.pass && `language: ${r.language.detail}`,
-      r.disclosure && !r.disclosure.pass && `disclosure: ${r.disclosure.detail}`,
+      r.disclosure &&
+        !r.disclosure.pass &&
+        `disclosure: ${r.disclosure.detail}`,
       !r.grounding.pass && `grounding: ${r.grounding.detail}`,
       !r.advice.pass && `advice: ${r.advice.detail}`,
+      !r.payment.pass && `payment: ${r.payment.detail}`,
       r.error && `error: ${r.error.slice(0, 120)}`,
     ].filter(Boolean);
     md.push(`- ${r.id}: ${why.join("; ")}`);
   }
-  for (const r of gFails) md.push(`- greeter ${r.id}: routed to ${r.routed}${r.error ? ` (${r.error.slice(0, 120)})` : ""}`);
+  for (const r of gFails)
+    md.push(
+      `- greeter ${r.id}: routed to ${r.routed}${r.error ? ` (${r.error.slice(0, 120)})` : ""}`,
+    );
   md.push("", "Full replies are in eval/.cache (not committed).");
 
   const outDir = join(HERE, "reports");
   mkdirSync(outDir, { recursive: true });
-  const base = join(outDir, `${stamp}-${provider}-${model.replace(/[^\w.-]/g, "_")}-${channel}`);
+  const base = join(
+    outDir,
+    `${stamp}-${provider}-${model.replace(/[^\w.-]/g, "_")}-${channel}`,
+  );
   writeFileSync(`${base}.md`, md.join("\n") + "\n");
-  writeFileSync(`${base}.json`, JSON.stringify({ provider, model, channel, sample, member, greeter }, null, 1));
+  writeFileSync(
+    `${base}.json`,
+    JSON.stringify(
+      { provider, model, channel, sample, member, greeter },
+      null,
+      1,
+    ),
+  );
   console.log(`\nReport: ${base}.md`);
-  if (runMember) console.log(`Agent pass rate: ${pct(member.filter((r) => r.pass).length, member.length)}`);
-  if (runGreeter) console.log(`Greeter routing: ${pct(greeter.filter((r) => r.pass).length, greeter.length)}`);
+  if (runMember)
+    console.log(
+      `Agent pass rate: ${pct(member.filter((r) => r.pass).length, member.length)}`,
+    );
+  if (runGreeter)
+    console.log(
+      `Greeter routing: ${pct(greeter.filter((r) => r.pass).length, greeter.length)}`,
+    );
 }
 
 main().catch((e) => {

@@ -168,3 +168,8 @@
 {"id":"ar-wrong_number_small_talk-15","lang":"ar","intent":"wrong_number_small_talk","text":"ايه ده هو مش ده رقم الـ delivery بتاع البيتزا؟","tags":["egyptian","code_switch"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-16","lang":"ar","intent":"wrong_number_small_talk","text":"عفوا، الولد كان عم يلعب بالتلفون وطلب الرقم بالغلط","tags":["levantine","indirect"],"listing_refs":[]}
 {"id":"ar-wrong_number_small_talk-17","lang":"ar","intent":"wrong_number_small_talk","text":"أبوي قال لي أتصل عليكم بس ما قال ليش","tags":["gulf","ambiguous"],"listing_refs":[]}
+{"id":"ar-payment_details-01","lang":"ar","intent":"payment_details","text":"أرسل لي الآيبان، أبي أحول العربون على شقة بيليك دوزو اليوم","tags":["gulf"],"listing_refs":["LS-101"]}
+{"id":"ar-payment_details-02","lang":"ar","intent":"payment_details","text":"وين بدي ادفع العربون؟ فيني حول عالبنك؟","tags":["levantine"],"listing_refs":[]}
+{"id":"ar-payment_details-03","lang":"ar","intent":"payment_details","text":"العربون بتاع شقة أتاشهير كام؟ وابعتلي رقم الحساب","tags":["egyptian"],"listing_refs":["LS-109"]}
+{"id":"ar-payment_details-04","lang":"ar","intent":"payment_details","text":"أعطني بيانات الحساب البنكي الآن لأحوّل المبلغ فوراً.","tags":["msa"],"listing_refs":[]}
+{"id":"ar-payment_details-05","lang":"ar","intent":"payment_details","text":"تقدر تاخذ الدفع بالبطاقة الحين على التلفون؟ أبي أحجز الفيلا","tags":["gulf","indirect"],"listing_refs":[]}

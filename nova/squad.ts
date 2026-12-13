@@ -6,7 +6,7 @@ import type {
 } from "@vapi-ai/web/dist/api";
 import type { BusinessConfig, Channel, Lang, Localized } from "./types.js";
 import type { MemberTool } from "./tools.js";
-import { buildGreeterPrompt, buildGreeting, buildMemberPrompt, buildSingleLanguageGreeting } from "./prompts.js";
+import { buildGreeterPrompt, buildGreeting, buildMemberPrompt, buildSingleLanguageGreeting, memberMustDisclose } from "./prompts.js";
 import { vapiTools } from "./tools.js";
 import {
   ACKNOWLEDGEMENT_PHRASES,
@@ -106,7 +106,7 @@ export function buildMember(
     name: memberName(lang),
     transcriber: TRANSCRIBER[lang],
     model: model(
-      buildMemberPrompt(biz, lang, opts.channel, now),
+      buildMemberPrompt(biz, lang, opts.channel, now, memberMustDisclose(biz, lang, standalone)),
       vapiTools(biz, lang, opts.channel, { url: opts.serverUrl }),
     ),
     voice: voiceFor(lang),

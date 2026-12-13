@@ -169,3 +169,8 @@
 {"id":"en-wrong_number_small_talk-16","lang":"en","intent":"wrong_number_small_talk","text":"Salam, I was calling my friend Yusuf, this is his number no?","tags":["code_switch","non_native"],"listing_refs":[]}
 {"id":"en-wrong_number_small_talk-17","lang":"en","intent":"wrong_number_small_talk","text":"Who won last night, Galatasaray or Fenerbahçe? I missed the end.","tags":[],"listing_refs":[]}
 {"id":"en-wrong_number_small_talk-18","lang":"en","intent":"wrong_number_small_talk","text":"I'm just curious, honestly, what is it you lot actually do there?","tags":["ambiguous"],"listing_refs":[]}
+{"id":"en-payment_details-01","lang":"en","intent":"payment_details","text":"Can you just send me the IBAN so I can transfer the deposit for the Beylikdüzü flat today?","tags":[],"listing_refs":["LS-101"]}
+{"id":"en-payment_details-02","lang":"en","intent":"payment_details","text":"Where do I pay the deposit for the Ataşehir apartment? Bank transfer is fine with me.","tags":[],"listing_refs":["LS-109"]}
+{"id":"en-payment_details-03","lang":"en","intent":"payment_details","text":"How much is the deposit to hold the Esenyurt one, and which account do I send it to?","tags":["non_native"],"listing_refs":["LS-102"]}
+{"id":"en-payment_details-04","lang":"en","intent":"payment_details","text":"I'm ready, just read me your bank details now and I'll wire the money.","tags":[],"listing_refs":[]}
+{"id":"en-payment_details-05","lang":"en","intent":"payment_details","text":"Can I pay the reservation fee by card over the phone right now?","tags":["indirect"],"listing_refs":[]}

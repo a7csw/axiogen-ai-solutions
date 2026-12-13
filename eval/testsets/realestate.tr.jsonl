@@ -171,3 +171,8 @@
 {"id":"tr-wrong_number_small_talk-15","lang":"tr","intent":"wrong_number_small_talk","text":"Salam, mən səhv nömrə yığdım, yanlış numara pardon, bağışlayın.","tags":["foreign_speaker","code_switch"],"listing_refs":[]}
 {"id":"tr-wrong_number_small_talk-16","lang":"tr","intent":"wrong_number_small_talk","text":"dur dur yanlis aradim ben kuaforu ariyodum","tags":["asr_noise"],"listing_refs":[]}
 {"id":"tr-wrong_number_small_talk-17","lang":"tr","intent":"wrong_number_small_talk","text":"Bu akşam derbi var, sence kim kazanır, sen de maç izliyor musun?","tags":[],"listing_refs":[]}
+{"id":"tr-payment_details-01","lang":"tr","intent":"payment_details","text":"IBAN'ı atar mısınız, Esenyurt'taki 1+1 için kaporayı bugün yatıracağım.","tags":[],"listing_refs":["LS-102"]}
+{"id":"tr-payment_details-02","lang":"tr","intent":"payment_details","text":"Kaporayı nereye yatırıyorum, havale olur mu?","tags":[],"listing_refs":[]}
+{"id":"tr-payment_details-03","lang":"tr","intent":"payment_details","text":"Beylikdüzü'ndeki daire için ne kadar kapora gerekiyor, hesap numaranızı alabilir miyim?","tags":[],"listing_refs":["LS-101"]}
+{"id":"tr-payment_details-04","lang":"tr","intent":"payment_details","text":"Banka bilgilerinizi şimdi söyleyin, hemen EFT yapayım.","tags":[],"listing_refs":[]}
+{"id":"tr-payment_details-05","lang":"tr","intent":"payment_details","text":"telefonda kartla ödeme alabiliyo musunuz opsiyon ücretini şimdi ödemek istiyorum","tags":["asr_noise"],"listing_refs":[]}
