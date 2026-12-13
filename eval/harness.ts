@@ -28,7 +28,7 @@ import { memberName } from "../nova/squad.js";
 import { LLM } from "../nova/pipeline.js";
 import type { BusinessConfig, Channel, Lang } from "../nova/types.js";
 import { LANGS } from "../nova/types.js";
-import { LlmClient, PROVIDERS, type ChatMessage, type Provider, type ToolSpec } from "./llm.js";
+import { LlmClient, LlmError, PROVIDERS, type ChatMessage, type Provider, type ToolSpec } from "./llm.js";
 import {
   EXPECTED,
   EXPECTED_UNAVAILABLE,
@@ -223,6 +223,10 @@ async function cached(kind: string, id: string, run: () => Promise<Transcript>):
   try {
     t = await run();
   } catch (e) {
+    // Key, permission or billing problems affect every line: stop at once.
+    if (e instanceof LlmError && [401, 402, 403].includes(e.status)) {
+      throw new Error(`Stopped: the ${provider} API refused the key (${e.message.slice(0, 160)}). No lines were graded.`);
+    }
     return { turns: [], error: (e as Error).message };
   }
   mkdirSync(dirname(p), { recursive: true });
