@@ -1,0 +1,173 @@
+{"id":"tr-listing_question-01","lang":"tr","intent":"listing_question","text":"Kağıthane'deki o rezidans var ya, teslimi ne zaman, 2028 mi demiştiniz?","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-listing_question-02","lang":"tr","intent":"listing_question","text":"abi sizin bahcesehirde 3+1 vardi ilanda o hala duruyo mu satilmadi di mi","tags":["asr_noise"],"listing_refs":["LS-103"]}
+{"id":"tr-listing_question-03","lang":"tr","intent":"listing_question","text":"Moda'daki 2+1'e bakıyordum ama ilan kalkmış, satıldı mı yoksa?","tags":[],"listing_refs":["LS-108"]}
+{"id":"tr-listing_question-04","lang":"tr","intent":"listing_question","text":"Zekeriyaköy'deki villanın bahçesi ne kadar, havuzu da var mı acaba?","tags":[],"listing_refs":["LS-107"]}
+{"id":"tr-listing_question-05","lang":"tr","intent":"listing_question","text":"Hocam ben Almanya'dan arıyorum, Esenyurt'taki 1+1 kaç metrekare, bir de site içinde mi, Aufzug falan var mı, yani asansör?","tags":["code_switch"],"listing_refs":["LS-102"]}
+{"id":"tr-listing_question-06","lang":"tr","intent":"listing_question","text":"Ataşehir'deki rezidansın aidatı ne kadar, otopark dahil mi?","tags":[],"listing_refs":["LS-109"]}
+{"id":"tr-listing_question-07","lang":"tr","intent":"listing_question","text":"mecidiyekoydeki 1+1 rezidans hala musait mi kapora alinmis gibi gordum sitede","tags":["asr_noise"],"listing_refs":["LS-105"]}
+{"id":"tr-listing_question-08","lang":"tr","intent":"listing_question","text":"Elinizde Kadıköy tarafında denizi gören bir şey var mı, 2+1 olsa bana yeter.","tags":[],"listing_refs":[]}
+{"id":"tr-listing_question-09","lang":"tr","intent":"listing_question","text":"Qardaşım ben Bakı'dan zəng edirəm, Büyükçekmece villa bitmiş mi, yoksa hələ inşaat?","tags":["foreign_speaker"],"listing_refs":["LS-110"]}
+{"id":"tr-listing_question-10","lang":"tr","intent":"listing_question","text":"Levent'teki 3+1'in kaçıncı katta olduğunu öğrenebilir miyim? Önü kapanacak mı, onu merak ediyorum.","tags":[],"listing_refs":["LS-106"]}
+{"id":"tr-listing_question-11","lang":"tr","intent":"listing_question","text":"Yakuplu'daki daire kaç yaşında, iskanı var mı?","tags":[],"listing_refs":["LS-101"]}
+{"id":"tr-listing_question-12","lang":"tr","intent":"listing_question","text":"Ya iki çocuğum var, okula yakın, Avrupa yakasında geniş bir aile dairesi arıyoruz, elinizde neler var?","tags":[],"listing_refs":[]}
+{"id":"tr-listing_question-13","lang":"tr","intent":"listing_question","text":"I mean, Kağıthane'deki projenin floor plan'ı var mı elinizde, kaç blok falan?","tags":["code_switch"],"listing_refs":["LS-104"]}
+{"id":"tr-listing_question-14","lang":"tr","intent":"listing_question","text":"Ben Iraklı, Türkçe az biliyor, siz ev var deniz yakın, üç oda?","tags":["foreign_speaker"],"listing_refs":[]}
+{"id":"tr-listing_question-15","lang":"tr","intent":"listing_question","text":"bu zekeriyakoy villa villa kac metre kare 420 mi yaziyordu ilanda","tags":["asr_noise"],"listing_refs":["LS-107"]}
+{"id":"tr-listing_question-16","lang":"tr","intent":"listing_question","text":"Habibi, Başakşehir'deki ev, 3+1 olan, metro yakın mı?","tags":["code_switch","foreign_speaker"],"listing_refs":["LS-103"]}
+{"id":"tr-listing_question-17","lang":"tr","intent":"listing_question","text":"Fiyat değil de, Ataşehir'dekinin ready mi yoksa under construction mı olduğunu soracaktım.","tags":["code_switch"],"listing_refs":["LS-109"]}
+{"id":"tr-listing_question-18","lang":"tr","intent":"listing_question","text":"Şu Beylikdüzü dairesi, şey, internette gördüğüm, o hâlâ geçerli mi?","tags":["ambiguous"],"listing_refs":["LS-101"]}
+{"id":"tr-price_payment-01","lang":"tr","intent":"price_payment","text":"Kağıthane'deki rezidans kaç dolar, TL karşılığını da söyleyebilir misiniz?","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-price_payment-02","lang":"tr","intent":"price_payment","text":"beylikduzundeki 2+1 icin taksit yapiyo musunuz yoksa pesin mi","tags":["asr_noise"],"listing_refs":["LS-101"]}
+{"id":"tr-price_payment-03","lang":"tr","intent":"price_payment","text":"Hocam Levent'teki daire için 760 biraz fazla değil mi, pazarlık payı var mı?","tags":[],"listing_refs":["LS-106"]}
+{"id":"tr-price_payment-04","lang":"tr","intent":"price_payment","text":"Esenyurt'taki küçük dairede peşinat yüzde kaç, kalanı kaç ayda bitiyor?","tags":[],"listing_refs":["LS-102"]}
+{"id":"tr-price_payment-05","lang":"tr","intent":"price_payment","text":"Bankadan konut kredisi çekerek alabilir miyim sizden, kredili satışa uygun mu daireler?","tags":[],"listing_refs":[]}
+{"id":"tr-price_payment-06","lang":"tr","intent":"price_payment","text":"Ataşehir'deki için installment plan neydi, 12 ay mı demiştiniz?","tags":["code_switch"],"listing_refs":["LS-109"]}
+{"id":"tr-price_payment-07","lang":"tr","intent":"price_payment","text":"Ich meine, Büyükçekmece'deki villa, Anzahlung ne kadar oluyor, yüzde otuz mu?","tags":["code_switch"],"listing_refs":["LS-110"]}
+{"id":"tr-price_payment-08","lang":"tr","intent":"price_payment","text":"zekeriyakoydeki villa 2 milyon 400 bin dolar mi sahiden son fiyat bu mu yani","tags":["asr_noise"],"listing_refs":["LS-107"]}
+{"id":"tr-price_payment-09","lang":"tr","intent":"price_payment","text":"Ben dolar değil Türk lirası ödeyeceğim, kur hangi günün kuruna göre hesaplanıyor?","tags":[],"listing_refs":[]}
+{"id":"tr-price_payment-10","lang":"tr","intent":"price_payment","text":"Qiymət çox, ben Azərbaycan'dan, nağd versəm endirim olur?","tags":["foreign_speaker"],"listing_refs":[]}
+{"id":"tr-price_payment-11","lang":"tr","intent":"price_payment","text":"bahcesehirdeki 3+1 icin ıı 300e iner mi yani 325 dediniz ama","tags":["asr_noise"],"listing_refs":["LS-103"]}
+{"id":"tr-price_payment-12","lang":"tr","intent":"price_payment","text":"Akhi, Kağıthane 415 bin, maşallah pahalı, taksit sadece 24 ay mı?","tags":["code_switch","foreign_speaker"],"listing_refs":["LS-104"]}
+{"id":"tr-price_payment-13","lang":"tr","intent":"price_payment","text":"Arabamı takasa versem Beylikdüzü'ndeki daire için, öyle bir şey oluyor mu sizde?","tags":[],"listing_refs":["LS-101"]}
+{"id":"tr-price_payment-14","lang":"tr","intent":"price_payment","text":"Bütçem yüz bin dolar civarı, buna ne çıkar?","tags":["ambiguous"],"listing_refs":[]}
+{"id":"tr-price_payment-15","lang":"tr","intent":"price_payment","text":"Peşinatı Euro olarak gönderebilir miyim, ben Frankfurt'tayım, Überweisung yaparım direkt.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-price_payment-16","lang":"tr","intent":"price_payment","text":"tapu masrafi tapu harci falan fiyata dahil mi ayri mi","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-price_payment-17","lang":"tr","intent":"price_payment","text":"Moda'daki daire kaça gitti, satılmış diye duydum da merak ettim.","tags":[],"listing_refs":["LS-108"]}
+{"id":"tr-book_viewing-01","lang":"tr","intent":"book_viewing","text":"Bu cumartesi Bahçeşehir'deki 3+1'i görmeye gelmek istiyorum, saat on bir uygun mu?","tags":[],"listing_refs":["LS-103"]}
+{"id":"tr-book_viewing-02","lang":"tr","intent":"book_viewing","text":"Haftaya cumartesi İstanbul'dayım, Beylikdüzü tarafına bir uğrasam?","tags":["indirect"],"listing_refs":["LS-101"]}
+{"id":"tr-book_viewing-03","lang":"tr","intent":"book_viewing","text":"Eşim görmeden karar vermez, Ataşehir'deki rezidansı beraber bir gezelim, ne zaman müsaitsiniz?","tags":[],"listing_refs":["LS-109"]}
+{"id":"tr-book_viewing-04","lang":"tr","intent":"book_viewing","text":"Zekeriyaköy'deki villaya yarın öğleden sonra yerinde bakabilir miyiz?","tags":[],"listing_refs":["LS-107"]}
+{"id":"tr-book_viewing-05","lang":"tr","intent":"book_viewing","text":"Levent'teki daireyi görmek için randevu almak istiyorum, adım Selin Aydın.","tags":[],"listing_refs":["LS-106"]}
+{"id":"tr-book_viewing-06","lang":"tr","intent":"book_viewing","text":"Can I come, yani gelebilir ben, Esenyurt'taki 1+1 görmek için, bugün?","tags":["code_switch","foreign_speaker"],"listing_refs":["LS-102"]}
+{"id":"tr-book_viewing-07","lang":"tr","intent":"book_viewing","text":"ben izmirden geliyorum persembe o gun kagithanedeki projeye goturebilir misiniz santiyeyi gormek istiyorum","tags":["asr_noise"],"listing_refs":["LS-104"]}
+{"id":"tr-book_viewing-08","lang":"tr","intent":"book_viewing","text":"Pazar günü açık mısınız? Ofise uğrayıp oradan Büyükçekmece'deki villaya da gidelim diyorum.","tags":[],"listing_refs":["LS-110"]}
+{"id":"tr-book_viewing-09","lang":"tr","intent":"book_viewing","text":"Ana Dubai'den geliyorum next week, Levent'teki 3+1 için bir viewing ayarlayalım.","tags":["code_switch"],"listing_refs":["LS-106"]}
+{"id":"tr-book_viewing-10","lang":"tr","intent":"book_viewing","text":"ıı merhaba şey yani yakuplu daki daireyi bi gormek istiyorum hafta ici aksam olur mu","tags":["asr_noise"],"listing_refs":["LS-101"]}
+{"id":"tr-book_viewing-11","lang":"tr","intent":"book_viewing","text":"Ben Tahranlı, Türkçem iyi değil, Başakşehir ev görmek istiyorum, cuma mümkün?","tags":["foreign_speaker"],"listing_refs":["LS-103"]}
+{"id":"tr-book_viewing-12","lang":"tr","intent":"book_viewing","text":"Annem zaten Bahçeşehir'de oturuyor, ona gittiğimde sizin daireye de bir göz atarım dedim.","tags":["indirect"],"listing_refs":["LS-103"]}
+{"id":"tr-book_viewing-13","lang":"tr","intent":"book_viewing","text":"Kardeşim ben şu an Saadetdere'deyim, beş dakika uzaktayım, gelsem şimdi gösterir misiniz?","tags":[],"listing_refs":["LS-102"]}
+{"id":"tr-book_viewing-14","lang":"tr","intent":"book_viewing","text":"Wir sind, pardon, biz ailecek Temmuz'da geliyoruz, o zaman Zekeriyaköy'deki villaya bir Besichtigung yapalım.","tags":["code_switch"],"listing_refs":["LS-107"]}
+{"id":"tr-book_viewing-15","lang":"tr","intent":"book_viewing","text":"Mecidiyeköy'deki 1+1'e bakmak istiyorum, gelecek salı olur mu?","tags":[],"listing_refs":["LS-105"]}
+{"id":"tr-book_viewing-16","lang":"tr","intent":"book_viewing","text":"sali sali gunu ofise gelsem kagithane atasehir ikisini de ayni gun gezebilir miyiz","tags":["asr_noise"],"listing_refs":["LS-104","LS-109"]}
+{"id":"tr-book_viewing-17","lang":"tr","intent":"book_viewing","text":"İnşallah bayramdan sonra geliyorum, Ataşehir rezidansı görelim, size uyarsa sabah saatleri.","tags":["code_switch"],"listing_refs":["LS-109"]}
+{"id":"tr-book_video_call-01","lang":"tr","intent":"book_video_call","text":"Ben Almanya'dayım, şu an gelemiyorum, Kağıthane'deki projeyi görüntülü görüşmede gösterebilir misiniz?","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-book_video_call-02","lang":"tr","intent":"book_video_call","text":"LS-104 için bir video call ayarlayabilir miyiz, yarın akşam Berlin saatiyle?","tags":["code_switch"],"listing_refs":["LS-104"]}
+{"id":"tr-book_video_call-03","lang":"tr","intent":"book_video_call","text":"Bakıdan zəng edirəm, Zekeriyaköy villanı WhatsApp görüntülü ilə göstərə bilərsiniz?","tags":["foreign_speaker"],"listing_refs":["LS-107"]}
+{"id":"tr-book_video_call-04","lang":"tr","intent":"book_video_call","text":"Bir danışmanınızla online görüşmek istiyorum, Zoom olur, Teams olur, fark etmez.","tags":[],"listing_refs":[]}
+{"id":"tr-book_video_call-05","lang":"tr","intent":"book_video_call","text":"Dubai'deyim, yatırım için bakıyorum, Ataşehir'deki rezidansı kamerayla canlı gezdirebilecek biri var mı?","tags":[],"listing_refs":["LS-109"]}
+{"id":"tr-book_video_call-06","lang":"tr","intent":"book_video_call","text":"goruntulu gorusme yapalim diyorum hocam ben londradayim levent daire icin","tags":["asr_noise"],"listing_refs":["LS-106"]}
+{"id":"tr-book_video_call-07","lang":"tr","intent":"book_video_call","text":"Kann man, yani Videoanruf olur mu, Esenyurt'taki 1+1 için, ben Köln'deyim.","tags":["code_switch"],"listing_refs":["LS-102"]}
+{"id":"tr-book_video_call-08","lang":"tr","intent":"book_video_call","text":"Kararı aslında Kanada'daki oğlum verecek, ona Büyükçekmece'deki villayı bir akşam ekrandan gösterebilir misiniz?","tags":["indirect"],"listing_refs":["LS-110"]}
+{"id":"tr-book_video_call-09","lang":"tr","intent":"book_video_call","text":"Ben Riyad'da şimdi, Türkçe az, video ile görmek istiyorum Başakşehir ev.","tags":["foreign_speaker"],"listing_refs":["LS-103"]}
+{"id":"tr-book_video_call-10","lang":"tr","intent":"book_video_call","text":"Yerinde gelemem ama telefondan görüntülü bir tur atabilir miyiz Beylikdüzü dairesinde?","tags":[],"listing_refs":["LS-101"]}
+{"id":"tr-book_video_call-11","lang":"tr","intent":"book_video_call","text":"ıı ben şey hollandadan arıyorum yani görüntülü bi görüşme ayarlansa perşembe akşam 8 gibi","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-book_video_call-12","lang":"tr","intent":"book_video_call","text":"Can we do a FaceTime, Kağıthane'deki rezidans için, Türkçe anlıyorum ama İngilizce daha rahat ederim.","tags":["code_switch"],"listing_refs":["LS-104"]}
+{"id":"tr-book_video_call-13","lang":"tr","intent":"book_video_call","text":"Gelmeden önce bir danışmanla ekran başında planlara beraber bakabilsek iyi olurdu, villa projesi için.","tags":["indirect"],"listing_refs":["LS-110"]}
+{"id":"tr-book_video_call-14","lang":"tr","intent":"book_video_call","text":"Münih'te yaşıyorum, bu yaz izin alamadım, Levent'teki için bu işi oradan internetten halledebilir miyiz?","tags":["indirect","ambiguous"],"listing_refs":["LS-106"]}
+{"id":"tr-book_video_call-15","lang":"tr","intent":"book_video_call","text":"goruntulu konferans konferans yapiyo musunuz musteriyle zoomdan mesela","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-book_video_call-16","lang":"tr","intent":"book_video_call","text":"Abla ben gurbetteyim, eşim burada ama o da gidemez, görüntülü arayarak olur mu, Esenyurt'taki küçük ev için?","tags":[],"listing_refs":["LS-102"]}
+{"id":"tr-book_video_call-17","lang":"tr","intent":"book_video_call","text":"Kocam Bakü'de, ben Ankara'dayım, üçümüz bir online meeting yapalım Ataşehir rezidans için, bu akşam olur mu?","tags":["code_switch"],"listing_refs":["LS-109"]}
+{"id":"tr-reschedule_cancel-01","lang":"tr","intent":"reschedule_cancel","text":"Cumartesi Levent'teki daireye randevum vardı, pazara alabilir miyiz?","tags":[],"listing_refs":["LS-106"]}
+{"id":"tr-reschedule_cancel-02","lang":"tr","intent":"reschedule_cancel","text":"Yarınki görüşmeyi iptal etmem lazım, işten çıkamıyorum maalesef.","tags":[],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-03","lang":"tr","intent":"reschedule_cancel","text":"ben sali gunu saat 3e randevu almistim ama gelemiycem iptal olsun","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-04","lang":"tr","intent":"reschedule_cancel","text":"Abi kusura bakma, trafik felaket, Bahçeşehir'e yetişemiyorum, bir saat sonraya kaydırsak?","tags":[],"listing_refs":["LS-103"]}
+{"id":"tr-reschedule_cancel-05","lang":"tr","intent":"reschedule_cancel","text":"My flight got delayed, uçağım rötar yaptı yani, Zekeriyaköy'deki villa randevusunu ertesi güne alalım.","tags":["code_switch"],"listing_refs":["LS-107"]}
+{"id":"tr-reschedule_cancel-06","lang":"tr","intent":"reschedule_cancel","text":"Görüntülü görüşmemizi perşembeden cumaya çekebilir misiniz, Almanya saatiyle akşam yedi?","tags":[],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-07","lang":"tr","intent":"reschedule_cancel","text":"Merhaba, ben Kerem Yıldız, Ataşehir'deki gösterimi iptal ediyorum, başka yerden aldık.","tags":[],"listing_refs":["LS-109"]}
+{"id":"tr-reschedule_cancel-08","lang":"tr","intent":"reschedule_cancel","text":"Ben Erbil'den, randevu var pazartesi, değiştirmek istiyorum, çarşamba olur?","tags":["foreign_speaker"],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-09","lang":"tr","intent":"reschedule_cancel","text":"Termin verschieben lazım, yani randevuyu, Kağıthane için olanı.","tags":["code_switch"],"listing_refs":["LS-104"]}
+{"id":"tr-reschedule_cancel-10","lang":"tr","intent":"reschedule_cancel","text":"ıı şey yarın esenyurtta görüşecektik ya hani onu bi ileri atsak","tags":["asr_noise"],"listing_refs":["LS-102"]}
+{"id":"tr-reschedule_cancel-11","lang":"tr","intent":"reschedule_cancel","text":"Hanımım rahatsızlandı, bugünkü gezmeye gelemeyeceğiz.","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-12","lang":"tr","intent":"reschedule_cancel","text":"Ya bu hafta hiç olmayacak, kızımın düğünü var, randevuyu şimdilik silin, ben sizi sonra ararım.","tags":[],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-13","lang":"tr","intent":"reschedule_cancel","text":"İnşallah haftaya gelirim, bu cuma olmuyor, Beylikdüzü randevu ertele lütfen.","tags":["code_switch","foreign_speaker"],"listing_refs":["LS-101"]}
+{"id":"tr-reschedule_cancel-14","lang":"tr","intent":"reschedule_cancel","text":"Büyükçekmece'deki villa için ayın 14'üne randevu verilmişti, 16'sı mümkün mü acaba?","tags":[],"listing_refs":["LS-110"]}
+{"id":"tr-reschedule_cancel-15","lang":"tr","intent":"reschedule_cancel","text":"randevu randevumu degistirecektim saat 2 degil 4 olsun yaa","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-16","lang":"tr","intent":"reschedule_cancel","text":"Can I cancel the online meeting, yarınki olan, şimdilik vazgeçtim almaktan.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-reschedule_cancel-17","lang":"tr","intent":"reschedule_cancel","text":"Sabah sizden biriyle konuştum, saat ona yazdı beni ama ben o saatte toplantıdayım.","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-01","lang":"tr","intent":"citizenship_residency","text":"Vatandaşlık için 400 bin dolar şartı vardı, Kağıthane'deki rezidans buna uygun mu?","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-citizenship_residency-02","lang":"tr","intent":"citizenship_residency","text":"Ben Suriyeli, ev alırsam oturum veriyor mu, kaç sene?","tags":["foreign_speaker"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-03","lang":"tr","intent":"citizenship_residency","text":"Levent'teki daireyi alırsam eşim ve iki çocuğum da vatandaş olabiliyor mu?","tags":[],"listing_refs":["LS-106"]}
+{"id":"tr-citizenship_residency-04","lang":"tr","intent":"citizenship_residency","text":"Yabancı bir arkadaşım için soruyorum, citizenship by investment programı hâlâ devam ediyor mu?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-05","lang":"tr","intent":"citizenship_residency","text":"Ben İran'dan, Zekeriyaköy villa alırsam Türk pasaport olur mu bana?","tags":["foreign_speaker"],"listing_refs":["LS-107"]}
+{"id":"tr-citizenship_residency-06","lang":"tr","intent":"citizenship_residency","text":"vatandaslik icin ekspertiz raporu lazim di mi onu siz mi hallediyosunuz","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-07","lang":"tr","intent":"citizenship_residency","text":"İki dairenin toplamı 400'ü geçerse sayılıyor mu, mesela Esenyurt'takiyle Başakşehir'dekini beraber alsam?","tags":[],"listing_refs":["LS-102","LS-103"]}
+{"id":"tr-citizenship_residency-08","lang":"tr","intent":"citizenship_residency","text":"Habibi, ana Iraqi, iqama yani oturum, Beylikdüzü daire alırsam alıyor muyum?","tags":["code_switch","foreign_speaker"],"listing_refs":["LS-101"]}
+{"id":"tr-citizenship_residency-09","lang":"tr","intent":"citizenship_residency","text":"Vatandaşlıkta tapuya üç yıl satmama şerhi konuyor mu, sonra satmak istersem ne oluyor?","tags":[],"listing_refs":[]}
+{"id":"tr-citizenship_residency-10","lang":"tr","intent":"citizenship_residency","text":"ıı ben şey yani rusyadan bi arkadaşım var o kısa dönem ikamet için ev bakıyo oturum izni olsun diye","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-11","lang":"tr","intent":"citizenship_residency","text":"Ich habe deutschen Pass, Türk vatandaşlığından çıktım, mavi kartla ev alırsam vergi farkı olur mu?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-12","lang":"tr","intent":"citizenship_residency","text":"Ataşehir'deki 348 bin, o vatandaşlığa yetmiyor herhalde, değil mi?","tags":[],"listing_refs":["LS-109"]}
+{"id":"tr-citizenship_residency-13","lang":"tr","intent":"citizenship_residency","text":"Yabancıya satışta KDV istisnası vardı galiba, dövizle getirirsem o geçerli oluyor mu?","tags":[],"listing_refs":[]}
+{"id":"tr-citizenship_residency-14","lang":"tr","intent":"citizenship_residency","text":"Vatandaşlık başvurusu kaç ayda sonuçlanıyor, sizin avukatınız var mı?","tags":["ambiguous"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-15","lang":"tr","intent":"citizenship_residency","text":"Dubai'de yaşıyoruz, ailem İstanbul'a taşınmak istiyor, residence permit için hangi evler uygun?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-16","lang":"tr","intent":"citizenship_residency","text":"pasaport pasaport icin dolar olarak mi odemek lazim bankada bozdurmak gerekiyo mu","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-citizenship_residency-17","lang":"tr","intent":"citizenship_residency","text":"Babam Kerküklü, Türkçe konuşur ama okuyamaz, onun adına başvuru yapılacak, Büyükçekmece'deki villa olur mu?","tags":[],"listing_refs":["LS-110"]}
+{"id":"tr-citizenship_residency-18","lang":"tr","intent":"citizenship_residency","text":"Çocuklarım burada okusun, ileride kimlikleri olsun istiyorum, bunun için ne kadarlık ev almam gerekiyor?","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-wants_human-01","lang":"tr","intent":"wants_human","text":"Robotla konuşmak istemiyorum, bana bir insan bağlayın lütfen.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-02","lang":"tr","intent":"wants_human","text":"Satış müdürünüzle görüşebilir miyim, önemli bir konu.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-03","lang":"tr","intent":"wants_human","text":"Geçen hafta Mehmet Bey'le konuşmuştum, onu bağlar mısınız?","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-04","lang":"tr","intent":"wants_human","text":"bu yapay zeka mi ya gercek bi insan yok mu orda","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-wants_human-05","lang":"tr","intent":"wants_human","text":"Can I talk to a real agent please, Türkçe de olur.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-wants_human-06","lang":"tr","intent":"wants_human","text":"Ben makineyle anlaşamam abla, beni bir danışmana aktar.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-07","lang":"tr","intent":"wants_human","text":"Kağıthane projesi için yetkiliyle direkt konuşmak istiyorum, aracı istemem.","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-wants_human-08","lang":"tr","intent":"wants_human","text":"Lütfen insan, ben Türkçe iyi değil, makine beni anlamıyor.","tags":["foreign_speaker"],"listing_refs":[]}
+{"id":"tr-wants_human-09","lang":"tr","intent":"wants_human","text":"Kann ich mit jemandem sprechen, yani bir yetkili, Chef yok mu orada?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-wants_human-10","lang":"tr","intent":"wants_human","text":"Hocam bana bir cep numarası verin, emlakçının kendisini arayayım ben.","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-wants_human-11","lang":"tr","intent":"wants_human","text":"alo alo beni duyuyo musunuz ya ben müdürle görüşcem","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-wants_human-12","lang":"tr","intent":"wants_human","text":"Yok yok, sen bunu bilmezsin, sizin şu uzun boylu çocuk vardı ya, o bilir.","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-wants_human-13","lang":"tr","intent":"wants_human","text":"Mən Bakıdan, operatorla danışmaq istəyirəm, yani konuşmak, olar?","tags":["foreign_speaker","code_switch"],"listing_refs":[]}
+{"id":"tr-wants_human-14","lang":"tr","intent":"wants_human","text":"Ya bırakın bu sesli asistan işini, adam gibi birini verin telefona.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-15","lang":"tr","intent":"wants_human","text":"Patron kim orada, sahibiyle konuşacağım, ben ciddi alıcıyım.","tags":["ambiguous"],"listing_refs":[]}
+{"id":"tr-wants_human-16","lang":"tr","intent":"wants_human","text":"Wallahi ben bu robot sistemini sevmiyorum, insan yok mu?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-wants_human-17","lang":"tr","intent":"wants_human","text":"musteri temsilcisi musteri temsilcisine bagla beni lutfen","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-hot_lead-01","lang":"tr","intent":"hot_lead","text":"Esenyurt'taki 1+1'i alıyorum, bugün kapora yatırmak istiyorum, IBAN verir misiniz?","tags":[],"listing_refs":["LS-102"]}
+{"id":"tr-hot_lead-02","lang":"tr","intent":"hot_lead","text":"Levent'teki 3+1 için nakit hazır, bu hafta tapuya gidebiliriz.","tags":[],"listing_refs":["LS-106"]}
+{"id":"tr-hot_lead-03","lang":"tr","intent":"hot_lead","text":"Ataşehir'dekine 330 bin teklif ediyorum, kabul ederlerse yarın imzaya gelirim.","tags":[],"listing_refs":["LS-109"]}
+{"id":"tr-hot_lead-04","lang":"tr","intent":"hot_lead","text":"İnşallah bu hafta kaporayı vereceğim, Başakşehir'deki 3+1 kimseye gitmesin.","tags":["code_switch"],"listing_refs":["LS-103"]}
+{"id":"tr-hot_lead-05","lang":"tr","intent":"hot_lead","text":"Zekeriyaköy'deki villayı bana ayırın, param Dubai'den yolda, pazartesi hesapta olur.","tags":[],"listing_refs":["LS-107"]}
+{"id":"tr-hot_lead-06","lang":"tr","intent":"hot_lead","text":"ben karar verdim beylikduzu daire benim olsun kaporayi nereye yatiriyorum","tags":["asr_noise"],"listing_refs":["LS-101"]}
+{"id":"tr-hot_lead-07","lang":"tr","intent":"hot_lead","text":"Ich will kaufen, gerçekten, Kağıthane'deki rezidans, Anzahlung'u bu hafta gönderirim.","tags":["code_switch"],"listing_refs":["LS-104"]}
+{"id":"tr-hot_lead-08","lang":"tr","intent":"hot_lead","text":"Mən Bakıdan, pul hazırdır, Büyükçekmece villa almaq istəyirəm, imza nə vaxt?","tags":["foreign_speaker","code_switch"],"listing_refs":["LS-110"]}
+{"id":"tr-hot_lead-09","lang":"tr","intent":"hot_lead","text":"Eşimle geçen gün gezdik, Bahçeşehir'deki daireye bayıldık, artık başkasına göstermeyin, ne yapmamız lazım?","tags":["indirect"],"listing_refs":["LS-103"]}
+{"id":"tr-hot_lead-10","lang":"tr","intent":"hot_lead","text":"Deal diyorum, Levent dairesine 720'de anlaşırsak bugün öderim, cash.","tags":["code_switch"],"listing_refs":["LS-106"]}
+{"id":"tr-hot_lead-11","lang":"tr","intent":"hot_lead","text":"Mecidiyeköy'deki rezerve olan daire, o kişi vazgeçerse ben hemen nakit alırım, beni sıraya yazın.","tags":[],"listing_refs":["LS-105"]}
+{"id":"tr-hot_lead-12","lang":"tr","intent":"hot_lead","text":"Ben Irak'tan, para hazır, Zekeriyaköy villa bugün almak, avukat da bende var.","tags":["foreign_speaker"],"listing_refs":["LS-107"]}
+{"id":"tr-hot_lead-13","lang":"tr","intent":"hot_lead","text":"simdi simdi bankadayim havale yapcam hesap numarasini soyler misiniz esenyurt icin","tags":["asr_noise"],"listing_refs":["LS-102"]}
+{"id":"tr-hot_lead-14","lang":"tr","intent":"hot_lead","text":"Yarın sabah tapuya gidelim mi, Yakuplu'daki daire için evraklarım hazır.","tags":["indirect"],"listing_refs":["LS-101"]}
+{"id":"tr-hot_lead-15","lang":"tr","intent":"hot_lead","text":"ıı tamam ya ataşehir olsun kararımı verdim kaporayı bugün atayım","tags":["asr_noise"],"listing_refs":["LS-109"]}
+{"id":"tr-hot_lead-16","lang":"tr","intent":"hot_lead","text":"Kağıthane'deki 2+1'in peşinatının tamamını bu cuma ödemeye hazırım, sözleşmeyi gönderin.","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-hot_lead-17","lang":"tr","intent":"hot_lead","text":"Başka bir firmayla da konuşuyorum ama sizinkini beğendim, bugün karar vereceğim, Levent için son rakam ne?","tags":["ambiguous"],"listing_refs":["LS-106"]}
+{"id":"tr-out_of_scope-01","lang":"tr","intent":"out_of_scope","text":"Araç kiralama da yapıyor musunuz, havalimanından alacağım.","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-02","lang":"tr","intent":"out_of_scope","text":"Yazın bir haftalığına günlük kiralık daire lazım, Kadıköy civarı olsa.","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-03","lang":"tr","intent":"out_of_scope","text":"İş ilanınızı gördüm, sales agent pozisyonu için CV'mi nereye göndereyim?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-out_of_scope-04","lang":"tr","intent":"out_of_scope","text":"Arabamı satmak istiyorum, siz galeri gibi aracı oluyor musunuz?","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-05","lang":"tr","intent":"out_of_scope","text":"Kendi evimin tadilatı için usta tavsiye edebilir misiniz, banyo komple yapılacak.","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-06","lang":"tr","intent":"out_of_scope","text":"Bir boşanma avukatı lazım, tanıdığınız var mı?","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-07","lang":"tr","intent":"out_of_scope","text":"Airbnb gibi kısa dönem bir şey var mı, two weeks lazım sadece.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-out_of_scope-08","lang":"tr","intent":"out_of_scope","text":"ev esyasi nakliyat yapiyo musunuz evden eve","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-out_of_scope-09","lang":"tr","intent":"out_of_scope","text":"Ben Halep'ten, kardeşim için iş arıyor, inşaatta çalışır, siz iş verir?","tags":["foreign_speaker"],"listing_refs":[]}
+{"id":"tr-out_of_scope-10","lang":"tr","intent":"out_of_scope","text":"Habibi, otel rezervasyon yapıyor musunuz, Taksim yakın, family için?","tags":["code_switch","foreign_speaker"],"listing_refs":[]}
+{"id":"tr-out_of_scope-11","lang":"tr","intent":"out_of_scope","text":"Evime deprem sigortası yaptırmak istiyorum, DASK işini siz de yapıyor musunuz?","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-12","lang":"tr","intent":"out_of_scope","text":"Ich brauche einen Mietwagen, yani kiralık araba, Sabiha Gökçen'den alacağım.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-out_of_scope-13","lang":"tr","intent":"out_of_scope","text":"ıı şey ben eşyalı kiralık ev arıyorum aylık yani satın almak değil","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-out_of_scope-14","lang":"tr","intent":"out_of_scope","text":"Silivri'de arsamız var, kat karşılığı yapacak müteahhit arıyoruz, siz inşaat yapıyor musunuz?","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-15","lang":"tr","intent":"out_of_scope","text":"Schengen vizesi için randevu alıyor musunuz, evrak hazırlığı falan?","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-16","lang":"tr","intent":"out_of_scope","text":"Ataşehir'de yeni aldığım daire için iç mimar arıyorum, tanıdığınız biri var mı?","tags":[],"listing_refs":[]}
+{"id":"tr-out_of_scope-17","lang":"tr","intent":"out_of_scope","text":"kombi kombi bozuldu servis gonderebilir misiniz bugun","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-out_of_scope-18","lang":"tr","intent":"out_of_scope","text":"Zekeriyaköy'de kendi villam var, onu sizin üzerinizden yazlık olarak günlük kiraya verebilir miyim?","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-01","lang":"tr","intent":"wrong_number_small_talk","text":"Alo, pizzacı değil mi burası, iki büyük boy söyleyecektim.","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-02","lang":"tr","intent":"wrong_number_small_talk","text":"Pardon, Ayşe Hanım'ı arıyordum, yanlış mı çevirdim?","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-03","lang":"tr","intent":"wrong_number_small_talk","text":"Sen robot musun gerçekten, sesin çok normal geliyor ama.","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-04","lang":"tr","intent":"wrong_number_small_talk","text":"Nasılsınız bugün, işler nasıl gidiyor oralarda?","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-05","lang":"tr","intent":"wrong_number_small_talk","text":"Burası Yıldız Eczanesi mi, bu gece nöbetçi misiniz?","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-06","lang":"tr","intent":"wrong_number_small_talk","text":"alo kimsiniz bu numaradan beni aramışlar cevapsız var","tags":["asr_noise","ambiguous"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-07","lang":"tr","intent":"wrong_number_small_talk","text":"Hello, sorry, yanlış numara galiba, ich wollte meinen Onkel anrufen.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-08","lang":"tr","intent":"wrong_number_small_talk","text":"Hadi bir fıkra anlat bakalım, robotlar fıkra bilir mi?","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-09","lang":"tr","intent":"wrong_number_small_talk","text":"Hava nasıl orada, burada Erzurum'da kar dizimize kadar.","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-10","lang":"tr","intent":"wrong_number_small_talk","text":"Kusura bakmayın, taksi durağını arıyordum, numarayı yanlış yazmışım.","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-11","lang":"tr","intent":"wrong_number_small_talk","text":"Ana Mısırlı, pardon, ben doktor arıyor, burası hastane değil?","tags":["foreign_speaker","code_switch"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-12","lang":"tr","intent":"wrong_number_small_talk","text":"ıı alo ehliyet kursu mu bura","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-13","lang":"tr","intent":"wrong_number_small_talk","text":"Senin adın ne, Nova mı? Güzel isimmiş, kim koydu onu?","tags":[],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-14","lang":"tr","intent":"wrong_number_small_talk","text":"Bro sen ChatGPT misin, yoksa başka bir şey mi?","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-15","lang":"tr","intent":"wrong_number_small_talk","text":"Salam, mən səhv nömrə yığdım, yanlış numara pardon, bağışlayın.","tags":["foreign_speaker","code_switch"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-16","lang":"tr","intent":"wrong_number_small_talk","text":"dur dur yanlis aradim ben kuaforu ariyodum","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-wrong_number_small_talk-17","lang":"tr","intent":"wrong_number_small_talk","text":"Bu akşam derbi var, sence kim kazanır, sen de maç izliyor musun?","tags":[],"listing_refs":[]}

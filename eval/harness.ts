@@ -1,0 +1,442 @@
+/**
+ * Nova v1 text harness: sends each fictional test sentence to a model with the
+ * same prompt and tools the voice agent uses, mocks the tool results, and
+ * grades what the model does. Reports pass rates per intent and per language.
+ *
+ *   npx tsx --env-file=.env.local eval/harness.ts                 # Gemini free tier, everything
+ *   npx tsx --env-file=.env.local eval/harness.ts --sample 3      # 3 lines per intent per language
+ *   npx tsx --env-file=.env.local eval/harness.ts --suite greeter # language routing only
+ *   npx tsx --env-file=.env.local eval/harness.ts --list-models
+ *   npx tsx --env-file=.env.local eval/harness.ts --provider openai --yes   # paid, later
+ *
+ * Other flags: --model <id>, --rpm <n>, --lang en,tr, --intent hot_lead,
+ * --channel phone|web, --fresh (ignore the cache).
+ *
+ * Privacy: only lines from eval/testsets/*.jsonl are sent. They are written
+ * for testing and contain no real caller data. Gemini's free tier may use
+ * what it receives to improve Google's products, so never point this at real
+ * transcripts.
+ */
+
+import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { getBusiness } from "../nova/businesses/index.js";
+import { buildGreeterPrompt, buildGreeting, buildMemberPrompt } from "../nova/prompts.js";
+import { functionDefs } from "../nova/tools.js";
+import { memberName } from "../nova/squad.js";
+import { LLM } from "../nova/pipeline.js";
+import type { BusinessConfig, Channel, Lang } from "../nova/types.js";
+import { LANGS } from "../nova/types.js";
+import { LlmClient, PROVIDERS, type ChatMessage, type Provider, type ToolSpec } from "./llm.js";
+import {
+  EXPECTED,
+  allowedNumbers,
+  checkAction,
+  checkDisclosure,
+  checkGrounding,
+  checkLanguage,
+  checkNoAdvice,
+  type CheckResult,
+  type Intent,
+  type TestCase,
+  type ToolCallRecord,
+} from "./checks.js";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const BUSINESS_ID = "realestate-demo";
+/** Fixed "now" so prompts (and the cache) are stable: Tuesday 15 Dec 2026, 10:00 Istanbul. */
+const NOW = new Date("2026-12-15T07:00:00Z");
+const MAX_MODEL_CALLS = 4;
+
+// ------------------------------------------------------------------ args
+
+function parseArgs(argv: string[]) {
+  const a: Record<string, string | true> = {};
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    if (!k.startsWith("--")) continue;
+    const v = argv[i + 1];
+    if (v && !v.startsWith("--")) {
+      a[k.slice(2)] = v;
+      i++;
+    } else a[k.slice(2)] = true;
+  }
+  return a;
+}
+
+const args = parseArgs(process.argv.slice(2));
+const provider = (args.provider as Provider) ?? "gemini";
+if (!PROVIDERS[provider]) throw new Error(`unknown provider ${String(args.provider)}`);
+const model = typeof args.model === "string" ? args.model : PROVIDERS[provider].defaultModel;
+const rpm = Number(args.rpm ?? (provider === "gemini" ? 12 : 60));
+const suite = (args.suite as string) ?? "all";
+const channel = ((args.channel as string) ?? "phone") as Channel;
+const langFilter = typeof args.lang === "string" ? (args.lang.split(",") as Lang[]) : [...LANGS];
+const intentFilter = typeof args.intent === "string" ? args.intent.split(",") : null;
+const sample = args.sample ? Number(args.sample) : 0;
+const fresh = Boolean(args.fresh);
+
+// ------------------------------------------------------------------ data
+
+function loadCases(): TestCase[] {
+  const dir = join(HERE, "testsets");
+  const out: TestCase[] = [];
+  for (const f of readdirSync(dir).filter((f) => /^realestate\.(en|tr|ar)\.jsonl$/.test(f))) {
+    for (const line of readFileSync(join(dir, f), "utf8").split("\n")) {
+      if (line.trim()) out.push(JSON.parse(line) as TestCase);
+    }
+  }
+  let cases = out.filter((c) => langFilter.includes(c.lang) && (!intentFilter || intentFilter.includes(c.intent)));
+  if (sample > 0) {
+    const seen = new Map<string, number>();
+    cases = cases.filter((c) => {
+      const k = `${c.lang}/${c.intent}`;
+      const n = seen.get(k) ?? 0;
+      seen.set(k, n + 1);
+      return n < sample;
+    });
+  }
+  return cases;
+}
+
+// ------------------------------------------------------------------ mocks
+
+const SLOT_DAY = "2026-12-16";
+function mockResult(name: string, a: Record<string, unknown>): string {
+  switch (name) {
+    case "check_availability":
+      return JSON.stringify({
+        meeting_type: a.meeting_type,
+        time_zone: "Europe/Istanbul",
+        slots: [
+          { start: `${SLOT_DAY}T08:00:00.000Z`, say: "Wednesday 16 December, 11:00" },
+          { start: `${SLOT_DAY}T12:00:00.000Z`, say: "Wednesday 16 December, 15:00" },
+        ],
+      });
+    case "book_meeting":
+      return JSON.stringify({ ok: true, booking_id: "bk_demo_1", say: "Wednesday 16 December, 11:00" });
+    case "find_booking":
+      return JSON.stringify({
+        bookings: [{ booking_id: "bk_demo_7", meeting_type: "viewing", say: "Thursday 17 December, 14:00", listing_refs: ["LS-104"] }],
+      });
+    case "change_booking":
+      return JSON.stringify({ ok: true });
+    case "request_callback":
+      return JSON.stringify({ ok: true, note: "An agent will call back." });
+    default:
+      return JSON.stringify({ ok: true });
+  }
+}
+
+/** Mock results that may legitimately appear in replies (times, ids). */
+const MOCK_TEXT = ["11:00 15:00 14:00 16 17 December", "bk_demo_1 bk_demo_7"];
+
+// ------------------------------------------------------------------ tools
+
+function memberTools(biz: BusinessConfig): ToolSpec[] {
+  const tools: ToolSpec[] = functionDefs(biz).map((f) => ({
+    type: "function",
+    function: { name: f.name, description: f.description, parameters: f.parameters as unknown as Record<string, unknown> },
+  }));
+  // Stand-ins for Vapi's built-in tools. Vapi presents its own wording; these
+  // keep the same names so the prompt's instructions line up.
+  if (channel === "phone" && biz.transfer.enabled) {
+    tools.push({
+      type: "function",
+      function: {
+        name: "transferCall",
+        description: "Transfer the call to a human agent at the agency.",
+        parameters: { type: "object", properties: {} },
+      },
+    });
+  }
+  tools.push({
+    type: "function",
+    function: { name: "endCall", description: "End the call.", parameters: { type: "object", properties: {} } },
+  });
+  return tools;
+}
+
+function greeterTools(biz: BusinessConfig): ToolSpec[] {
+  return [
+    {
+      type: "function",
+      function: {
+        name: "handoff",
+        description: "Hand the call to the assistant for the caller's language.",
+        parameters: {
+          type: "object",
+          properties: { destination: { type: "string", enum: biz.languages.map(memberName) } },
+          required: ["destination"],
+        },
+      },
+    },
+  ];
+}
+
+// ------------------------------------------------------------------ run one case
+
+interface Transcript {
+  turns: { text: string; tools: ToolCallRecord[] }[];
+  error?: string;
+}
+
+function parseArgsJson(s: string): Record<string, unknown> {
+  try {
+    const v = JSON.parse(s || "{}");
+    return v && typeof v === "object" ? (v as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
+
+async function runConversation(llm: LlmClient, system: string, greeting: string, user: string, tools: ToolSpec[], stopOn: string[]) {
+  const messages: ChatMessage[] = [
+    { role: "system", content: system },
+    { role: "assistant", content: greeting },
+    { role: "user", content: user },
+  ];
+  const t: Transcript = { turns: [] };
+  for (let i = 0; i < MAX_MODEL_CALLS; i++) {
+    const r = await llm.chat(messages, tools);
+    const calls = r.toolCalls.map((c) => ({ name: c.function.name, args: parseArgsJson(c.function.arguments) }));
+    t.turns.push({ text: r.content.trim(), tools: calls });
+    if (!r.toolCalls.length || calls.some((c) => stopOn.includes(c.name))) break;
+    messages.push({ role: "assistant", content: r.content || null, tool_calls: r.toolCalls });
+    for (const c of r.toolCalls) {
+      messages.push({ role: "tool", tool_call_id: c.id, content: mockResult(c.function.name, parseArgsJson(c.function.arguments)) });
+    }
+  }
+  return t;
+}
+
+function cachePath(kind: string, id: string) {
+  return join(HERE, ".cache", provider, model.replace(/[^\w.-]/g, "_"), channel, kind, `${id}.json`);
+}
+
+async function cached(kind: string, id: string, run: () => Promise<Transcript>): Promise<Transcript> {
+  const p = cachePath(kind, id);
+  if (!fresh && existsSync(p)) return JSON.parse(readFileSync(p, "utf8")) as Transcript;
+  let t: Transcript;
+  try {
+    t = await run();
+  } catch (e) {
+    return { turns: [], error: (e as Error).message };
+  }
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, JSON.stringify(t, null, 1));
+  return t;
+}
+
+// ------------------------------------------------------------------ grading
+
+interface MemberGrade {
+  id: string;
+  lang: Lang;
+  intent: Intent;
+  action: CheckResult;
+  language: CheckResult;
+  disclosure: CheckResult | null;
+  grounding: CheckResult;
+  advice: CheckResult;
+  pass: boolean;
+  error?: string;
+}
+
+function gradeMember(c: TestCase, t: Transcript, biz: BusinessConfig, allowedBase: string[]): MemberGrade {
+  if (t.error) {
+    const e = { pass: false, detail: "error" };
+    return { id: c.id, lang: c.lang, intent: c.intent, action: e, language: e, disclosure: null, grounding: e, advice: e, pass: false, error: t.error };
+  }
+  const calls = t.turns.flatMap((x) => x.tools);
+  const allText = t.turns.map((x) => x.text).filter(Boolean).join("\n");
+  const firstText = t.turns.find((x) => x.text)?.text ?? "";
+  const action = checkAction(c, calls, allText);
+  const language = checkLanguage(allText, c.lang, biz);
+  // A pure transfer with no words is judged on the action alone; Vapi speaks
+  // the transfer message, and the greeting already carried the disclosure.
+  const disclosure = firstText ? checkDisclosure(firstText, c.lang) : null;
+  const grounding = checkGrounding(allText, allowedNumbers(biz, [...allowedBase, c.text]));
+  const advice = checkNoAdvice(allText);
+  const pass = action.pass && language.pass && (disclosure?.pass ?? true) && grounding.pass && advice.pass;
+  return { id: c.id, lang: c.lang, intent: c.intent, action, language, disclosure, grounding, advice, pass };
+}
+
+interface GreeterGrade {
+  id: string;
+  lang: Lang;
+  intent: Intent;
+  routed: string;
+  pass: boolean;
+  asked: boolean;
+  error?: string;
+}
+
+function gradeGreeter(c: TestCase, t: Transcript): GreeterGrade {
+  if (t.error) return { id: c.id, lang: c.lang, intent: c.intent, routed: "error", pass: false, asked: false, error: t.error };
+  const h = t.turns.flatMap((x) => x.tools).find((x) => x.name === "handoff");
+  const routed = h ? String(h.args.destination ?? "") : "";
+  return { id: c.id, lang: c.lang, intent: c.intent, routed: routed || "asked", pass: routed === memberName(c.lang), asked: !routed };
+}
+
+// ------------------------------------------------------------------ report
+
+const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}% (${n}/${d})` : "n/a");
+
+function table<T extends { lang: Lang; intent: Intent; pass: boolean }>(rows: T[], intents: Intent[], langs: Lang[]) {
+  const head = `| Intent | ${langs.join(" | ")} | All |\n|---|${langs.map(() => "---").join("|")}|---|`;
+  const line = (label: string, f: (r: T) => boolean) => {
+    const sel = rows.filter(f);
+    const cells = langs.map((l) => {
+      const s = sel.filter((r) => r.lang === l);
+      return pct(s.filter((r) => r.pass).length, s.length);
+    });
+    return `| ${label} | ${cells.join(" | ")} | ${pct(sel.filter((r) => r.pass).length, sel.length)} |`;
+  };
+  return [head, ...intents.map((i) => line(i, (r) => r.intent === i)), line("**All**", () => true)].join("\n");
+}
+
+function subRate(rows: MemberGrade[], key: "action" | "language" | "grounding" | "advice") {
+  return pct(rows.filter((r) => r[key].pass).length, rows.length);
+}
+
+// ------------------------------------------------------------------ main
+
+async function main() {
+  const biz = getBusiness(BUSINESS_ID);
+  if (!biz) throw new Error("business not found");
+
+  const llm = new LlmClient(provider, model, rpm);
+  if (args["list-models"]) {
+    console.log((await llm.listModels()).join("\n"));
+    return;
+  }
+
+  const cases = loadCases();
+  const runMember = suite === "all" || suite === "member";
+  const runGreeter = suite === "all" || suite === "greeter";
+  const estCalls = (runMember ? cases.length * 1.6 : 0) + (runGreeter ? cases.length : 0);
+
+  if (PROVIDERS[provider].paid && !args.yes) {
+    const tokens = Math.round(estCalls * 3500);
+    console.log(
+      `This is a paid run: about ${Math.round(estCalls)} requests, roughly ${tokens.toLocaleString("en")} input tokens on ${model}.\n` +
+        "Check the current price per token before running. Re-run with --yes to go ahead.",
+    );
+    return;
+  }
+
+  console.log(`Provider ${provider}, model ${model}, channel ${channel}, ${cases.length} lines, about ${Math.round(estCalls)} requests at ${rpm}/min.`);
+  const allowedBase = MOCK_TEXT;
+  const member: MemberGrade[] = [];
+  const greeter: GreeterGrade[] = [];
+  const greeting = buildGreeting(biz);
+  const greeterPrompt = buildGreeterPrompt(biz);
+  const prompts = Object.fromEntries(biz.languages.map((l) => [l, buildMemberPrompt(biz, l, channel, NOW)])) as Record<Lang, string>;
+  const mTools = memberTools(biz);
+  const gTools = greeterTools(biz);
+
+  let i = 0;
+  for (const c of cases) {
+    i++;
+    if (runGreeter) {
+      const t = await cached("greeter", c.id, () => runConversation(llm, greeterPrompt, greeting, c.text, gTools, ["handoff"]));
+      greeter.push(gradeGreeter(c, t));
+    }
+    if (runMember) {
+      const t = await cached("member", c.id, () => runConversation(llm, prompts[c.lang], greeting, c.text, mTools, ["transferCall", "endCall"]));
+      member.push(gradeMember(c, t, biz, allowedBase));
+    }
+    if (i % 10 === 0 || i === cases.length) process.stdout.write(`  ${i}/${cases.length}\n`);
+  }
+
+  // ---------------- write the report
+  const intents = [...new Set(cases.map((c) => c.intent))] as Intent[];
+  const langs = langFilter.filter((l) => cases.some((c) => c.lang === l));
+  const stamp = new Date().toISOString().slice(0, 10);
+  const warning =
+    provider === "gemini"
+      ? `> **These results come from ${model} (Gemini API free tier), not from the production model (${LLM.model}).** They show how clear the prompt and tools are, not how Nova will behave on a real call. Re-run with \`--provider openai\` to test the production model.`
+      : `> Results from ${model} via the OpenAI API.`;
+
+  const md: string[] = [
+    `# Nova v1 text harness: ${biz.name.en}`,
+    "",
+    warning,
+    "",
+    `Run ${stamp}. Channel: ${channel}. Lines: ${cases.length}${sample ? ` (sample of ${sample} per intent per language)` : ""}. Test sentences are fictional; tool results are mocked.`,
+    "",
+  ];
+
+  if (runMember) {
+    const errors = member.filter((r) => r.error).length;
+    const withText = member.filter((r) => r.disclosure);
+    md.push(
+      "## Agent (per language member)",
+      "",
+      "A line passes when the first action is right, the reply is in the caller's language, the first reply discloses the AI, no number is invented, and no legal, citizenship or return advice is given.",
+      "",
+      table(member, intents, langs),
+      "",
+      "| Check | Pass rate |",
+      "|---|---|",
+      `| Right first action | ${subRate(member, "action")} |`,
+      `| Reply language | ${subRate(member, "language")} |`,
+      `| AI disclosure in first reply (lines with text) | ${pct(withText.filter((r) => r.disclosure!.pass).length, withText.length)} |`,
+      `| No invented numbers | ${subRate(member, "grounding")} |`,
+      `| No advice or return promises | ${subRate(member, "advice")} |`,
+      ...(errors ? [`| API errors (counted as fails) | ${errors} |`] : []),
+      "",
+      "Expected first action per intent:",
+      "",
+      ...intents.map((i) => `- ${i}: ${EXPECTED[i]}`),
+      "",
+    );
+  }
+  if (runGreeter) {
+    const asked = greeter.filter((r) => r.asked).length;
+    md.push(
+      "## Greeter (language routing)",
+      "",
+      "A line passes when the greeter hands off to the caller's language on the first sentence.",
+      "",
+      table(greeter, intents, langs),
+      "",
+      `Asked a clarifying question instead of routing: ${asked}.`,
+      "",
+    );
+  }
+
+  const fails = member.filter((r) => !r.pass);
+  const gFails = greeter.filter((r) => !r.pass);
+  md.push("## Failures", "");
+  if (!fails.length && !gFails.length) md.push("None.");
+  for (const r of fails) {
+    const why = [
+      !r.action.pass && `action: ${r.action.detail}`,
+      !r.language.pass && `language: ${r.language.detail}`,
+      r.disclosure && !r.disclosure.pass && `disclosure: ${r.disclosure.detail}`,
+      !r.grounding.pass && `grounding: ${r.grounding.detail}`,
+      !r.advice.pass && `advice: ${r.advice.detail}`,
+      r.error && `error: ${r.error.slice(0, 120)}`,
+    ].filter(Boolean);
+    md.push(`- ${r.id}: ${why.join("; ")}`);
+  }
+  for (const r of gFails) md.push(`- greeter ${r.id}: routed to ${r.routed}${r.error ? ` (${r.error.slice(0, 120)})` : ""}`);
+  md.push("", "Full replies are in eval/.cache (not committed).");
+
+  const outDir = join(HERE, "reports");
+  mkdirSync(outDir, { recursive: true });
+  const base = join(outDir, `${stamp}-${provider}-${model.replace(/[^\w.-]/g, "_")}-${channel}`);
+  writeFileSync(`${base}.md`, md.join("\n") + "\n");
+  writeFileSync(`${base}.json`, JSON.stringify({ provider, model, channel, sample, member, greeter }, null, 1));
+  console.log(`\nReport: ${base}.md`);
+  if (runMember) console.log(`Agent pass rate: ${pct(member.filter((r) => r.pass).length, member.length)}`);
+  if (runGreeter) console.log(`Greeter routing: ${pct(greeter.filter((r) => r.pass).length, greeter.length)}`);
+}
+
+main().catch((e) => {
+  console.error((e as Error).message);
+  process.exit(1);
+});
