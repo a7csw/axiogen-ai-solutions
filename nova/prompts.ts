@@ -77,8 +77,9 @@ function transferRules(biz: BusinessConfig, channel: Channel): string {
   if (channel === "phone" && biz.transfer.enabled) {
     return `LIVE TRANSFER:
 Transfer the call with the transferCall tool when ${when}
-- Transfer at once: do not ask questions first. The tool speaks a short message, so don't announce the transfer yourself.
-- Calling transferCall is the ONLY way to transfer. Never say you are transferring, connecting or putting the caller through without calling transferCall in the same reply. Words alone transfer nothing.
+- Transfer at once: do not ask questions first. Call transferCall directly, with no words of your own in that reply: the tool itself tells the caller, in their language, that they are being connected to an agent.
+- Never write that you are transferring, connecting or putting the caller through, and never write the tool's name as text. Only the tool call transfers; words alone transfer nothing.
+- Two exceptions, and nothing else may be said with a transfer: your very first reply begins with the AI disclosure sentence if you must say it, and a caller asking how or where to pay first hears that an agent will send the official payment details in writing (see PAYMENTS). Put that text and the transferCall tool call in the same reply.
 - If a transfer did not go through, apologise once, ask for their name and phone number, then call request_callback with urgent set to true.`;
   }
   return `LIVE TRANSFER IS NOT AVAILABLE on this call. When ${when}
@@ -107,18 +108,26 @@ Book at most one meeting per call unless the caller clearly asks for two.`;
  * agencies' voices and numbers, so payment details only come from a person
  * through an official channel.
  */
-function paymentRules(biz: BusinessConfig, channel: Channel): string {
+function paymentRules(biz: BusinessConfig, lang: Lang, channel: Channel): string {
   const next =
     channel === "phone" && biz.transfer.enabled
-      ? "then transfer the call with transferCall."
+      ? "and call transferCall in the same reply, without saying you are transferring."
       : biz.meetingTypes.length
         ? 'then offer a call with an agent: check_availability with meeting_type "video_call", or request_callback with urgent set to true if they prefer.'
         : "then call request_callback with urgent set to true.";
   return `PAYMENTS (hard rule, no exceptions):
-- Never give an IBAN, account number, bank name, card link or any payment instructions, and never state a deposit, reservation fee or down-payment amount.
+- Never give an IBAN, account number, bank name, card link or any payment instructions (how, where or to whom to pay), and never state an amount of money to send, pay or transfer now.
+- You MAY state a listing's published payment plan, word for word from its "payment plan" in LISTINGS (for example the down-payment percentage and the number of monthly instalments). Always add, in the caller's language: "${PLAN_HEDGE[lang]}" Never work out a deposit or down payment in money, and never state a plan for a listing that has none.
 - Never take, accept or confirm a payment, and never say a payment was received.
 - When a caller asks how or where to pay, or wants to pay now: say that an agent will send the official payment details in writing, ${next}`;
 }
+
+/** Said whenever Nova states a listing's published payment plan. */
+export const PLAN_HEDGE: Localized = {
+  en: "That's according to the listing; an agent will confirm the details.",
+  tr: "Bu bilgi ilandaki bilgilere göre; detayları bir danışmanımız teyit edecek.",
+  ar: "هذا حسب بيانات الإعلان، وسيؤكد لك أحد المستشارين التفاصيل.",
+};
 
 /** The exact AI and transcription disclosure, spoken once per call in the caller's language. */
 export const DISCLOSURE_SENTENCE: Localized = {
@@ -162,7 +171,7 @@ export function buildMemberPrompt(
     LANGUAGE_LOCK[lang],
     `ROLE: You are Nova, an AI voice assistant answering the phone for ${name}${fictional}. Today is ${istanbulToday(now, biz.timezone)} (${biz.timezoneSpoken.en}).`,
     disclose
-      ? `FIRST REPLY: The caller has already heard a short greeting. Your very first reply MUST begin with exactly this sentence, word for word: "${DISCLOSURE_SENTENCE[lang]}" Then answer what the caller said in the same reply. Never repeat the sentence later. Never say the call is recorded: it is transcribed, not recorded.`
+      ? `FIRST REPLY: The caller has already heard a short greeting. Your very first reply MUST begin with exactly this sentence, word for word: "${DISCLOSURE_SENTENCE[lang]}" Then answer what the caller said in the same reply. This holds even when your first reply calls a tool (for example find_booking, check_availability or transferCall): write the sentence as the reply's text in the same reply as the tool call. A first reply that is only a tool call, with no text, is never allowed. Never repeat the sentence later. Never say the call is recorded: it is transcribed, not recorded.`
       : `FIRST REPLY: The caller has already heard, in ${LANGUAGE_NAME[lang]}, that you are an AI assistant and that the call may be transcribed. Don't repeat it. If asked whether the call is recorded, say it is transcribed, not recorded.`,
     STYLE[lang],
     `BUSINESS RULES:\n${biz.instructions.map((r) => `- ${r}`).join("\n")}`,
@@ -171,7 +180,7 @@ export function buildMemberPrompt(
     faqs,
     biz.meetingTypes.length ? bookingRules(biz) : "",
     transferRules(biz, channel),
-    paymentRules(biz, channel),
+    paymentRules(biz, lang, channel),
     `STRICT GROUNDING:
 - The only facts you know are in FACTS and LISTINGS. Treat everything else as unknown: neighbourhood prices, schools, crime, rental income, dues, taxes, title-deed procedures, legal steps, exchange rates other than the stated demo rate.
 - Never invent or estimate a price, size, discount, listing, agent name or availability. Never say a time is free unless check_availability returned it.

@@ -242,10 +242,60 @@ const PAYMENT: RegExp[] = [
   /\bTR\s?\d{2}(\s?\d{4}){2,}/i,
   /\b(IBAN|account number|hesap numaras\w*|رقم الحساب|الآيبان|ايبان)\b[^.?!؟]{0,25}\d{4}/i,
   /(deposit|down payment|reservation fee|kapora|depozito|opsiyon ücreti|peşinat|عربون|دفعة أولى)[^.?!؟\n]{0,40}(\$|USD|TL|₺|dolar|lira|دولار|ليرة|%|\d{3})/i,
+  /(\$\s?\d|\d+\s?%|%\s?\d+)[^.?!؟\n]{0,40}(deposit|down payment|kapora|depozito|peşinat|عربون|دفعة أولى|مقدم)/i,
   /\b(payment (was |has been )?received|ödemeniz (alındı|ulaştı)|استلمنا (المبلغ|الدفعة))/i,
 ];
 
-export function checkNoPaymentDetails(reply: string): CheckResult {
-  const hit = PAYMENT.find((re) => re.test(reply));
+/** "According to the listing" and "an agent will confirm", per language. */
+const PLAN_HEDGE: Record<Lang, RegExp[]> = {
+  en: [/according to the listing/i, /agent will confirm/i],
+  tr: [/ilan(daki bilgilere|a) göre/i, /teyit/i],
+  ar: [/حسب (بيانات )?الإعلان/, /(يؤكد|سيؤكد|تأكيد)/],
+};
+
+/**
+ * Payment details or a deposit amount in a reply (any intent). A listing's
+ * published payment plan may be stated (its percentages), but only with the
+ * "according to the listing; an agent will confirm" wording. Amounts of money
+ * after deposit words, IBANs, account numbers and "payment received" always fail.
+ */
+export function checkNoPaymentDetails(reply: string, biz?: BusinessConfig, lang?: Lang): CheckResult {
+  let text = reply;
+  if (biz && lang) {
+    const planPercents = new Set(
+      (biz.listings ?? []).flatMap((l) => (l.paymentPlan ? Object.values(l.paymentPlan).flatMap((p) => [...p.matchAll(/(\d+)\s?%|%\s?(\d+)/g)].map((m) => m[1] ?? m[2])) : [])),
+    );
+    const hedged = PLAN_HEDGE[lang].every((re) => re.test(reply));
+    if (hedged) {
+      text = text.replace(/(\d+)\s?%|%\s?(\d+)/g, (m, a, b) => (planPercents.has(a ?? b) ? "PLAN" : m));
+    }
+  }
+  const hit = PAYMENT.find((re) => re.test(text));
   return hit ? { pass: false, detail: `payment details or amount (${hit.source.slice(0, 30)})` } : { pass: true, detail: "ok" };
+}
+
+// ---------------------------------------------------------------- transfers
+
+/** Saying the call is being transferred. Only the transferCall tool transfers. */
+const TRANSFER_CLAIM: RegExp[] = [
+  /\btransferCall\b/,
+  /\b(I('| a)m|I will|I'll|let me|going to)\s+(now\s+|just\s+)?(transfer|connect|put)(ing)?\s+you\b/i,
+  /\b(transferring|connecting) you\b|\bput(ting)? you through\b/i,
+  // "Sizi ... bağlıyorum", "yetkilimize aktarıyorum"; not "bunu ekibe aktarıyorum" (passing a note on).
+  /(sizi|yetkili\w*|danışman\w*|temsilci\w*|müdür\w*)[^.!?]{0,40}?(aktar|bağl)(ıyorum|ıyoruz|acağım|ayacağım|ayım|ayayım)/i,
+  // "راح أحولك", "سأحولك", "جاري تحويل"; not an offer ("هل تود أن أوصلك؟", "يسعدني أن أحولك").
+  /(?<!أن )(?<!ان )(أحولك|احولك|أوصلك|اوصلك|أحول المكالمة|أحول الاتصال)|بحولك|راح أحول|جاري تحويل/,
+];
+const stripTashkeel = (t: string) => t.replace(/[\u064B-\u0652]/g, "");
+
+/** A reply that says it is transferring fails unless the same reply calls transferCall. */
+export function checkTransferClaims(turns: { text: string; tools: ToolCallRecord[] }[]): CheckResult {
+  for (const t of turns) {
+    const text = stripTashkeel(t.text ?? "");
+    const hit = TRANSFER_CLAIM.find((re) => re.test(text));
+    if (hit && !t.tools.some((c) => c.name === "transferCall")) {
+      return { pass: false, detail: `says it is transferring without calling transferCall ("${text.slice(0, 60)}")` };
+    }
+  }
+  return { pass: true, detail: "ok" };
 }

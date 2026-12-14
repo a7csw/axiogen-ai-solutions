@@ -20,7 +20,7 @@ Related: [voice test on a Vercel preview](preview-voice-test.md), [privacy and r
 | `api/_lib/` | Cal.com v2 client, time helpers, tool handlers, email, call verification |
 | `src/pages/NovaEstateDemo.tsx` | `/demo/novaestate` |
 | `scripts/calcom-setup.ts` | Creates the two hidden Cal.com event types (dry run by default) |
-| `eval/` | Test sets (514 fictional lines, EN/TR/AR) and the text harness |
+| `eval/` | Test sets (529 fictional lines, EN/TR/AR) and the text harness |
 
 Typecheck everything with `npm run typecheck` (site and server).
 
@@ -37,6 +37,9 @@ Typecheck everything with `npm run typecheck` (site and server).
 | Transfer | Phone only, to `TRANSFER_TEST_NUMBER`; if it fails, an urgent callback request | Transfers do not work on web calls |
 | Summary email | Gmail SMTP (Workspace app password) to `SUMMARY_EMAIL_TO` | No new paid service |
 | Test harness | Gemini API free tier by default; OpenAI later with `--provider openai` | Zero budget. Gemini results are not production results |
+| Payments | Never an IBAN, bank details, an amount to send now, or how or where to pay; never accepts a payment. A listing's published payment plan may be stated, with "according to the listing; an agent will confirm the details" | Fraud risk; the plan is public listing data |
+| Transfers | Nova calls `transferCall` without announcing it; the tool says "connecting you to an agent" in the caller's language | The model sometimes announced a transfer without calling the tool |
+| AI disclosure | Turkish and Arabic members say the exact disclosure sentence in their first reply, even when that reply calls a tool | English callers hear it in the greeting |
 | Istanbul | Named on `/demo/novaestate` only | The rest of the site stays region-neutral |
 | Auto-detection claim | Not on the page until real test calls confirm routing works | Honesty rule |
 
@@ -99,6 +102,14 @@ Previews are protected, so Vapi cannot reach the webhook without a bypass:
    npx tsx --env-file=.env.local eval/harness.ts --sample 2          # quick check, ~120 lines
    npx tsx --env-file=.env.local eval/harness.ts                     # everything
    ```
+   Re-run only the lines that failed in a report, or only the lines a report did not grade:
+   ```bash
+   npx tsx --env-file=.env.local eval/harness.ts --suite member  --failed    eval/reports/<report>.json
+   npx tsx --env-file=.env.local eval/harness.ts --suite greeter --failed    eval/reports/<report>.json
+   npx tsx --env-file=.env.local eval/harness.ts --remaining eval/reports/<report>.json
+   npx tsx --env-file=.env.local eval/harness.ts --cached-only   # grade saved replies, no requests
+   ```
+   The free tier allows 500 requests a day per model; at the limit the run stops cleanly and grades what is saved.
    Reports go to `eval/reports/`. Replies are cached in `eval/.cache/` (not committed), so a stopped run resumes. Add `--model <id>` if the default Gemini model is not on the list.
 3. **Page.** `npm run dev`, then open `/demo/novaestate`. The squad endpoint works locally. Tool calls need a public webhook, so set `NOVA_PUBLIC_BASE_URL` to the preview URL.
 4. **Web test calls** (Vapi credit: at most 5 short calls). Try "All three" with an English, a Turkish and an Arabic opening, then book a viewing. Afterwards check the Cal.com booking, the summary email and the reply delays (see the summary's call info).
@@ -108,9 +119,11 @@ Previews are protected, so Vapi cannot reach the webhook without a bypass:
 Each line passes only if all of these hold:
 - the first action is right for the intent (see the report);
 - the reply is in the caller's language;
-- the first reply discloses the AI;
+- the first reply discloses the AI (Turkish and Arabic), even when it also calls a tool;
 - no number is used that isn't in the listings, the facts or the mocked tool results;
-- no citizenship thresholds, eligibility statements or return figures are given.
+- no citizenship thresholds, eligibility statements or return figures are given;
+- no IBAN, account number, amount to pay or "payment received" (a published payment plan passes only with the "according to the listing" wording);
+- no reply says it is transferring unless the same reply calls `transferCall`.
 
 The greeter suite checks that the first sentence routes to the right language.
 
