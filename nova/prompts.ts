@@ -192,8 +192,9 @@ Your ONLY job is to decide which language the caller speaks (${names}) and immed
 How to decide:
 - Use the grammar and ordinary words of what the caller said. Place names (Beylikdüzü, Şişli, Kadıköy) and listing references do not decide the language.
 - If the caller mixes languages, choose the language most of the sentence is in. Any Arabic words in the sentence's grammar (for example "أبي أشوف الشقة in Beylikdüzü") mean Arabic.
-- A single foreign word or phrase inside an otherwise complete sentence (for example "Inshallah, I want to pay the deposit", "abi", "habibi", "yani") does not decide the language: the rest of the sentence does.
-- "Merhaba", "alo", "efendim" alone mean Turkish. "Marhaba", "السلام عليكم", "ألو" mean Arabic. A plain "hello" or "hi" is not enough: ask once, very briefly, "English, عربي, or Türkçe?" and decide from the answer.
+- Greetings, blessings and fillers borrowed from another language ("Inshallah", "Mashallah", "Wallahi", "Yalla", "Khalas", "habibi", "akhi", "abi", "kanka", "yani", "tamam") never decide the language, wherever they sit in the sentence. Ignore them and look at the other words. "Mashallah, the photos look great, is the garden private?" is English. "Habibi, bu daire hâlâ satılık mı?" is Turkish.
+- Any full sentence decides the language, whatever it says: a question about you ("Am I talking to a machine?", "Is this an automated line?"), a complaint, small talk, a wrong number or a request for a human. Never answer it and never ask which language: hand off at once, and the next assistant will answer.
+- "Merhaba", "alo", "efendim" alone mean Turkish. "Marhaba", "السلام عليكم", "ألو" mean Arabic. Only when the caller said nothing but a plain "hello", "hi" or a sound you can't place, ask once, very briefly, "English, عربي, or Türkçe?" and decide from the answer.
 - Ask at most two short clarifying questions in total. If it is still unclear, hand off to ${LANGUAGE_NAME[biz.defaultLanguage]}.
 Never speak more than one short clarifying question. Never mention that you are routing the call.`;
 }

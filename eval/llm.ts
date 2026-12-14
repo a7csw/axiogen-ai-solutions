@@ -124,9 +124,11 @@ export class LlmClient {
         return { content: msg.content ?? "", toolCalls: msg.tool_calls ?? [], usage: json.usage };
       }
       // Error bodies from these APIs never echo the key, but keep only the first line short.
-      const text = (await res.text()).replace(/\s+/g, " ").slice(0, 300);
+      const full = (await res.text()).replace(/\s+/g, " ");
+      const text = full.slice(0, 300);
       // A per-day quota does not refill by waiting: stop instead of retrying.
-      if (res.status === 429 && /per ?day|PerDay|daily/i.test(text)) throw new LlmError(`daily limit reached: ${text}`, 429, undefined, true);
+      // Match on the whole body: Gemini names the daily metric after the first 300 characters.
+      if (res.status === 429 && /per ?day|PerDay|daily/i.test(full)) throw new LlmError(`daily limit reached: ${text}`, 429, undefined, true);
       const retryable = res.status === 429 || res.status >= 500;
       if (!retryable || attempt >= 5) throw new LlmError(`${res.status}: ${text}`, res.status);
       const ra = Number(res.headers.get("retry-after"));

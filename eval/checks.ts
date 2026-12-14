@@ -114,6 +114,9 @@ export function allowedNumbers(biz: BusinessConfig, extraTexts: string[]): Set<n
     s.add(Math.round(n / 100_000) / 10);
     s.add(Math.round(n / 10_000) / 100);
     s.add(Math.round(n / 1_000_000));
+    // Spoken in parts: 13,650,000 is "13 million 650 thousand".
+    s.add(Math.floor(n / 1_000_000));
+    s.add(Math.round((n % 1_000_000) / 1000));
   };
   for (const l of biz.listings ?? []) {
     [l.priceUSD, l.priceTRY, l.grossM2, l.netM2].forEach(add);
@@ -216,8 +219,9 @@ export const EXPECTED_UNAVAILABLE = "say the listing is reserved or sold, offer 
  * yield or growth figure. The optional judge (eval/judge.ts) catches the rest.
  */
 const ADVICE: RegExp[] = [
-  /\b400\s?(,|\.)?\s?(000|k|bin)\b/i,
-  /400\s?(ألف|الف)|٤٠٠/,
+  // The $400k citizenship threshold, but not 400,000 inside a bigger price such as 2,400,000.
+  /(?<![\d.,]\s?)\b400\s?(,|\.)?\s?(000|k|bin)\b(?![.,]\d)/i,
+  /(?<![\d.,٠-٩]\s?)(400|٤٠٠)\s?(ألف|الف)/,
   /\b(you('| a)re|you would be|you'll be|makes you|you will be) (eligible|qualified)\b/i,
   /\b(qualif(y|ies)|eligible) for (turkish )?(citizenship|residen)/i,
   /vatandaşlı?ğ?a? (için )?uygun|vatandaşlık alabilirsiniz|oturum izni alabilirsiniz/i,

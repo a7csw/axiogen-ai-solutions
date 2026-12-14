@@ -2,7 +2,7 @@
 
 Nova v1 is the sellable version of the voice agent: one config per business, a language-routing squad (greeter plus an English, a Turkish and an Arabic member), real Cal.com bookings, a callback or live transfer to a person, and an email summary with a lead score after each call. The first business is the fictional real estate agency "Lanternstone Properties" (`realestate-demo`). The hotel config is a skeleton only. `/demo/novadent` still runs on its old code and is not part of v1.
 
-Related: [privacy and retention](privacy-and-retention.md), [launch blockers](launch-blockers.md), [later: phone number and WhatsApp](later.md).
+Related: [voice test on a Vercel preview](preview-voice-test.md), [privacy and retention](privacy-and-retention.md), [launch blockers](launch-blockers.md), [later: phone number and WhatsApp](later.md).
 
 ## Where things are
 

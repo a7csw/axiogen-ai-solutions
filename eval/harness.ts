@@ -6,6 +6,8 @@
  *   npx tsx --env-file=.env.local eval/harness.ts                 # Gemini free tier, everything
  *   npx tsx --env-file=.env.local eval/harness.ts --sample 3      # 3 lines per intent per language
  *   npx tsx --env-file=.env.local eval/harness.ts --suite greeter # language routing only
+ *   npx tsx --env-file=.env.local eval/harness.ts --cached-only   # grade saved replies, no requests
+ *   npx tsx --env-file=.env.local eval/harness.ts --failed eval/reports/<report>.json  # only lines that failed there
  *   npx tsx --env-file=.env.local eval/harness.ts --list-models
  *   npx tsx --env-file=.env.local eval/harness.ts --provider openai --yes   # paid, later
  *
@@ -103,6 +105,26 @@ const intentFilter =
   typeof args.intent === "string" ? args.intent.split(",") : null;
 const sample = args.sample ? Number(args.sample) : 0;
 const fresh = Boolean(args.fresh);
+/** --ids a,b,c runs only those lines; --failed <report.json> runs only the lines that failed there. */
+const idFilter: Set<string> | null = (() => {
+  if (typeof args.ids === "string") return new Set(args.ids.split(","));
+  if (typeof args.failed === "string") {
+    const r = JSON.parse(readFileSync(args.failed, "utf8")) as {
+      member?: { id: string; pass: boolean }[];
+      greeter?: { id: string; pass: boolean }[];
+    };
+    return new Set(
+      [
+        ...(suite === "greeter" ? [] : (r.member ?? [])),
+        ...(suite === "member" ? [] : (r.greeter ?? [])),
+      ]
+        .filter((x) => !x.pass)
+        .map((x) => x.id),
+    );
+  }
+  return null;
+})();
+const reportTag = idFilter ? "-rerun" : "";
 
 // ------------------------------------------------------------------ data
 
@@ -119,7 +141,8 @@ function loadCases(): TestCase[] {
   let cases = out.filter(
     (c) =>
       langFilter.includes(c.lang) &&
-      (!intentFilter || intentFilter.includes(c.intent)),
+      (!intentFilter || intentFilter.includes(c.intent)) &&
+      (!idFilter || idFilter.has(c.id)),
   );
   if (sample > 0) {
     const seen = new Map<string, number>();
@@ -537,52 +560,60 @@ async function main() {
   const mTools = memberTools(biz);
   const gTools = greeterTools(biz);
 
+  // After the daily limit (or with --cached-only) no new requests are made:
+  // lines already in the cache are still graded, the rest wait for the next run.
   let i = 0;
-  let stoppedAt: number | null = null;
+  let limitHit = Boolean(args["cached-only"]);
+  let limitLine: number | null = null;
+  const gKind = `greeter/${fingerprint(greeterPrompt, greeting, gTools)}`;
+  const mKind = (l: Lang) => `member/${fingerprint(prompts[l], greeting, mTools)}`;
+  const inCache = (c: TestCase) =>
+    (!runGreeter || existsSync(cachePath(gKind, c.id))) &&
+    (!runMember || existsSync(cachePath(mKind(c.lang), c.id)));
+  const graded = new Set<string>();
   for (const c of cases) {
     i++;
+    if (limitHit && !inCache(c)) continue;
     try {
       if (runGreeter) {
-        const t = await cached(
-          `greeter/${fingerprint(greeterPrompt, greeting, gTools)}`,
-          c.id,
-          () =>
-            runConversation(llm, greeterPrompt, greeting, c.text, gTools, [
-              "handoff",
-            ]),
+        const t = await cached(gKind, c.id, () =>
+          runConversation(llm, greeterPrompt, greeting, c.text, gTools, [
+            "handoff",
+          ]),
         );
         greeter.push(gradeGreeter(c, t));
       }
       if (runMember) {
-        const t = await cached(
-          `member/${fingerprint(prompts[c.lang], greeting, mTools)}`,
-          c.id,
-          () =>
-            runConversation(llm, prompts[c.lang], greeting, c.text, mTools, [
-              "transferCall",
-              "endCall",
-            ]),
+        const t = await cached(mKind(c.lang), c.id, () =>
+          runConversation(llm, prompts[c.lang], greeting, c.text, mTools, [
+            "transferCall",
+            "endCall",
+          ]),
         );
         member.push(gradeMember(c, t, biz, allowedBase));
       }
+      graded.add(c.id);
     } catch (e) {
       if (!(e instanceof DailyLimit)) throw e;
-      stoppedAt = i - 1;
+      limitHit = true;
+      limitLine = i;
       console.log(
-        `\nStopped at line ${i} of ${cases.length}: the ${provider} free daily limit is used up. ${stoppedAt} lines are saved; run the same command again tomorrow to continue.`,
+        `\nThe ${provider} free daily limit is used up at line ${i} of ${cases.length}. Grading the lines already saved; run the same command again tomorrow to finish the rest.`,
       );
-      break;
     }
     if (i % 10 === 0 || i === cases.length)
       process.stdout.write(`  ${i}/${cases.length}\n`);
   }
-  // Grade only lines finished on both suites.
-  if (stoppedAt !== null) {
-    const done = new Set(cases.slice(0, stoppedAt).map((c) => c.id));
-    member.splice(0, member.length, ...member.filter((r) => done.has(r.id)));
-    greeter.splice(0, greeter.length, ...greeter.filter((r) => done.has(r.id)));
-    cases.splice(stoppedAt);
-  }
+  // Grade only lines finished on every suite that ran.
+  const total = cases.length;
+  const partial = graded.size < total;
+  member.splice(0, member.length, ...member.filter((r) => graded.has(r.id)));
+  greeter.splice(0, greeter.length, ...greeter.filter((r) => graded.has(r.id)));
+  cases.splice(0, cases.length, ...cases.filter((c) => graded.has(c.id)));
+  if (partial)
+    console.log(
+      `Graded ${graded.size} of ${total} lines${limitLine !== null ? " (daily limit reached)" : ""}.`,
+    );
 
   // ---------------- write the report
   const intents = [...new Set(cases.map((c) => c.intent))] as Intent[];
@@ -598,7 +629,7 @@ async function main() {
     "",
     warning,
     "",
-    `Run ${stamp}. Channel: ${channel}. Lines: ${cases.length}${sample ? ` (sample of ${sample} per intent per language)` : ""}${stoppedAt !== null ? " (PARTIAL: stopped at the free daily limit)" : ""}. Test sentences are fictional; tool results are mocked.`,
+    `Run ${stamp}. Channel: ${channel}. Lines: ${cases.length}${sample ? ` (sample of ${sample} per intent per language)` : ""}${idFilter ? " (re-run of selected lines only)" : ""}${partial ? ` (PARTIAL: ${cases.length} of ${total} lines graded${limitLine !== null ? "; the free daily limit was reached" : ""})` : ""}. Test sentences are fictional; tool results are mocked.`,
     "",
   ];
 
@@ -671,7 +702,7 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const base = join(
     outDir,
-    `${stamp}-${provider}-${model.replace(/[^\w.-]/g, "_")}-${channel}`,
+    `${stamp}-${provider}-${model.replace(/[^\w.-]/g, "_")}-${channel}${reportTag}`,
   );
   writeFileSync(`${base}.md`, md.join("\n") + "\n");
   writeFileSync(
