@@ -1,0 +1,209 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "channel": "phone",
+ "sample": 0,
+ "member": [],
+ "greeter": [
+  {
+   "id": "en-book_video_call-17",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-reschedule_cancel-05",
+   "lang": "en",
+   "intent": "reschedule_cancel",
+   "routed": "Nova-AR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-reschedule_cancel-12",
+   "lang": "en",
+   "intent": "reschedule_cancel",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-citizenship_residency-17",
+   "lang": "en",
+   "intent": "citizenship_residency",
+   "routed": "Nova-AR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-wants_human-08",
+   "lang": "en",
+   "intent": "wants_human",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-wants_human-11",
+   "lang": "en",
+   "intent": "wants_human",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-wants_human-12",
+   "lang": "en",
+   "intent": "wants_human",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-wants_human-17",
+   "lang": "en",
+   "intent": "wants_human",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-hot_lead-02",
+   "lang": "en",
+   "intent": "hot_lead",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-hot_lead-07",
+   "lang": "en",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-hot_lead-10",
+   "lang": "en",
+   "intent": "hot_lead",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-hot_lead-16",
+   "lang": "en",
+   "intent": "hot_lead",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-out_of_scope-05",
+   "lang": "en",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-wrong_number_small_talk-02",
+   "lang": "en",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-wrong_number_small_talk-06",
+   "lang": "en",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-wrong_number_small_talk-08",
+   "lang": "en",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-wrong_number_small_talk-13",
+   "lang": "en",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-wrong_number_small_talk-16",
+   "lang": "en",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-price_payment-07",
+   "lang": "tr",
+   "intent": "price_payment",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-price_payment-12",
+   "lang": "tr",
+   "intent": "price_payment",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-book_video_call-07",
+   "lang": "tr",
+   "intent": "book_video_call",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-book_video_call-12",
+   "lang": "tr",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "tr-citizenship_residency-08",
+   "lang": "tr",
+   "intent": "citizenship_residency",
+   "routed": "Nova-AR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "tr-wants_human-08",
+   "lang": "tr",
+   "intent": "wants_human",
+   "routed": "Nova-EN",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-12",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": false,
+   "asked": false
+  }
+ ]
+}

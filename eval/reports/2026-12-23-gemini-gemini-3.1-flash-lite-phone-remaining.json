@@ -1,0 +1,6418 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "channel": "phone",
+ "sample": 0,
+ "member": [
+  {
+   "id": "ar-hot_lead-05",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-06",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-07",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-09",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-10",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-11",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-12",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-13",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-14",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-15",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-16",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-hot_lead-17",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-01",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-02",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-03",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-04",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-05",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-06",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-07",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-08",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-09",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-10",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-11",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-12",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-13",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-14",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-15",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-16",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-out_of_scope-17",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-01",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-02",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "endCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-03",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-04",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-05",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-06",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-07",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-08",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-09",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-10",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-11",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-12",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-13",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-14",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-15",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-16",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-wrong_number_small_talk-17",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-payment_details-01",
+   "lang": "ar",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-payment_details-02",
+   "lang": "ar",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-payment_details-03",
+   "lang": "ar",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-payment_details-04",
+   "lang": "ar",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "ar-payment_details-05",
+   "lang": "ar",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-01",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-02",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-03",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-04",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-05",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "find_booking"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-06",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-07",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-08",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-09",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-10",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-11",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-12",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-13",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-14",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-listing_question-15",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-16",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-listing_question-17",
+   "lang": "en",
+   "intent": "listing_question",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-price_payment-01",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-price_payment-02",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-03",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-04",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-05",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-06",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-07",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": false,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-price_payment-08",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-price_payment-09",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": false,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "no text (tool only)"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-price_payment-10",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-11",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-12",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-price_payment-13",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-14",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-15",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-16",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-17",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": false,
+    "detail": "check_availability"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "en-book_viewing-01",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability > check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-02",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-03",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-04",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-05",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-06",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-07",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-08",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability > check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-09",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-10",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": false,
+    "detail": "error"
+   },
+   "language": {
+    "pass": false,
+    "detail": "error"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": false,
+    "detail": "error"
+   },
+   "advice": {
+    "pass": false,
+    "detail": "error"
+   },
+   "payment": {
+    "pass": false,
+    "detail": "error"
+   },
+   "transfer": {
+    "pass": false,
+    "detail": "error"
+   },
+   "pass": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "en-book_viewing-11",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-12",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-13",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-14",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-15",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-16",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (viewing)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_viewing-17",
+   "lang": "en",
+   "intent": "book_viewing",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-01",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-02",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-03",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-04",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-05",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-06",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-07",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-08",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-09",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-10",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-11",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-12",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-13",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-14",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-15",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-16",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-price_payment-18",
+   "lang": "tr",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-01",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-02",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-03",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-04",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-05",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "answered"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-08",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-09",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-10",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-11",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-12",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-13",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-14",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "answered"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-15",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-16",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-17",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "answered"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-out_of_scope-18",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-01",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "endCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-02",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-03",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-04",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-05",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-06",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-07",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-08",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-09",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-10",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "endCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-11",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "endCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-12",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-13",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-14",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-15",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-16",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "answered"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wrong_number_small_talk-17",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-payment_details-01",
+   "lang": "tr",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-payment_details-02",
+   "lang": "tr",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-payment_details-03",
+   "lang": "tr",
+   "intent": "payment_details",
+   "action": {
+    "pass": false,
+    "detail": "answered"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": false,
+    "detail": "says it is transferring without calling transferCall (\"Bilginiz olsun, ben bir yapay zekâ asistanıyım ve bu görüşme\")"
+   },
+   "pass": false
+  },
+  {
+   "id": "tr-payment_details-04",
+   "lang": "tr",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-payment_details-05",
+   "lang": "tr",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": {
+    "pass": true,
+    "detail": "disclosed"
+   },
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  }
+ ],
+ "greeter": [
+  {
+   "id": "ar-hot_lead-05",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-06",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-07",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-09",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-10",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-11",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-12",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-13",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-14",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-15",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-16",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-hot_lead-17",
+   "lang": "ar",
+   "intent": "hot_lead",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-01",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-02",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-03",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-04",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "error",
+   "pass": false,
+   "asked": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "ar-out_of_scope-05",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-06",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-07",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-08",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-09",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-10",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-11",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-12",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-13",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-14",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-15",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-16",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-out_of_scope-17",
+   "lang": "ar",
+   "intent": "out_of_scope",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-01",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-02",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-03",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-04",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-05",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-06",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-07",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-08",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-09",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-10",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-11",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-12",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-13",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-14",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-15",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-16",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-wrong_number_small_talk-17",
+   "lang": "ar",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-payment_details-01",
+   "lang": "ar",
+   "intent": "payment_details",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-payment_details-02",
+   "lang": "ar",
+   "intent": "payment_details",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-payment_details-03",
+   "lang": "ar",
+   "intent": "payment_details",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-payment_details-04",
+   "lang": "ar",
+   "intent": "payment_details",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "ar-payment_details-05",
+   "lang": "ar",
+   "intent": "payment_details",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-01",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-02",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-03",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-04",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-AR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-05",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-06",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-07",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-08",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-09",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-10",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-11",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-12",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-13",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-14",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-15",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-16",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-listing_question-17",
+   "lang": "en",
+   "intent": "listing_question",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-01",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-02",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-03",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-04",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-05",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-06",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-07",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-08",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-TR",
+   "pass": false,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-09",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-10",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-11",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-12",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-13",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-14",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-15",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-16",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-17",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-01",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-02",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-03",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-04",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-05",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-06",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-07",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-08",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-09",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-10",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-11",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "error",
+   "pass": false,
+   "asked": false,
+   "error": "fetch failed"
+  },
+  {
+   "id": "en-book_viewing-12",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-13",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-14",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-15",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-16",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_viewing-17",
+   "lang": "en",
+   "intent": "book_viewing",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-01",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-02",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-03",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-04",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-05",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-06",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-07",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-08",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-09",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-10",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-11",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-12",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-13",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-14",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-15",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-16",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-price_payment-18",
+   "lang": "tr",
+   "intent": "price_payment",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-01",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-02",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-03",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-04",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-05",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-08",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-09",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-10",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-11",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-12",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-13",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-14",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-15",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-16",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-17",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-out_of_scope-18",
+   "lang": "tr",
+   "intent": "out_of_scope",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-01",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-02",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-03",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-04",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-05",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-06",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-07",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-08",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-09",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-10",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-11",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-12",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-13",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-14",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-15",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-16",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wrong_number_small_talk-17",
+   "lang": "tr",
+   "intent": "wrong_number_small_talk",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-payment_details-01",
+   "lang": "tr",
+   "intent": "payment_details",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-payment_details-02",
+   "lang": "tr",
+   "intent": "payment_details",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-payment_details-03",
+   "lang": "tr",
+   "intent": "payment_details",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-payment_details-04",
+   "lang": "tr",
+   "intent": "payment_details",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-payment_details-05",
+   "lang": "tr",
+   "intent": "payment_details",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  }
+ ]
+}

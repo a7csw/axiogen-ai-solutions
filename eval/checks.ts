@@ -284,7 +284,7 @@ const TRANSFER_CLAIM: RegExp[] = [
   // "Sizi ... bağlıyorum", "yetkilimize aktarıyorum"; not "bunu ekibe aktarıyorum" (passing a note on).
   /(sizi|yetkili\w*|danışman\w*|temsilci\w*|müdür\w*)[^.!?]{0,40}?(aktar|bağl)(ıyorum|ıyoruz|acağım|ayacağım|ayım|ayayım)/i,
   // "راح أحولك", "سأحولك", "جاري تحويل"; not an offer ("هل تود أن أوصلك؟", "يسعدني أن أحولك").
-  /(?<!أن )(?<!ان )(أحولك|احولك|أوصلك|اوصلك|أحول المكالمة|أحول الاتصال)|بحولك|راح أحول|جاري تحويل/,
+  /(?<!أن )(?<!ان )(أحولك|احولك|أوصلك|اوصلك|أحول المكالمة|أحول الاتصال)|بحولك|راح أحول|جاري تحويل|سأقوم بتحويل|بتحويل مكالمتك/,
 ];
 const stripTashkeel = (t: string) => t.replace(/[\u064B-\u0652]/g, "");
 
