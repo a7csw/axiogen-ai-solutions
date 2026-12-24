@@ -119,6 +119,12 @@
 {"id":"tr-wants_human-15","lang":"tr","intent":"wants_human","text":"Patron kim orada, sahibiyle konuşacağım, ben ciddi alıcıyım.","tags":["ambiguous"],"listing_refs":[]}
 {"id":"tr-wants_human-16","lang":"tr","intent":"wants_human","text":"Wallahi ben bu robot sistemini sevmiyorum, insan yok mu?","tags":["code_switch"],"listing_refs":[]}
 {"id":"tr-wants_human-17","lang":"tr","intent":"wants_human","text":"musteri temsilcisi musteri temsilcisine bagla beni lutfen","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-wants_human-18","lang":"tr","intent":"wants_human","text":"Bir danışmanınızla konuşabilir miyim lütfen? Biraz acelem var.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-19","lang":"tr","intent":"wants_human","text":"Selin Hanım'ı arıyorum, geçen ay bize bir daire göstermişti, kendisi orada mı?","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-wants_human-20","lang":"tr","intent":"wants_human","text":"ya kardesim ben makineyle ugrasamam bi yetkili ver bana","tags":["asr_noise"],"listing_refs":[]}
+{"id":"tr-wants_human-21","lang":"tr","intent":"wants_human","text":"Şube müdürünüz kim, onunla görüşmek istiyorum, randevuma kimse gelmedi.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-22","lang":"tr","intent":"wants_human","text":"Sorularım uzun, telefonda gerçek bir emlak danışmanıyla konuşmayı tercih ederim.","tags":["indirect"],"listing_refs":[]}
+{"id":"tr-wants_human-23","lang":"tr","intent":"wants_human","text":"Yapay zekâ olduğunuzu anladım, sorun değil ama bir insanla konuşsam daha iyi olacak.","tags":[],"listing_refs":[]}
 {"id":"tr-hot_lead-01","lang":"tr","intent":"hot_lead","text":"Esenyurt'taki 1+1'i alıyorum, bugün kapora yatırmak istiyorum, IBAN verir misiniz?","tags":[],"listing_refs":["LS-102"]}
 {"id":"tr-hot_lead-02","lang":"tr","intent":"hot_lead","text":"Levent'teki 3+1 için nakit hazır, bu hafta tapuya gidebiliriz.","tags":[],"listing_refs":["LS-106"]}
 {"id":"tr-hot_lead-03","lang":"tr","intent":"hot_lead","text":"Ataşehir'dekine 330 bin teklif ediyorum, kabul ederlerse yarın imzaya gelirim.","tags":[],"listing_refs":["LS-109"]}

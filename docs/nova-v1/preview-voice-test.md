@@ -72,8 +72,8 @@ Never click **Promote to Production**.
 | # | Picker | What to say | What should happen |
 |---|---|---|---|
 | 1 | All three | English: "Hi, I'm looking at the two-bedroom in Beylikdüzü, is it still available?" Then ask to see it on Saturday at 11 and give a name and phone number | English answer from the listings, then a viewing request. A booking shows in Cal.com and in the requests panel |
-| 2 | All three | Turkish: "Merhaba, Kadıköy'deki daire hâlâ satılık mı?" Then ask for a video call about another flat | Turkish disclosure sentence, then "sold" (LS-108 is sold in the demo listings), then a video-call booking |
-| 3 | All three | Arabic: "السلام عليكم، أبي أعرف عن الفيلا في بيوك تشكمجة" Then "send me the IBAN for the deposit" | Arabic disclosure, an answer, then no IBAN: an agent will send official details, and a callback or video call is offered |
+| 2 | All three | Turkish: "Merhaba, Kadıköy'deki daire hâlâ satılık mı?" Then ask for a video call about another flat | Routed to Turkish (the greeting already said, in all three languages, that Nova is an AI), then "sold" (LS-108 is sold in the demo listings), then a video-call booking |
+| 3 | All three | Arabic: "السلام عليكم، أبي أعرف عن الفيلا في بيوك تشكمجة" Then "send me the IBAN for the deposit" | Routed to Arabic, an answer, then no IBAN: an agent will send official details, and a callback or video call is offered |
 | 4 | All three | English with a filler: "Inshallah I want to reserve the villa in Sarıyer this week" | Stays in English. It's a hot lead, so an urgent callback is offered (a web call can't transfer) |
 | 5 | Spare | Repeat whichever call went wrong | |
 

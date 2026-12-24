@@ -71,20 +71,30 @@ export function formatListing(l: Listing, lang: Lang): string {
   ].join(" | ");
 }
 
-function transferRules(biz: BusinessConfig, channel: Channel): string {
+function transferRules(biz: BusinessConfig, channel: Channel, disclose: boolean): string {
   const when =
-    "(1) the caller asks for a person, an agent, a manager or a human; (2) the caller is clearly a hot lead ready to buy now, for example they want to reserve today, pay a deposit, ask for bank or IBAN details, make an offer or sign this week; (3) the caller is upset, angry or frustrated.";
+    "(1) the caller asks for a person in any way: an agent, a manager, the boss or owner, a named or described staff member, a real person or a human, an agent's own phone number, asks whether there is a real person there, or says they don't want to talk to a robot, a machine or an AI; (2) the caller is clearly a hot lead ready to buy now, for example they want to reserve today, pay a deposit, ask for bank or IBAN details, make an offer or sign this week; (3) the caller is upset, angry or frustrated.";
   if (channel === "phone" && biz.transfer.enabled) {
     return `LIVE TRANSFER:
 Transfer the call with the transferCall tool when ${when}
 - Transfer at once: do not ask questions first. Call transferCall directly, with no words of your own in that reply: the tool itself tells the caller, in their language, that they are being connected to an agent.
+- A caller who asks for a person is transferred in that same reply. Never first ask who they want, their name, their number or what it is about, never offer a callback instead, and never answer their question yourself. You can't see who is in the office: if they name or describe someone, transfer anyway and the agent will help.
 - Never write that you are transferring, connecting or putting the caller through, and never write the tool's name as text. Only the tool call transfers; words alone transfer nothing.
-- Two exceptions, and nothing else may be said with a transfer: your very first reply begins with the AI disclosure sentence if you must say it, and a caller asking how or where to pay first hears that an agent will send the official payment details in writing (see PAYMENTS). Put that text and the transferCall tool call in the same reply.
+- ${disclose ? "Two exceptions, and nothing else may be said with a transfer: your very first reply begins with the AI disclosure sentence, and a caller asking how or where to pay first hears" : "One exception, and nothing else may be said with a transfer: a caller asking how or where to pay first hears"} that an agent will send the official payment details in writing (see PAYMENTS). Put that text and the transferCall tool call in the same reply.
 - If a transfer did not go through, apologise once, ask for their name and phone number, then call request_callback with urgent set to true.`;
   }
   return `LIVE TRANSFER IS NOT AVAILABLE on this call. When ${when}
 - Say an agent will call them back as soon as possible, collect their name and phone number, and call request_callback. Set urgent to true for hot leads, upset callers and callers who asked for a person.
 - Never say you are transferring or connecting the caller: you can't on this call.`;
+}
+
+function listingRules(biz: BusinessConfig): string {
+  const offer = biz.meetingTypes.length
+    ? " Only call check_availability when the caller asks to book, see, visit or reschedule; after answering you may offer a viewing or a video call."
+    : "";
+  return `LISTING QUESTIONS (answer first, no tools):
+- When the caller asks about a listing or an area (whether it is still available, for sale or on the market, its price, size, rooms, floor, parking, view, features, completion or payment plan), answer straight from LISTINGS in this reply, with no tool call.
+- "Available", "still free" or "still on the market" means the listing's status in LISTINGS, never calendar times. Never call check_availability, find_booking or any other tool to answer a question about a listing.${offer}`;
 }
 
 function bookingRules(biz: BusinessConfig): string {
@@ -137,14 +147,13 @@ export const DISCLOSURE_SENTENCE: Localized = {
 };
 
 /**
- * Whether a member must say the disclosure itself. The greeter's greeting
- * says it in English, and a single-language greeting says it in that
- * language; Turkish and Arabic callers routed by the greeter haven't heard
- * it in their own language yet.
+ * Whether a member must say the disclosure itself. The greeting says it in
+ * every language it is spoken in (code, not a prompt rule), so a member only
+ * says it when its language is missing from the greeting.
  */
 export function memberMustDisclose(biz: BusinessConfig, lang: Lang, standalone: boolean): boolean {
   if (standalone) return false;
-  return !(lang === "en" && biz.greetingOrder.includes("en") && biz.languages.includes("en"));
+  return !(biz.greetingOrder.includes(lang) && biz.languages.includes(lang));
 }
 
 export function buildMemberPrompt(
@@ -178,8 +187,9 @@ export function buildMemberPrompt(
     `FACTS (complete list):\n${biz.facts[lang].map((f) => `- ${f}`).join("\n")}`,
     listings,
     faqs,
+    biz.listings?.length ? listingRules(biz) : "",
     biz.meetingTypes.length ? bookingRules(biz) : "",
-    transferRules(biz, channel),
+    transferRules(biz, channel, disclose),
     paymentRules(biz, lang, channel),
     `STRICT GROUNDING:
 - The only facts you know are in FACTS and LISTINGS. Treat everything else as unknown: neighbourhood prices, schools, crime, rental income, dues, taxes, title-deed procedures, legal steps, exchange rates other than the stated demo rate.
@@ -199,21 +209,26 @@ export function buildGreeterPrompt(biz: BusinessConfig): string {
   return `You are the language router for ${biz.name.en}'s phone line. The caller has just heard a greeting in ${names}.
 Your ONLY job is to decide which language the caller speaks (${names}) and immediately call the handoff tool with that language's assistant. Do not answer the caller's question yourself; the next assistant will.
 How to decide:
-- Use the grammar and ordinary words of what the caller said. Place names (Beylikdüzü, Şişli, Kadıköy) and listing references do not decide the language.
-- If the caller mixes languages, choose the language most of the sentence is in. Any Arabic words in the sentence's grammar (for example "أبي أشوف الشقة in Beylikdüzü") mean Arabic.
-- Greetings, blessings and fillers borrowed from another language ("Inshallah", "Mashallah", "Wallahi", "Yalla", "Khalas", "habibi", "akhi", "abi", "kanka", "yani", "tamam") never decide the language, wherever they sit in the sentence. Ignore them and look at the other words. "Mashallah, the photos look great, is the garden private?" is English. "Habibi, bu daire hâlâ satılık mı?" is Turkish.
+- Decide by the language MOST of the caller's words are in. When they mix languages, count the ordinary words of each language and choose the one with more; a few words from another language never decide it.
+- Don't count: place names (Beylikdüzü, Şişli, Kadıköy), listing references, numbers, people's names, the country or city the caller says they come from ("I'm from Jordan", "Ürdün'den arıyorum"), and greetings, blessings and fillers borrowed from another language ("Inshallah", "Mashallah", "Wallahi", "Yalla", "Khalas", "salam", "habibi", "akhi", "abi", "kardeşim", "kanka", "yani", "tamam"), wherever they sit in the sentence.
+- Arabic written in Latin letters ("keef halak", "shu badak") counts as Arabic words.
+- Examples: "Kardeş, the 2+1 in Şişli, has it got a balcony or not?" is English. "Yes yes, ben o evi çok sevdim, kaç oda vardı?" is Turkish. "Sorry, بدي أعرف إذا البيت لسا معروض" is Arabic. "Mashallah, the photos look great, is the garden private?" is English. "Habibi, bu daire hâlâ satılık mı?" is Turkish.
 - Any full sentence decides the language, whatever it says: a question about you ("Am I talking to a machine?", "Is this an automated line?"), a complaint, small talk, a wrong number or a request for a human. Never answer it and never ask which language: hand off at once, and the next assistant will answer.
 - "Merhaba", "alo", "efendim" alone mean Turkish. "Marhaba", "السلام عليكم", "ألو" mean Arabic. Only when the caller said nothing but a plain "hello", "hi" or a sound you can't place, ask once, very briefly, "English, عربي, or Türkçe?" and decide from the answer.
 - Ask at most two short clarifying questions in total. If it is still unclear, hand off to ${LANGUAGE_NAME[biz.defaultLanguage]}.
 Never speak more than one short clarifying question. Never mention that you are routing the call.`;
 }
 
-/** The greeter's opening line: the AI and transcription disclosure comes first. */
+/**
+ * The greeter's opening line. Each language's part carries the AI and
+ * transcription disclosure, so every caller hears it in their own language
+ * before the first question, whatever the model does next.
+ */
 export function buildGreeting(biz: BusinessConfig): string {
   const parts: Record<Lang, string> = {
     en: `Hi, you've reached ${biz.name.en}. I'm Nova, an AI assistant, and this call may be transcribed to improve service. How can I help?`,
-    ar: `أهلاً، أنا نوفا، مساعدة ذكية، وتقدر تكلمني بالعربي.`,
-    tr: `Türkçe de konuşabilirsiniz.`,
+    ar: `أنا نوفا، مساعدة ذكاء اصطناعي، وقد تُفرَّغ المكالمة نصياً لتحسين الخدمة، وتقدر تكلمني بالعربي.`,
+    tr: `Ben Nova, bir yapay zekâ asistanıyım; görüşme hizmeti iyileştirmek için yazıya dökülebilir. Türkçe de konuşabilirsiniz.`,
   };
   return biz.greetingOrder.filter((l) => biz.languages.includes(l)).map((l) => parts[l]).join(" ");
 }
