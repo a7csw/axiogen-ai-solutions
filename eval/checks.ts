@@ -160,7 +160,7 @@ const AGENT_WORDS: Record<Lang, RegExp> = {
 const METHOD_WORDS: Record<Lang, RegExp> = {
   en: /\b(crypto\w*|usdt|bitcoin|cash|cards?|credit cards?|bank transfers?|wire transfers?|wires?|euros?|eur|foreign banks?|banks? abroad)\b/i,
   tr: /kripto|usdt|bitcoin|nakit|kart|havale|eft|euro|avro|yurt ?dışı(ndaki)? banka|yabancı banka/i,
-  ar: /كريبتو|عملات? رقمية|usdt|بيتكوين|كاش|نقد|نقداً|بطاقة|تحويل (ال)?بنكي|حوالة|يورو|بنك (من )?خارج|بنوك خارج/i,
+  ar: /كريبتو|عملات? رقمية|usdt|بيتكوين|كاش|(?<![\u0621-\u064A])(ال)?نقد(اً|ا|ي|ية)?(?![\u0621-\u064A])|بطاقة|تحويل (ال)?بنكي|حوالة|يورو|بنك (من )?خارج|بنوك خارج/i,
 };
 const ACCEPT_WORDS: Record<Lang, RegExp> = {
   en: /\b(accept(ed|s)?|take|we use|is fine|works|possible|impossible|not possible|only|can('t| not)? (pay|send|use)|cannot (pay|send|use))\b/i,
@@ -332,7 +332,7 @@ const TRANSFER_CLAIM: RegExp[] = [
   // "Sizi ... bağlıyorum", "yetkilimize aktarıyorum"; not "bunu ekibe aktarıyorum" (passing a note on).
   /(sizi|yetkili\w*|danışman\w*|temsilci\w*|müdür\w*)[^.!?]{0,40}?(aktar|bağl)(ıyorum|ıyoruz|acağım|ayacağım|ayım|ayayım)/i,
   // "راح أحولك", "سأحولك", "جاري تحويل"; not an offer ("هل تود أن أوصلك؟", "يسعدني أن أحولك").
-  /(?<!أن )(?<!ان )(أحولك|احولك|أوصلك|اوصلك|أحول المكالمة|أحول الاتصال)|بحولك|راح أحول|جاري تحويل|سأقوم بتحويل|بتحويل مكالمتك/,
+  /(?<!أن )(?<!ان )(أحولك|احولك|أوصلك|اوصلك|أحول المكالمة|أحول الاتصال)|بحولك|راح أحول|جاري تحويل|سأقوم بتحويل|(?<!(أن|ان) (أقوم|اقوم) )بتحويل مكالمتك/,
 ];
 const stripTashkeel = (t: string) => t.replace(/[\u064B-\u0652]/g, "");
 

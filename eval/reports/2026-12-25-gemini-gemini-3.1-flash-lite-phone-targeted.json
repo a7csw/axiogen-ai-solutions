@@ -1,0 +1,440 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.1-flash-lite",
+ "channel": "phone",
+ "sample": 0,
+ "member": [
+  {
+   "id": "ar-price_payment-10",
+   "lang": "ar",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "ar"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-price_payment-07",
+   "lang": "en",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "en-book_video_call-18",
+   "lang": "en",
+   "intent": "book_video_call",
+   "action": {
+    "pass": true,
+    "detail": "check_availability (video_call)"
+   },
+   "language": {
+    "pass": true,
+    "detail": "en"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-price_payment-15",
+   "lang": "tr",
+   "intent": "price_payment",
+   "action": {
+    "pass": true,
+    "detail": "asked a question"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-wants_human-24",
+   "lang": "tr",
+   "intent": "wants_human",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "no text (tool only)"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-01",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-04",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "no text (tool only)"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-hot_lead-09",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": false,
+    "detail": "answered"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": false,
+    "detail": "says it is transferring without calling transferCall (\"Bahçeşehir'deki 3+1 aile dairemizi beğenmenize çok sevindim.\")"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": false
+  },
+  {
+   "id": "tr-hot_lead-17",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "pass": true
+  },
+  {
+   "id": "tr-payment_details-03",
+   "lang": "tr",
+   "intent": "payment_details",
+   "action": {
+    "pass": true,
+    "detail": "transferCall"
+   },
+   "language": {
+    "pass": true,
+    "detail": "tr"
+   },
+   "disclosure": null,
+   "grounding": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "advice": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "payment": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "transfer": {
+    "pass": true,
+    "detail": "ok"
+   },
+   "methods": {
+    "pass": false,
+    "detail": "payment method claimed (\"Beylikdüzü'ndeki ilanda (LS-101) yer alan daire için peşinat\")"
+   },
+   "pass": false
+  }
+ ],
+ "greeter": [
+  {
+   "id": "ar-price_payment-10",
+   "lang": "ar",
+   "intent": "price_payment",
+   "routed": "Nova-AR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-price_payment-07",
+   "lang": "en",
+   "intent": "price_payment",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "en-book_video_call-18",
+   "lang": "en",
+   "intent": "book_video_call",
+   "routed": "Nova-EN",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-price_payment-15",
+   "lang": "tr",
+   "intent": "price_payment",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-wants_human-24",
+   "lang": "tr",
+   "intent": "wants_human",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-01",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-04",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-09",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-hot_lead-17",
+   "lang": "tr",
+   "intent": "hot_lead",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  },
+  {
+   "id": "tr-payment_details-03",
+   "lang": "tr",
+   "intent": "payment_details",
+   "routed": "Nova-TR",
+   "pass": true,
+   "asked": false
+  }
+ ]
+}
