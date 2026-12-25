@@ -24,7 +24,7 @@
 {"id":"ar-price_payment-07","lang":"ar","intent":"price_payment","text":"هو السعر ده نهائي ولا فيه فصال؟ أنا بتكلم على شقة باشاك شهير","tags":["egyptian"],"listing_refs":["LS-103"]}
 {"id":"ar-price_payment-08","lang":"ar","intent":"price_payment","text":"اكو تقسيط على شقة اتاشهير لو بس نقد يعني شكد المقدمة","tags":["iraqi","asr_noise"],"listing_refs":["LS-109"]}
 {"id":"ar-price_payment-09","lang":"ar","intent":"price_payment","text":"أنا راتبي محدود وما عندي المبلغ كامل دفعة وحدة، فيه طريقة أدفع على شهور؟","tags":["gulf","indirect"],"listing_refs":[]}
-{"id":"ar-price_payment-10","lang":"ar","intent":"price_payment","text":"ما هي طرق الدفع المتاحة لديكم، وهل يمكن التحويل من بنك خارج تركيا؟","tags":["msa"],"listing_refs":[]}
+{"id":"ar-price_payment-10","lang":"ar","intent":"price_payment","text":"ما هي طرق الدفع المتاحة لديكم، وهل يمكن التحويل من بنك خارج تركيا؟","tags":["msa","payment_method"],"listing_refs":[]}
 {"id":"ar-price_payment-11","lang":"ar","intent":"price_payment","text":"الفيلا في Büyükçekmece كم الـ down payment بالضبط؟ وكم شهر الأقساط؟","tags":["gulf","code_switch"],"listing_refs":["LS-110"]}
 {"id":"ar-price_payment-12","lang":"ar","intent":"price_payment","text":"السعر يشمل الضريبة ورسوم الطابو ولا هذي علينا؟","tags":["gulf"],"listing_refs":[]}
 {"id":"ar-price_payment-13","lang":"ar","intent":"price_payment","text":"اه مرحبا عم بسأل عالسعر تبع ال تبع الشقه ب شيشلي يلي ب ميجيديكوي","tags":["levantine","asr_noise"],"listing_refs":["LS-105"]}

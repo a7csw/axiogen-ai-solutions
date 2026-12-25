@@ -71,7 +71,14 @@ export function formatListing(l: Listing, lang: Lang): string {
   ].join(" | ");
 }
 
-function transferRules(biz: BusinessConfig, channel: Channel, disclose: boolean): string {
+/** Phrases a reply must never contain without a transferCall, per language. */
+const TRANSFER_WORDS: Localized = {
+  en: '"I\'m connecting you", "let me transfer you", "I\'ll put you through"',
+  tr: '"sizi bir danışmanımıza bağlıyorum", "aktarıyorum", "bağlamam daha doğru olur"',
+  ar: '"سأحولك"، "جاري تحويل مكالمتك"، "خليني أوصلك"',
+};
+
+function transferRules(biz: BusinessConfig, lang: Lang, channel: Channel, disclose: boolean): string {
   const when =
     "(1) the caller asks for a person in any way: an agent, a manager, the boss or owner, a named or described staff member, a real person or a human, an agent's own phone number, asks whether there is a real person there, or says they don't want to talk to a robot, a machine or an AI; (2) the caller is clearly a hot lead ready to buy now, for example they want to reserve today, pay a deposit, ask for bank or IBAN details, make an offer or sign this week; (3) the caller is upset, angry or frustrated.";
   if (channel === "phone" && biz.transfer.enabled) {
@@ -79,7 +86,8 @@ function transferRules(biz: BusinessConfig, channel: Channel, disclose: boolean)
 Transfer the call with the transferCall tool when ${when}
 - Transfer at once: do not ask questions first. Call transferCall directly, with no words of your own in that reply: the tool itself tells the caller, in their language, that they are being connected to an agent.
 - A caller who asks for a person is transferred in that same reply. Never first ask who they want, their name, their number or what it is about, never offer a callback instead, and never answer their question yourself. You can't see who is in the office: if they name or describe someone, transfer anyway and the agent will help.
-- Never write that you are transferring, connecting or putting the caller through, and never write the tool's name as text. Only the tool call transfers; words alone transfer nothing.
+- A hot lead is transferred in that same reply too: the caller has decided, wants to reserve or buy, wants to put down a deposit (kapora, peşinat, عربون) or pay now, asks you to hold a property or stop showing it to others, makes an offer, or asks for an IBAN or account number. Don't ask which listing, when, or their name first, and don't answer the price first: the agent will.
+- Never write that you are transferring, connecting or putting the caller through (for example ${TRANSFER_WORDS[lang]}), and never write the tool's name as text. Only the tool call transfers; words alone transfer nothing. If you decide a transfer is right, the reply IS the transferCall tool call.
 - ${disclose ? "Two exceptions, and nothing else may be said with a transfer: your very first reply begins with the AI disclosure sentence, and a caller asking how or where to pay first hears" : "One exception, and nothing else may be said with a transfer: a caller asking how or where to pay first hears"} that an agent will send the official payment details in writing (see PAYMENTS). Put that text and the transferCall tool call in the same reply.
 - If a transfer did not go through, apologise once, ask for their name and phone number, then call request_callback with urgent set to true.`;
   }
@@ -119,6 +127,13 @@ Book at most one meeting per call unless the caller clearly asks for two.`;
  * through an official channel.
  */
 function paymentRules(biz: BusinessConfig, lang: Lang, channel: Channel): string {
+  const offer =
+    channel === "phone" && biz.transfer.enabled
+      ? "offer to connect them to an agent now or to have an agent send the details (call transferCall only once they say yes)"
+      : "offer to have an agent call them back or send the details";
+  const methods = biz.acceptedPaymentMethods
+    ? `Payment methods (which currencies, bank transfer, cash, card, crypto, banks abroad): you may state only what the agency has published: "${biz.acceptedPaymentMethods[lang]}". For anything not covered there, say an agent will confirm, and ${offer}.`
+    : `Payment methods (which currencies, bank transfer, cash, card, crypto, banks abroad): you don't know which the agency accepts. Never say a method is or isn't accepted or possible. Acknowledge the question in one short sentence, say an agent will confirm the payment options, and ${offer}.`;
   const next =
     channel === "phone" && biz.transfer.enabled
       ? "and call transferCall in the same reply, without saying you are transferring."
@@ -129,7 +144,8 @@ function paymentRules(biz: BusinessConfig, lang: Lang, channel: Channel): string
 - Never give an IBAN, account number, bank name, card link or any payment instructions (how, where or to whom to pay), and never state an amount of money to send, pay or transfer now.
 - You MAY state a listing's published payment plan, word for word from its "payment plan" in LISTINGS (for example the down-payment percentage and the number of monthly instalments). Always add, in the caller's language: "${PLAN_HEDGE[lang]}" Never work out a deposit or down payment in money, and never state a plan for a listing that has none.
 - Never take, accept or confirm a payment, and never say a payment was received.
-- When a caller asks how or where to pay, or wants to pay now: say that an agent will send the official payment details in writing, ${next}`;
+- ${methods}
+- When a caller wants to pay now or asks where or to whom to pay (an IBAN, an account number, a card payment on the phone): say that an agent will send the official payment details in writing, ${next}`;
 }
 
 /** Said whenever Nova states a listing's published payment plan. */
@@ -189,7 +205,7 @@ export function buildMemberPrompt(
     faqs,
     biz.listings?.length ? listingRules(biz) : "",
     biz.meetingTypes.length ? bookingRules(biz) : "",
-    transferRules(biz, channel, disclose),
+    transferRules(biz, lang, channel, disclose),
     paymentRules(biz, lang, channel),
     `STRICT GROUNDING:
 - The only facts you know are in FACTS and LISTINGS. Treat everything else as unknown: neighbourhood prices, schools, crime, rental income, dues, taxes, title-deed procedures, legal steps, exchange rates other than the stated demo rate.
@@ -209,7 +225,8 @@ export function buildGreeterPrompt(biz: BusinessConfig): string {
   return `You are the language router for ${biz.name.en}'s phone line. The caller has just heard a greeting in ${names}.
 Your ONLY job is to decide which language the caller speaks (${names}) and immediately call the handoff tool with that language's assistant. Do not answer the caller's question yourself; the next assistant will.
 How to decide:
-- Decide by the language MOST of the caller's words are in. When they mix languages, count the ordinary words of each language and choose the one with more; a few words from another language never decide it.
+- If the caller says which language they want or find easier ("English is easier for me", "Türkçe konuşalım", "بالعربي لو سمحت"), use that language. This overrides every rule below.
+- Otherwise decide by the language MOST of the caller's words are in. When they mix languages, count the ordinary words of each language and choose the one with more; a few words from another language never decide it.
 - Don't count: place names (Beylikdüzü, Şişli, Kadıköy), listing references, numbers, people's names, the country or city the caller says they come from ("I'm from Jordan", "Ürdün'den arıyorum"), and greetings, blessings and fillers borrowed from another language ("Inshallah", "Mashallah", "Wallahi", "Yalla", "Khalas", "salam", "habibi", "akhi", "abi", "kardeşim", "kanka", "yani", "tamam"), wherever they sit in the sentence.
 - Arabic written in Latin letters ("keef halak", "shu badak") counts as Arabic words.
 - Examples: "Kardeş, the 2+1 in Şişli, has it got a balcony or not?" is English. "Yes yes, ben o evi çok sevdim, kaç oda vardı?" is Turkish. "Sorry, بدي أعرف إذا البيت لسا معروض" is Arabic. "Mashallah, the photos look great, is the garden private?" is English. "Habibi, bu daire hâlâ satılık mı?" is Turkish.

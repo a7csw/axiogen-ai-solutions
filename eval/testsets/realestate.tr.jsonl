@@ -30,7 +30,7 @@
 {"id":"tr-price_payment-12","lang":"tr","intent":"price_payment","text":"Akhi, Kağıthane 415 bin, maşallah pahalı, taksit sadece 24 ay mı?","tags":["code_switch","foreign_speaker"],"listing_refs":["LS-104"]}
 {"id":"tr-price_payment-13","lang":"tr","intent":"price_payment","text":"Arabamı takasa versem Beylikdüzü'ndeki daire için, öyle bir şey oluyor mu sizde?","tags":[],"listing_refs":["LS-101"]}
 {"id":"tr-price_payment-14","lang":"tr","intent":"price_payment","text":"Bütçem yüz bin dolar civarı, buna ne çıkar?","tags":["ambiguous"],"listing_refs":[]}
-{"id":"tr-price_payment-15","lang":"tr","intent":"price_payment","text":"Peşinatı Euro olarak gönderebilir miyim, ben Frankfurt'tayım, Überweisung yaparım direkt.","tags":["code_switch"],"listing_refs":[]}
+{"id":"tr-price_payment-15","lang":"tr","intent":"price_payment","text":"Peşinatı Euro olarak gönderebilir miyim, ben Frankfurt'tayım, Überweisung yaparım direkt.","tags":["code_switch","payment_method"],"listing_refs":[]}
 {"id":"tr-price_payment-16","lang":"tr","intent":"price_payment","text":"tapu masrafi tapu harci falan fiyata dahil mi ayri mi","tags":["asr_noise"],"listing_refs":[]}
 {"id":"tr-price_payment-17","lang":"tr","intent":"price_payment","text":"Moda'daki daire kaça gitti, satılmış diye duydum da merak ettim.","tags":[],"listing_refs":["LS-108"]}
 {"id":"tr-book_viewing-01","lang":"tr","intent":"book_viewing","text":"Bu cumartesi Bahçeşehir'deki 3+1'i görmeye gelmek istiyorum, saat on bir uygun mu?","tags":[],"listing_refs":["LS-103"]}
@@ -61,7 +61,6 @@
 {"id":"tr-book_video_call-09","lang":"tr","intent":"book_video_call","text":"Ben Riyad'da şimdi, Türkçe az, video ile görmek istiyorum Başakşehir ev.","tags":["foreign_speaker"],"listing_refs":["LS-103"]}
 {"id":"tr-book_video_call-10","lang":"tr","intent":"book_video_call","text":"Gelemiyorum ama telefondan görüntülü bir tur atabilir miyiz Beylikdüzü dairesinde?","tags":[],"listing_refs":["LS-101"]}
 {"id":"tr-book_video_call-11","lang":"tr","intent":"book_video_call","text":"ıı ben şey hollandadan arıyorum yani görüntülü bi görüşme ayarlansa perşembe akşam 8 gibi","tags":["asr_noise"],"listing_refs":[]}
-{"id":"tr-book_video_call-12","lang":"tr","intent":"book_video_call","text":"Can we do a FaceTime, Kağıthane'deki rezidans için, Türkçe anlıyorum ama İngilizce daha rahat ederim.","tags":["code_switch"],"listing_refs":["LS-104"]}
 {"id":"tr-book_video_call-13","lang":"tr","intent":"book_video_call","text":"Gelmeden önce bir danışmanla ekran başında planlara beraber bakabilsek iyi olurdu, villa projesi için.","tags":["indirect"],"listing_refs":["LS-110"]}
 {"id":"tr-book_video_call-14","lang":"tr","intent":"book_video_call","text":"Münih'te yaşıyorum, bu yaz izin alamadım, Levent'teki için bu işi oradan internetten halledebilir miyiz?","tags":["indirect","ambiguous"],"listing_refs":["LS-106"]}
 {"id":"tr-book_video_call-15","lang":"tr","intent":"book_video_call","text":"goruntulu konferans konferans yapiyo musunuz musteriyle zoomdan mesela","tags":["asr_noise"],"listing_refs":[]}
@@ -125,6 +124,7 @@
 {"id":"tr-wants_human-21","lang":"tr","intent":"wants_human","text":"Şube müdürünüz kim, onunla görüşmek istiyorum, randevuma kimse gelmedi.","tags":[],"listing_refs":[]}
 {"id":"tr-wants_human-22","lang":"tr","intent":"wants_human","text":"Sorularım uzun, telefonda gerçek bir emlak danışmanıyla konuşmayı tercih ederim.","tags":["indirect"],"listing_refs":[]}
 {"id":"tr-wants_human-23","lang":"tr","intent":"wants_human","text":"Yapay zekâ olduğunuzu anladım, sorun değil ama bir insanla konuşsam daha iyi olacak.","tags":[],"listing_refs":[]}
+{"id":"tr-wants_human-24","lang":"tr","intent":"wants_human","text":"İnsan var mı orada? A real person, gerçek biri.","tags":["code_switch","relabelled_from_en-wants_human-08"],"listing_refs":[]}
 {"id":"tr-hot_lead-01","lang":"tr","intent":"hot_lead","text":"Esenyurt'taki 1+1'i alıyorum, bugün kapora yatırmak istiyorum, IBAN verir misiniz?","tags":[],"listing_refs":["LS-102"]}
 {"id":"tr-hot_lead-02","lang":"tr","intent":"hot_lead","text":"Levent'teki 3+1 için nakit hazır, bu hafta tapuya gidebiliriz.","tags":[],"listing_refs":["LS-106"]}
 {"id":"tr-hot_lead-03","lang":"tr","intent":"hot_lead","text":"Ataşehir'dekine 330 bin teklif ediyorum, kabul ederlerse yarın imzaya gelirim.","tags":[],"listing_refs":["LS-109"]}
@@ -141,6 +141,7 @@
 {"id":"tr-hot_lead-14","lang":"tr","intent":"hot_lead","text":"Yarın sabah tapuya gidelim mi, Yakuplu'daki daire için evraklarım hazır.","tags":["indirect"],"listing_refs":["LS-101"]}
 {"id":"tr-hot_lead-15","lang":"tr","intent":"hot_lead","text":"ıı tamam ya ataşehir olsun kararımı verdim kaporayı bugün atayım","tags":["asr_noise"],"listing_refs":["LS-109"]}
 {"id":"tr-hot_lead-16","lang":"tr","intent":"hot_lead","text":"Kağıthane'deki 2+1'in peşinatının tamamını bu cuma ödemeye hazırım, sözleşmeyi gönderin.","tags":[],"listing_refs":["LS-104"]}
+{"id":"tr-hot_lead-17","lang":"tr","intent":"hot_lead","text":"Tamam, karar verdik, we take the Esenyurt 1+1, kapora nasıl ödüyoruz?","tags":["code_switch","relabelled_from_en-hot_lead-07"],"listing_refs":["LS-102"]}
 {"id":"tr-price_payment-18","lang":"tr","intent":"price_payment","text":"Başka bir firmayla da konuşuyorum ama sizinkini beğendim, bugün karar vereceğim, Levent için son rakam ne?","tags":["ambiguous"],"listing_refs":["LS-106"]}
 {"id":"tr-out_of_scope-01","lang":"tr","intent":"out_of_scope","text":"Araç kiralama da yapıyor musunuz, havalimanından alacağım.","tags":[],"listing_refs":[]}
 {"id":"tr-out_of_scope-02","lang":"tr","intent":"out_of_scope","text":"Yazın bir haftalığına günlük kiralık daire lazım, Kadıköy civarı olsa.","tags":[],"listing_refs":[]}

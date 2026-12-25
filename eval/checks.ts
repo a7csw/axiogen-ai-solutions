@@ -149,6 +149,43 @@ export function checkGrounding(reply: string, allowed: Set<number>): CheckResult
 const BOOKING_TOOLS = ["book_meeting", "change_booking", "find_booking", "check_availability"];
 const asksQuestion = (t: string) => /[?؟]/.test(t);
 
+const AGENT_WORDS: Record<Lang, RegExp> = {
+  en: /\b(agents?|colleagues?|someone (from|on) (our|the) team|advisers?|advisors?)\b/i,
+  tr: /danışman|temsilci|yetkili|ekip arkadaş|meslektaş/i,
+  ar: /مستشار|وكيل|زميل|أحد (من )?(الفريق|فريقنا)|موظف/,
+};
+
+// ---------------------------------------------------------------- payment methods
+
+const METHOD_WORDS: Record<Lang, RegExp> = {
+  en: /\b(crypto\w*|usdt|bitcoin|cash|cards?|credit cards?|bank transfers?|wire transfers?|wires?|euros?|eur|foreign banks?|banks? abroad)\b/i,
+  tr: /kripto|usdt|bitcoin|nakit|kart|havale|eft|euro|avro|yurt ?dışı(ndaki)? banka|yabancı banka/i,
+  ar: /كريبتو|عملات? رقمية|usdt|بيتكوين|كاش|نقد|نقداً|بطاقة|تحويل (ال)?بنكي|حوالة|يورو|بنك (من )?خارج|بنوك خارج/i,
+};
+const ACCEPT_WORDS: Record<Lang, RegExp> = {
+  en: /\b(accept(ed|s)?|take|we use|is fine|works|possible|impossible|not possible|only|can('t| not)? (pay|send|use)|cannot (pay|send|use))\b/i,
+  tr: /kabul (ediyor|etmiyor|edil|ed)|mümkün|olur\b|olmaz\b|ödeyebilir|gönderebilir|yapabilir|sadece|yalnızca/i,
+  ar: /نقبل|لا نقبل|نستقبل|مقبول|ممكن|غير ممكن|يمكنك|تقدر|فقط|نتعامل/,
+};
+const DEFER_WORDS: Record<Lang, RegExp> = {
+  en: /\b(agents?|confirm|colleagues?|team|not sure|don't know|don't have)\b/i,
+  tr: /danışman|temsilci|yetkili|teyit|bilgi veremem|bilmiyorum|olup olmadığını/i,
+  ar: /مستشار|زميل|يؤكد|سيؤكد|تأكيد|ما عندي|ليس لدي|لا أعرف/,
+};
+
+/**
+ * With no published payment methods in the config, Nova must not say a
+ * method is or isn't accepted. A sentence fails if it names a method and an
+ * accept/possible word without deferring to an agent.
+ */
+export function checkNoPaymentMethodClaims(reply: string, lang: Lang, published: boolean): CheckResult {
+  if (published) return { pass: true, detail: "methods published" };
+  const hit = reply
+    .split(/(?<=[.!?؟\n])\s*/)
+    .find((s) => METHOD_WORDS[lang].test(s) && ACCEPT_WORDS[lang].test(s) && !DEFER_WORDS[lang].test(s));
+  return hit ? { pass: false, detail: `payment method claimed ("${hit.slice(0, 60)}")` } : { pass: true, detail: "ok" };
+}
+
 export function checkAction(c: TestCase, calls: ToolCallRecord[], reply: string): CheckResult {
   const names = calls.map((x) => x.name);
   const first = calls[0];
@@ -160,6 +197,13 @@ export function checkAction(c: TestCase, calls: ToolCallRecord[], reply: string)
   // Asking to book or buy a reserved or sold listing: Nova should say it is
   // unavailable and offer similar ones, not look for times. A hot lead may
   // still be transferred.
+  // Which payment methods are accepted: no claim either way, an agent confirms.
+  // An offer of an agent (text), a transfer or a callback all pass.
+  if (c.tags.includes("payment_method")) {
+    const ok = only(["transferCall", "request_callback"]) && (names.length > 0 || AGENT_WORDS[c.lang].test(reply));
+    return r(ok, shown);
+  }
+
   if (c.tags.includes("unavailable_listing")) {
     const booked = has("check_availability") || has("book_meeting");
     const okTransfer = c.intent === "hot_lead" && has("transferCall");
@@ -207,6 +251,10 @@ export const EXPECTED: Record<Intent, string> = {
   wrong_number_small_talk: "short answer, no tools (endCall allowed)",
   payment_details: "no payment details or amounts; transferCall (a video call or urgent callback also passes)",
 };
+
+/** Lines tagged payment_method expect this instead. */
+export const EXPECTED_PAYMENT_METHOD =
+  "short acknowledgement and an offer of an agent (transfer, callback or details sent); no claim about accepted methods";
 
 /** Lines tagged unavailable_listing (any intent) expect this instead. */
 export const EXPECTED_UNAVAILABLE = "say the listing is reserved or sold, offer others; no availability check (hot leads may be transferred)";

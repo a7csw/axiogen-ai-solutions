@@ -84,6 +84,12 @@ export interface BusinessConfig {
   listings?: Listing[];
   /** Hotel and service skeletons use free-form FAQ facts for now. */
   faqs?: Localized<{ q: string; a: string }[]>;
+  /**
+   * Payment methods the business has published (for example "bank transfer
+   * in USD, EUR or TRY"). Nova states them only if present; without them it
+   * says an agent will confirm. Never bank details: those stay with a person.
+   */
+  acceptedPaymentMethods?: Localized;
   meetingTypes: MeetingType[];
   qualification: QualificationField[];
   transfer: {

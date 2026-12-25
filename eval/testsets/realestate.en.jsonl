@@ -21,7 +21,7 @@
 {"id":"en-price_payment-04","lang":"en","intent":"price_payment","text":"Wallahi the price for Levent is too much, we can talk discount? What is last price?","tags":["code_switch","non_native"],"listing_refs":["LS-106"]}
 {"id":"en-price_payment-05","lang":"en","intent":"price_payment","text":"Can a foreigner even get a mortgage over there, or does everyone just pay cash?","tags":[],"listing_refs":[]}
 {"id":"en-price_payment-06","lang":"en","intent":"price_payment","text":"ok so 86 thousand for saadet dere if I put 40 percent now the rest is monthly with no interest yes","tags":["asr_noise"],"listing_refs":["LS-102"]}
-{"id":"en-price_payment-07","lang":"en","intent":"price_payment","text":"Do you take crypto, like USDT, or is it bank transfer only?","tags":[],"listing_refs":[]}
+{"id":"en-price_payment-07","lang":"en","intent":"price_payment","text":"Do you take crypto, like USDT, or is it bank transfer only?","tags":["payment_method"],"listing_refs":[]}
 {"id":"en-price_payment-08","lang":"en","intent":"price_payment","text":"What's the fiyat on the Atasehir one, and if I pay peşin is there any indirim?","tags":["code_switch"],"listing_refs":["LS-109"]}
 {"id":"en-price_payment-09","lang":"en","intent":"price_payment","text":"The Büyükçekmece villa, the thirty percent down, is that due when I sign or when they hand it over?","tags":[],"listing_refs":["LS-110"]}
 {"id":"en-price_payment-10","lang":"en","intent":"price_payment","text":"My budget's in euros, so are your prices fixed in dollars or do they move with the exchange rate?","tags":[],"listing_refs":[]}
@@ -66,6 +66,7 @@
 {"id":"en-book_video_call-15","lang":"en","intent":"book_video_call","text":"video call video call please for the villa in sari yer the big one I'm in Dubai","tags":["asr_noise"],"listing_refs":["LS-107"]}
 {"id":"en-book_video_call-16","lang":"en","intent":"book_video_call","text":"My accountant needs to be on the same online meeting, he's in Geneva and I'm in Baku, so we'd need something that works for both.","tags":[],"listing_refs":[]}
 {"id":"en-book_video_call-17","lang":"en","intent":"book_video_call","text":"Abi, görüntülü arama possible? I'm abroad, Amsterdam, it's about the Moda flat.","tags":["code_switch","unavailable_listing"],"listing_refs":["LS-108"]}
+{"id":"en-book_video_call-18","lang":"en","intent":"book_video_call","text":"Can we do a FaceTime, Kağıthane'deki rezidans için, Türkçe anlıyorum ama İngilizce daha rahat ederim.","tags":["code_switch","relabelled_from_tr-book_video_call-12"],"listing_refs":["LS-104"]}
 {"id":"en-reschedule_cancel-01","lang":"en","intent":"reschedule_cancel","text":"I booked to see the Levent flat on Saturday but my flight got moved, can we do Monday instead?","tags":[],"listing_refs":["LS-106"]}
 {"id":"en-reschedule_cancel-02","lang":"en","intent":"reschedule_cancel","text":"Hi, we have to cancel tomorrow's viewing, my wife is not well.","tags":[],"listing_refs":[]}
 {"id":"en-reschedule_cancel-03","lang":"en","intent":"reschedule_cancel","text":"Sorry, the video call at four, I am stuck in meeting, can make it six?","tags":["non_native"],"listing_refs":[]}
@@ -107,7 +108,6 @@
 {"id":"en-wants_human-05","lang":"en","intent":"wants_human","text":"Habibi, no offence, but connect me with somebody from the office, a man who knows the prices.","tags":["code_switch","non_native"],"listing_refs":[]}
 {"id":"en-wants_human-06","lang":"en","intent":"wants_human","text":"This is important, a lot of money, I prefer discuss with your boss directly, not with machine.","tags":["non_native"],"listing_refs":[]}
 {"id":"en-wants_human-07","lang":"en","intent":"wants_human","text":"Look, I've talked to the bot twice already, I just want someone with an actual name I can call back.","tags":[],"listing_refs":[]}
-{"id":"en-wants_human-08","lang":"en","intent":"wants_human","text":"İnsan var mı orada? A real person, gerçek biri.","tags":["code_switch"],"listing_refs":[]}
 {"id":"en-wants_human-09","lang":"en","intent":"wants_human","text":"uh yeah is there someone who speak russian there or or at least a person not a computer","tags":["asr_noise","non_native"],"listing_refs":[]}
 {"id":"en-wants_human-10","lang":"en","intent":"wants_human","text":"I'll only discuss the Sariyer villa with a senior agent. Can you put one on the line now?","tags":[],"listing_refs":["LS-107"]}
 {"id":"en-wants_human-11","lang":"en","intent":"wants_human","text":"You're an AI, aren't you. Fine. Who's the actual human in charge there?","tags":["ambiguous"],"listing_refs":[]}
@@ -123,7 +123,6 @@
 {"id":"en-hot_lead-04","lang":"en","intent":"hot_lead","text":"ok we're doing it the beylikduzu lake one we want it can I send the deposit now like right now","tags":["asr_noise"],"listing_refs":["LS-101"]}
 {"id":"en-hot_lead-05","lang":"en","intent":"hot_lead","text":"I make you offer, seven hundred for Levent, cash, this week we finish. Yes or no?","tags":["non_native"],"listing_refs":["LS-106"]}
 {"id":"en-hot_lead-06","lang":"en","intent":"hot_lead","text":"My lawyer has already been through the Ataşehir paperwork, I'm ready to sign tomorrow morning.","tags":[],"listing_refs":["LS-109"]}
-{"id":"en-hot_lead-07","lang":"en","intent":"hot_lead","text":"Tamam, karar verdik, we take the Esenyurt 1+1, kapora nasıl ödüyoruz?","tags":["code_switch"],"listing_refs":["LS-102"]}
 {"id":"en-hot_lead-08","lang":"en","intent":"hot_lead","text":"I fly back to Jeddah on Sunday and I'm not leaving without a contract on the villa with the pool.","tags":["indirect"],"listing_refs":["LS-107"]}
 {"id":"en-hot_lead-09","lang":"en","intent":"hot_lead","text":"We want two units in the Seyrantepe project, one for me and one for my son, can we lock both in today?","tags":[],"listing_refs":["LS-104"]}
 {"id":"en-hot_lead-10","lang":"en","intent":"hot_lead","text":"Wallah I am serious, the money is already in Turkish bank, which day we can go to the tapu?","tags":["code_switch","non_native"],"listing_refs":[]}

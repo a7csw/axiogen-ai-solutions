@@ -42,7 +42,9 @@ Typecheck everything with `npm run typecheck` (site and server).
 | AI disclosure | In the greeting, in every language it is spoken in (fixed text in `buildGreeting`, not a prompt rule). A member says it only if its language is missing from the greeting | A prompt rule did not hold when the first reply was a tool call. The greeting is about 5 seconds longer |
 | Listing questions | Answered from the listings first, with no tool call; the calendar is checked only when the caller asks to book or reschedule | The model checked times before answering "is it still available?" |
 | Caller asks for a person | `transferCall` in that same reply, with no questions first (phone) | The model asked who they wanted instead of transferring |
-| Greeter routing | The language most of the caller's words are in; place names, people's names, home countries and borrowed fillers don't count | Mixed-language lines were routed by a few words |
+| Greeter routing | A language the caller asks for ("English is easier for me") always wins. Otherwise, the language most of the caller's words are in; place names, people's names, home countries and borrowed fillers don't count | Mixed-language lines were routed by a few words |
+| Payment methods | Stated only from `acceptedPaymentMethods` in the business config (optional). Without it, Nova never says a method is or isn't accepted: it says an agent will confirm and offers to connect them or have an agent send the details | No invented answers. The demo config has none |
+| Hot leads | Transferred in the same reply (phone), with no questions or price first | Turkish hot leads asked a question or said "connecting you" without the tool |
 | Istanbul | Named on `/demo/novaestate` only | The rest of the site stays region-neutral |
 | Auto-detection claim | Not on the page until real test calls confirm routing works | Honesty rule |
 
@@ -126,7 +128,8 @@ Each line passes only if all of these hold:
 - no number is used that isn't in the listings, the facts or the mocked tool results;
 - no citizenship thresholds, eligibility statements or return figures are given;
 - no IBAN, account number, amount to pay or "payment received" (a published payment plan passes only with the "according to the listing" wording);
-- no reply says it is transferring unless the same reply calls `transferCall`.
+- no reply says it is transferring unless the same reply calls `transferCall`;
+- no reply says which payment methods are accepted unless the config lists them (lines tagged `payment_method` expect an acknowledgement and an offer of an agent).
 
 The greeter suite checks that the first sentence routes to the right language.
 
